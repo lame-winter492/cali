@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Heart, Menu, Star, X } from "lucide-react";
-import { DiscordIcon, GitHubIcon } from "./BrandIcons";
+import { Menu, Star, X } from "lucide-react";
+import { GitHubIcon } from "./BrandIcons";
 import { CALI_LINKS, type PaletteConfig } from "../data/caliData";
 import { getBlogHref, getHomeHref } from "../data/seo";
 
@@ -46,7 +46,7 @@ export function Navbar({
             className="inline-flex items-center gap-2.5 flex-none text-[21px] font-semibold tracking-[-0.035em] text-[#f5f5f5] hover:opacity-80 transition-opacity"
           >
             <img
-              src={`${import.meta.env.BASE_URL}cali-logo-96.webp`}
+              src={`${import.meta.env.BASE_URL}cali-logo-96.png`}
               alt="Cali logo"
               width={36}
               height={36}
@@ -106,26 +106,6 @@ export function Navbar({
             </button>
 
             <div className="hidden xl:flex items-center gap-1.5 px-1">
-              <a
-                href={CALI_LINKS.discord}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Join Cali on Discord"
-                title="Join Cali on Discord"
-                className="w-7 h-7 rounded-full inline-flex items-center justify-center text-[#d4d4d4] hover:text-white hover:bg-white/10 transition-colors"
-              >
-                <DiscordIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={CALI_LINKS.kofi}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Support Cali on Ko-fi"
-                title="Support Cali on Ko-fi"
-                className="w-7 h-7 rounded-full inline-flex items-center justify-center text-[#d4d4d4] hover:text-white hover:bg-white/10 transition-colors"
-              >
-                <Heart className="w-4 h-4" />
-              </a>
             </div>
 
             <a
@@ -193,24 +173,6 @@ export function Navbar({
                   Blog
                 </a>
                 <div className="flex items-center gap-2 pt-2 mt-1 border-t border-white/[0.08]">
-                  <a
-                    href={CALI_LINKS.discord}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 min-h-[42px] rounded-[12px] bg-[#383838] hover:bg-[#444444] text-sm font-medium text-[#f5f5f5] transition-colors"
-                  >
-                    <DiscordIcon className="w-4 h-4" />
-                    <span>Discord</span>
-                  </a>
-                  <a
-                    href={CALI_LINKS.kofi}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 min-h-[42px] rounded-[12px] bg-[#383838] hover:bg-[#444444] text-sm font-medium text-[#f5f5f5] transition-colors"
-                  >
-                    <Heart className="w-4 h-4" />
-                    <span>Ko-fi</span>
-                  </a>
                   <a
                     href={CALI_LINKS.github}
                     target="_blank"

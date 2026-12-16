@@ -1,8 +1,7 @@
 import { CALI_LINKS, PALETTES, type PaletteConfig, type PaletteId } from "../data/caliData";
 import type { ArticleId } from "../data/caliBlog";
 import { getArticleHref, getBlogHref, getHomeHref, getTagHref } from "../data/seo";
-import { Heart } from "lucide-react";
-import { DiscordIcon, GitHubIcon, WindowsIcon } from "./BrandIcons";
+import { GitHubIcon, WindowsIcon } from "./BrandIcons";
 
 interface PillarsAndCtaProps {
   palette: PaletteConfig;
@@ -146,7 +145,7 @@ export function PillarsAndCta({
                 className="inline-flex items-center gap-2.5 text-[20px] font-semibold tracking-[-0.035em] text-[#f5f5f5] hover:opacity-75 transition-opacity"
               >
                 <img
-                  src={`${import.meta.env.BASE_URL}cali-logo-96.webp`}
+                  src={`${import.meta.env.BASE_URL}cali-logo-96.png`}
                   alt="Cali logo"
                   width={36}
                   height={36}
@@ -293,24 +292,6 @@ export function PillarsAndCta({
                 Community
               </p>
               <nav aria-label="Community links" className="grid grid-cols-1 gap-3.5 text-[15px] text-[#d4d4d4]">
-                <a
-                  href={CALI_LINKS.discord}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-fit inline-flex items-center gap-2.5 hover:opacity-55 transition-opacity"
-                >
-                  <DiscordIcon className="w-4 h-4 text-[#9e9e9e]" />
-                  <span>Join Discord</span>
-                </a>
-                <a
-                  href={CALI_LINKS.kofi}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-fit inline-flex items-center gap-2.5 hover:opacity-55 transition-opacity"
-                >
-                  <Heart className="w-4 h-4 text-[#9e9e9e]" />
-                  <span>Support Cali on Ko-fi</span>
-                </a>
                 <a
                   href={CALI_LINKS.github}
                   target="_blank"

@@ -84,8 +84,6 @@ export const PALETTES: Record<PaletteId, PaletteConfig> = {
 };
 
 export const CALI_LINKS = {
-  discord: "https://discord.gg/mnvFkqQ7j",
-  kofi: "https://ko-fi.com/kurolauncher",
   github: "https://github.com/lame-winter492/cali",
   release: "https://github.com/lame-winter492/cali/releases/latest",
 } as const;

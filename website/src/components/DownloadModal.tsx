@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Cpu, Download, ShieldCheck, Terminal, X } from "lucide-react";
 import { CALI_LINKS, type PaletteConfig } from "../data/caliData";
 import { getDownloadHref } from "../data/seo";
-import { AppleIcon, BrandLogo, DiscordIcon, GitHubIcon, WindowsIcon } from "./BrandIcons";
+import { AppleIcon, BrandLogo, GitHubIcon, WindowsIcon } from "./BrandIcons";
 
 interface DownloadModalProps {
   open: boolean;
@@ -76,7 +76,7 @@ export function DownloadModal({ open, onClose, palette }: DownloadModalProps) {
 
             <p className="sm:hidden mt-4 rounded-[14px] bg-[#2a2a2a] px-4 py-3 text-[13px] leading-relaxed text-[#d4d4d4]">
               Cali is a desktop app for Windows, macOS and Linux. Open{" "}
-              <strong className="text-white">kurolauncher.xyz</strong> on your computer to install it.
+              <a className="text-white underline" href={CALI_LINKS.release}>Cali releases</a> on your computer to install it.
             </p>
 
             {/* Installers download straight from the latest GitHub release */}
@@ -197,15 +197,6 @@ export function DownloadModal({ open, onClose, palette }: DownloadModalProps) {
                 >
                   <GitHubIcon className="w-3.5 h-3.5" />
                   <span>GitHub</span>
-                </a>
-                <a
-                  href={CALI_LINKS.discord}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-zinc-200 hover:text-white transition-colors"
-                >
-                  <DiscordIcon className="w-3.5 h-3.5" />
-                  <span>Discord</span>
                 </a>
               </div>
             </div>

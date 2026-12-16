@@ -1757,8 +1757,8 @@ pub fn set_streamable_account(
 #[tauri::command]
 pub fn update_discord_settings(
     app: AppHandle,
-    _enabled: bool,
-    _client_id: String,
+    enabled: bool,
+    client_id: String,
     webhook_url: String,
 ) -> Result<AppSettings, String> {
     let clean_webhook = webhook_url.trim().to_string();
@@ -1773,15 +1773,19 @@ pub fn update_discord_settings(
     }
 
     let mut settings = load_settings(&app);
-    settings.discord_rpc_enabled = true;
-    settings.discord_client_id = String::new();
+    let client_id = client_id.trim();
+    if enabled && (client_id.len() < 15 || !client_id.bytes().all(|byte| byte.is_ascii_digit())) {
+        return Err(crate::tr!("Application ID Discord invalide", "Enter a valid Discord Application ID").into());
+    }
+    settings.discord_rpc_enabled = enabled;
+    settings.discord_client_id = client_id.to_owned();
     settings.discord_webhook_url = clean_webhook;
     save_settings_to_disk(&app, &settings)?;
 
     let active_game = detect_active_game_name(&app);
     discord_rpc::sync_discord_presence(
-        true,
-        discord_rpc::DEFAULT_DISCORD_CLIENT_ID,
+        settings.discord_rpc_enabled,
+        &settings.discord_client_id,
         active_game.as_deref(),
     );
 

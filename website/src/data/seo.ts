@@ -17,7 +17,7 @@ export const SITE_ORIGIN: string = (
 export const BASE_PATH: string = import.meta.env.BASE_URL || "/";
 
 export const SITE_NAME = "Cali";
-export const SOFTWARE_VERSION = "2.0.1";
+export const SOFTWARE_VERSION = "2.0.2";
 
 /** Absolute canonical URL for a root-relative path ("" = home). */
 export function absoluteUrl(path = ""): string {
@@ -130,7 +130,7 @@ const ORGANIZATION = {
     width: 1024,
     height: 1024,
   },
-  sameAs: [CALI_LINKS.github, CALI_LINKS.discord, CALI_LINKS.kofi],
+  sameAs: [CALI_LINKS.github],
 };
 
 const WEBSITE = {
@@ -174,12 +174,6 @@ const SOFTWARE_APP = {
   downloadUrl: CALI_LINKS.release,
   installUrl: CALI_LINKS.release,
   image: COVER_IMAGE.url,
-  screenshot: [
-    absoluteUrl("screenshots/cali-hero.png"),
-    absoluteUrl("screenshots/cali-library.png"),
-    absoluteUrl("screenshots/cali-replay.png"),
-    absoluteUrl("screenshots/cali-boost.png"),
-  ],
   offers: {
     "@type": "Offer",
     price: "0",

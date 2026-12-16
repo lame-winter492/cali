@@ -4,13 +4,10 @@
   <p><strong>Every game you own in one clean launcher, with instant replay, auto-clips and a real-time performance boost.</strong></p>
 
   <p>
-    <a href="https://github.com/lame-winter492/cali/releases"><strong>Cali releases</strong></a> ·
-    <a href="https://kurolauncher.xyz/"><strong>Upstream website</strong></a> ·
-    <a href="https://discord.gg/mnvFkqQ7j"><strong>Discord</strong></a> ·
-    <a href="https://ko-fi.com/kurolauncher"><strong>Support on Ko-fi</strong></a>
+    <a href="https://github.com/lame-winter492/cali/releases"><strong>Cali releases</strong></a>
   </p>
 
-  <img src="website/public/screenshots/cali-hero.png" alt="Cali home screen: the selected game in full art with a Play button and a row of recently played games" width="100%" />
+  <img src="website/public/cali-cover.png" alt="Cali desktop launcher" width="100%" />
 </div>
 
 ---
@@ -23,18 +20,6 @@ play, it keeps the last seconds of gameplay ready to clip, saves your best momen
 game the CPU time your background apps were taking.
 
 It is built with Tauri and Rust: a small native app, not an Electron wrapper.
-
----
-
-## Screenshots
-
-| Library | Clips |
-| :---: | :---: |
-| ![Library](website/public/screenshots/cali-library.png) | ![Clips](website/public/screenshots/cali-replay.png) |
-| **Fullscreen mode** | **Boost** |
-| ![Fullscreen mode](website/public/screenshots/cali-bigscreen.png) | ![Boost](website/public/screenshots/cali-boost.png) |
-| **Friends and accounts** | **Activity and monthly recap** |
-| ![Friends](website/public/screenshots/cali-social.png) | ![Monthly recap](website/public/screenshots/cali-wrapped.png) |
 
 ---
 
@@ -99,7 +84,7 @@ It is built with Tauri and Rust: a small native app, not an Electron wrapper.
 ### Everything else
 - **Fullscreen mode** for the couch, usable with a controller. The whole launcher works with Xbox,
   PlayStation, Switch Pro or generic pads.
-- **Discord Rich Presence** with the game you are playing.
+- **Discord Rich Presence** with the game you are playing. In Settings → System, enable it and enter the Application ID from a Discord application you own. Clip sharing still uses your own webhook URL.
 - **Five languages:** English, Français, Español, Deutsch, Polski.
 - **Silent automatic updates.**
 
@@ -183,15 +168,14 @@ npm run dev
 
 - **App:** [Tauri v2](https://v2.tauri.app/) and **Rust** (Win32 and WinRT APIs, `sysinfo`, `reqwest`, local Discord IPC).
 - **Interface:** **React 18**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Lucide** icons.
-- **Website:** Vite, React and Tailwind CSS on [Cloudflare Pages](https://kurolauncher.xyz/), mirrored on GitHub Pages.
+- **Website:** Vite, React and Tailwind CSS.
 
 ---
 
-## Community
+## Project links
 
-- **Discord:** https://discord.gg/mnvFkqQ7j
-- **Website:** https://kurolauncher.xyz/
-- **Support the project:** https://ko-fi.com/kurolauncher. Cali is free; donations pay for the time spent on it.
+- [Cali releases](https://github.com/lame-winter492/cali/releases)
+- [Report an issue](https://github.com/lame-winter492/cali/issues)
 
 ## License
 

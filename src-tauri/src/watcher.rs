@@ -1138,8 +1138,8 @@ pub fn start_background_watcher(app: AppHandle) {
                 }
                 set_active_game_telemetry(None);
                 crate::discord_rpc::sync_discord_presence(
-                    true,
-                    crate::discord_rpc::DEFAULT_DISCORD_CLIENT_ID,
+                    settings.discord_rpc_enabled,
+                    &settings.discord_client_id,
                     None,
                 );
                 active_secs.clear();
@@ -1205,8 +1205,8 @@ pub fn start_background_watcher(app: AppHandle) {
 
             set_active_game_telemetry(active_game_name.clone());
             crate::discord_rpc::sync_discord_presence(
-                true,
-                crate::discord_rpc::DEFAULT_DISCORD_CLIENT_ID,
+                settings.discord_rpc_enabled,
+                &settings.discord_client_id,
                 active_game_name.as_deref(),
             );
             if let Some(effective_boost) =

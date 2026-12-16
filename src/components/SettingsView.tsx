@@ -322,6 +322,8 @@ export function SettingsView({
   };
   const [captureError, setCaptureError] = useState<string | null>(null);
   const [audioDevices, setAudioDevices] = useState<string[]>([]);
+  const [presenceEnabled, setPresenceEnabled] = useState(Boolean(settings.discord_rpc_enabled && settings.discord_client_id));
+  const [discordClientId, setDiscordClientId] = useState(settings.discord_client_id ?? "");
   const [webhookUrl, setWebhookUrl] = useState<string>(
     settings.discord_webhook_url ?? ""
   );
@@ -2291,28 +2293,19 @@ export function SettingsView({
                   </div>
 
                   <div className="flex items-center justify-between gap-4">
-                    <div>
-                      <div className="text-sm font-semibold text-white">
-                        {pick(
-                          "Discord Rich Presence intégré",
-                          "Built-in Discord Rich Presence",
-                          "Discord Rich Presence integrado",
-                          "Integrierte Discord Rich Presence"
-                        )}
-                      </div>
-                      <div className="text-xs text-white/50 mt-0.5">
-                        {pick(
-                          "Toujours actif automatiquement sur votre profil Discord (Dans Cali + jeu en cours)",
-                          "Always active automatically on your Discord profile (In Cali + current game)",
-                          "Siempre activo automáticamente en tu perfil de Discord (En Cali + juego actual)",
-                          "Automatisch immer auf deinem Discord-Profil aktiv (In Cali + aktuelles Spiel)"
-                        )}
-                      </div>
-                    </div>
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 shrink-0">
-                      {pick("Toujours actif", "Always active", "Siempre activo", "Immer aktiv")}
-                    </span>
+                    <div className="text-sm font-semibold text-white">Discord Rich Presence</div>
+                    <CorbelSwitch on={presenceEnabled} onChange={setPresenceEnabled} label="Discord Rich Presence" />
                   </div>
+                  <label className="flex flex-col gap-1.5 text-xs font-medium text-white/75">
+                    Discord Application ID
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      value={discordClientId}
+                      onChange={(event) => setDiscordClientId(event.target.value)}
+                      className="h-9 px-3.5 rounded-xl bg-white/[0.06] border border-white/10"
+                    />
+                  </label>
 
                   <div className="flex flex-col gap-1.5">
                     <label className="text-xs font-medium text-white/75">
@@ -2339,7 +2332,7 @@ export function SettingsView({
                       onClick={async () => {
                         setSavingDiscord(true);
                         try {
-                          await onUpdateDiscordSettings(true, "", webhookUrl);
+                          await onUpdateDiscordSettings(presenceEnabled, discordClientId, webhookUrl);
                           const st = await api.getDiscordRpcStatus();
                           setRpcStatus(st);
                         } finally {
@@ -2358,10 +2351,10 @@ export function SettingsView({
                               "Speichern..."
                             )
                           : pick(
-                              "Enregistrer Webhook",
-                              "Save Webhook",
-                              "Guardar Webhook",
-                              "Webhook speichern"
+                              "Enregistrer Discord",
+                              "Save Discord settings",
+                              "Guardar ajustes de Discord",
+                              "Discord-Einstellungen speichern"
                             )}
                       </span>
                     </button>

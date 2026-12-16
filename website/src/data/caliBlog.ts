@@ -57,8 +57,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Steam, Epic, Xbox, Battle.net, Riot, Ubisoft, EA, GOG and your own .exe games in a single library: how to set up Cali, the free all-in-one game launcher, in a few minutes.",
     searchKeywords:
       "all games in one launcher all in one game launcher combine steam epic xbox game pass library unified game library pc one launcher for all games",
-    mediaType: "screenshot",
-    screenshotSrc: `${import.meta.env.BASE_URL}screenshots/cali-library.webp`,
+    mediaType: "emblem",
     markdown: `## Why one launcher for everything?
 
 Most PC players end up with five or six launchers: Steam for most games, Epic for the free weekly games, the Xbox app for Game Pass, Battle.net for Blizzard, the Riot Client for VALORANT and League. Each one has its own library, its own playtime counter and its own background process.
@@ -554,8 +553,7 @@ Cali's visual identity pairs pure black (\`#000000\`) and obsidian tones with bo
     summary:
       "Cali Boost sets the dedicated GPU before launch, lifts power limits, holds background apps back and never throttles the game, then restores everything when you quit.",
     searchKeywords: "cali boost fps gaming laptop dedicated gpu optimus power mode best performance ecoqos background apps anti-cheat priority",
-    mediaType: "screenshot",
-    screenshotSrc: `${import.meta.env.BASE_URL}screenshots/cali-boost.webp`,
+    mediaType: "emblem",
     markdown: `## What actually adds FPS
 
 A launcher can't invent frames. What it can do is remove what holds your game back. On a gaming laptop or desktop, that comes down to a few things, and Cali Boost now focuses on them:
@@ -588,8 +586,7 @@ Under **Settings → Boost**, Cali shows the power plan, Game Mode, HAGS and Dir
     summary:
       "Hardware circular buffer recording via NVENC, AMF, or QuickSync, plus automatic highlight detection with CS2 GSI, LoL API, Steam achievements, and WinRT OCR.",
     searchKeywords: "instant replay gpu nvenc amf quicksync av1 hevc h264 auto-clip cs2 dota2 lol ocr winrt webhook discord",
-    mediaType: "screenshot",
-    screenshotSrc: `${import.meta.env.BASE_URL}screenshots/cali-replay.webp`,
+    mediaType: "emblem",
     markdown: `## Hardware circular buffer without FPS drops
 
 Instant Replay continuously records your recent gameplay in a circular buffer encoded directly on your GPU:
@@ -632,8 +629,7 @@ Every clip and screenshot lands in Cali's clean built-in gallery with a streamli
     summary:
       "Unify Steam playtime with live-tracked Epic, Riot, Battle.net, and local .exe sessions in an interactive heatmap and animated monthly Wrapped.",
     searchKeywords: "stats wrapped monthly recap heatmap streaks podium playtime analytics",
-    mediaType: "screenshot",
-    screenshotSrc: `${import.meta.env.BASE_URL}screenshots/cali-wrapped.webp`,
+    mediaType: "emblem",
     markdown: `## Complete PC playtime tracking across every store
 
 Most playtime trackers miss everything outside Steam. Cali unifies:
@@ -665,8 +661,7 @@ The annual activity calendar maps your daily gaming rhythm alongside an hourly w
     summary:
       "Always-on local Discord IPC with live session timer, real-time online Steam friends dock, and customizable profile pop-up.",
     searchKeywords: "discord rich presence rpc local ipc steam friends profile avatar banner ring",
-    mediaType: "screenshot",
-    screenshotSrc: `${import.meta.env.BASE_URL}screenshots/cali-social.webp`,
+    mediaType: "emblem",
     markdown: `## Native Discord Rich Presence built in Rust
 
 Cali communicates directly with your local Discord desktop client over **native local IPC**, requiring zero external dependencies or background scripts:

@@ -251,7 +251,7 @@ dependencies = [
 
 [[package]]
 name = "cali"
-version = "2.0.1"
+version = "2.0.2"
 dependencies = [
  "gilrs",
  "image",

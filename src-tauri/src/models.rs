@@ -337,7 +337,7 @@ impl Default for AppSettings {
             game_last_played: HashMap::new(),
             tracked_sessions: Vec::new(),
             profile_custom: ProfileCustomization::default(),
-            discord_rpc_enabled: true,
+            discord_rpc_enabled: false,
             discord_client_id: String::new(),
             discord_webhook_url: String::new(),
             streamable_email: String::new(),

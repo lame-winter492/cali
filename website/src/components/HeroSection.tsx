@@ -262,7 +262,7 @@ export function HeroSection({
           </motion.div>
         </div>
 
-        {/* Real Cali Desktop App Screenshot inside Luminous Studio Frame */}
+        {/* Cali cover */}
         <motion.div
           initial={{ y: 22 }}
           animate={{ y: 0 }}
@@ -273,22 +273,22 @@ export function HeroSection({
             type="button"
             onClick={() =>
               onOpenLightbox({
-                src: `${import.meta.env.BASE_URL}screenshots/cali-hero.webp`,
-                alt: "Cali Desktop home screen featuring ELDEN RING",
+                src: `${import.meta.env.BASE_URL}cali-cover.png`,
+                alt: "Cali wordmark and logo",
                 caption:
-                  "Cali Desktop — Home screen, HD artwork slideshow, favorites bar, and active Cali Boost",
+                  "Cali desktop launcher",
               })
             }
             className="group relative block w-full rounded-[24px] p-3 sm:p-6 md:p-8 overflow-hidden text-left cursor-zoom-in"
             style={{ background: palette.studioMesh }}
           >
             <img
-              src={`${import.meta.env.BASE_URL}screenshots/cali-hero.webp`}
-              alt="Cali Desktop game launcher home screen with ELDEN RING artwork, favorites bar and Cali Boost"
-              width={1360}
-              height={820}
+              src={`${import.meta.env.BASE_URL}cali-cover.png`}
+              alt="Cali wordmark and logo"
+              width={1024}
+              height={576}
               {...({ fetchpriority: "high" } as Record<string, string>)}
-              className="w-full h-auto aspect-[1360/820] block rounded-[16px] sm:rounded-[18px] shadow-[0_24px_70px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:scale-[1.008]"
+              className="w-full h-auto aspect-[16/9] block rounded-[16px] sm:rounded-[18px] shadow-[0_24px_70px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:scale-[1.008]"
             />
             <span className="pointer-events-none absolute right-6 bottom-6 sm:right-10 sm:bottom-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 backdrop-blur-md text-[11px] font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity">
               <Maximize2 className="w-3.5 h-3.5" />

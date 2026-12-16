@@ -103,11 +103,11 @@ async function main() {
     );
     html = html.replace("<!--app-html-->", appHtml);
     if (route.outFile === "index.html") {
-      // The hero screenshot is the home page's LCP element
+      // The hero cover is the home page's LCP element
       html = html.replace(
         "</title>",
         `</title>
-    <link rel="preload" as="image" type="image/webp" href="${basePath}screenshots/cali-hero.webp" fetchpriority="high" />`
+    <link rel="preload" as="image" type="image/png" href="${basePath}cali-cover.png" fetchpriority="high" />`
       );
     }
 
@@ -117,10 +117,7 @@ async function main() {
     console.log(`Prerendered: ${route.outFile}`);
   }
 
-  // sitemap.xml, with the screenshots attached to the home page for Google Images
-  const homeImages = ["cali-hero", "cali-library", "cali-replay", "cali-boost", "cali-wrapped", "cali-social", "cali-bigscreen"]
-    .map((n) => `\n    <image:image><image:loc>${feed.home}screenshots/${n}.png</image:loc></image:image>`)
-    .join("");
+  const homeImages = `<image:image><image:loc>${feed.home}cali-cover.png</image:loc></image:image>`;
   const urlNodes = routes
     .map(
       (r) => `  <url>
@@ -245,7 +242,7 @@ https://:version.:project.pages.dev/*
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-/screenshots/*
+/feature-guides/*
   Cache-Control: public, max-age=604800
 
 /blog/rss.xml

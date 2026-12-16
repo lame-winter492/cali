@@ -7,18 +7,8 @@ export function BrandLogo({ className = "w-5 h-5" }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      {/* Bespoke geometric apex-prism emblem */}
-      <path
-        d="M12 2.5L21 8.2V15.8L12 21.5L3 15.8V8.2L12 2.5Z"
-        stroke="currentColor"
-        strokeWidth="1.9"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M12 6.8L16.8 14.8H13.4L12 12.1L10.6 14.8H7.2L12 6.8Z"
-        fill="currentColor"
-      />
-      <circle cx="12" cy="17.2" r="1.15" fill="currentColor" />
+      <path d="M17.2 7.3a7 7 0 1 0 0 9.4" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="19" cy="12" r="1.3" fill="currentColor" />
     </svg>
   );
 }

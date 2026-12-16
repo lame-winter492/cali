@@ -14,11 +14,6 @@ type IpcStream = UnixStream;
 
 use crate::models::DiscordRpcStatus;
 
-/// Application ID officielle du launcher Cali sur le portail développeur Discord.
-pub const DEFAULT_DISCORD_CLIENT_ID: &str = "1579080376188411917";
-pub const DISCORD_INVITE_URL: &str = "https://discord.gg/mnvFkqQ7j";
-pub const CALI_WEBSITE_URL: &str = "https://blasteur1916.github.io/kuro-launcher/";
-
 struct DiscordRpcState {
     pipe: Option<IpcStream>,
     connected_client_id: String,
@@ -202,16 +197,10 @@ pub fn build_activity_json(
     }
 
     let ts = start_unix.unwrap_or_else(now_unix);
-    let buttons = json!([
-        {
-            "label": "Join the Discord",
-            "url": DISCORD_INVITE_URL
-        },
-        {
-            "label": "Website",
-            "url": CALI_WEBSITE_URL
-        }
-    ]);
+    let buttons = json!([{
+        "label": "Cali project",
+        "url": "https://github.com/lame-winter492/cali"
+    }]);
 
     match active_game {
         Some(game_name) => json!({
@@ -282,8 +271,12 @@ fn send_activity_payload(
     Ok(())
 }
 
-pub fn sync_discord_presence(_enabled: bool, _client_id: &str, active_game: Option<&str>) {
-    let clean_id = DEFAULT_DISCORD_CLIENT_ID.trim();
+pub fn sync_discord_presence(enabled: bool, client_id: &str, active_game: Option<&str>) {
+    if !enabled {
+        disconnect_discord_rpc();
+        return;
+    }
+    let clean_id = client_id.trim();
     let mut guard = state_mutex().lock().unwrap_or_else(|e| e.into_inner());
 
     if clean_id.len() < 15 || !clean_id.chars().all(|c| c.is_ascii_digit()) {
@@ -300,6 +293,12 @@ pub fn sync_discord_presence(_enabled: bool, _client_id: &str, active_game: Opti
         .map(|s| s.to_string());
 
     let client_changed = guard.connected_client_id != clean_id;
+    if client_changed {
+        if let Some(mut pipe) = guard.pipe.take() {
+            let _ = send_activity_payload(&mut pipe, guard.seq, None, None, true);
+            guard.seq += 1;
+        }
+    }
     let game_changed = guard.last_game != next_game_opt;
     let language_changed = guard.last_french != crate::i18n::is_french();
     let needs_connect = client_changed || guard.pipe.is_none();
@@ -392,13 +391,14 @@ pub fn get_discord_rpc_status() -> DiscordRpcStatus {
 
 pub fn disconnect_discord_rpc() {
     let mut guard = state_mutex().lock().unwrap_or_else(|e| e.into_inner());
-    let seq = guard.seq;
-    guard.seq += 1;
-    if let Some(ref mut pipe) = guard.pipe {
-        let _ = send_activity_payload(pipe, seq, None, None, true);
+    if let Some(mut pipe) = guard.pipe.take() {
+        let seq = guard.seq;
+        guard.seq += 1;
+        let _ = send_activity_payload(&mut pipe, seq, None, None, true);
     }
-    guard.pipe = None;
+    guard.connected_client_id.clear();
     guard.connected = false;
+    guard.status = crate::tr!("Rich Presence désactivé", "Rich Presence disabled");
     guard.last_game = None;
     guard.session_start_unix = None;
 }
@@ -434,17 +434,15 @@ mod tests {
         assert_eq!(idle["assets"]["large_image"], "logo");
         assert_eq!(idle["assets"]["large_text"], "Cali");
         assert_eq!(idle["timestamps"]["start"], 1_700_000_000);
-        assert_eq!(idle["buttons"][0]["label"], "Join the Discord");
-        assert_eq!(idle["buttons"][0]["url"], DISCORD_INVITE_URL);
-        assert_eq!(idle["buttons"][1]["label"], "Website");
-        assert_eq!(idle["buttons"][1]["url"], CALI_WEBSITE_URL);
+        assert_eq!(idle["buttons"][0]["label"], "Cali project");
+        assert_eq!(idle["buttons"][0]["url"], "https://github.com/lame-winter492/cali");
+        assert_eq!(idle["buttons"].as_array().unwrap().len(), 1);
 
         let playing = build_activity_json(Some("Hades"), Some(1_700_000_123), false);
         assert_eq!(playing["details"], "Playing Hades");
         assert_eq!(playing["state"], "Session en cours");
         assert_eq!(playing["assets"]["large_text"], "Cali");
-        assert_eq!(playing["buttons"][0]["label"], "Join the Discord");
-        assert_eq!(playing["buttons"][1]["label"], "Website");
+        assert_eq!(playing["buttons"], idle["buttons"]);
 
         let cleared = build_activity_json(None, None, true);
         assert!(cleared.is_null());

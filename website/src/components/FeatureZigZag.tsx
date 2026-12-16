@@ -16,7 +16,7 @@ interface FeatureItem {
   title: string;
   paragraphs: string[];
   ctaLabel: string;
-  screenshot: string;
+  illustration: string;
   alt: string;
   caption: string;
   reverse?: boolean;
@@ -33,8 +33,8 @@ const FEATURES: FeatureItem[] = [
       "1-click launching, real-time running game detection, clean process termination, up to 16 quick favorites in the top bar, randomized HD backdrop slideshows, and full Game Dossiers with Metacritic scores and global Steam achievement rarity.",
     ],
     ctaLabel: "Read the Library guide",
-    screenshot: `${import.meta.env.BASE_URL}screenshots/cali-library.webp`,
-    alt: "Cali library: hovered game in full screen art above the cover grid",
+    illustration: `${import.meta.env.BASE_URL}feature-guides/library.png`,
+    alt: "Cali game library feature overview",
     caption: "Unified PC Library — Multi-store filters, instant sorting, and favorites",
     reverse: false,
     altMesh: false,
@@ -48,8 +48,8 @@ const FEATURES: FeatureItem[] = [
       "Focus Mode lowers the priority of background apps (Chrome, Edge, third-party launchers, Spotify) during your session and restores everything upon exit. Includes Windows Game Mode & HAGS checks, Xbox Game DVR toggle, and a 1-click DirectX shader & temp cache cleaner.",
     ],
     ctaLabel: "Read the Cali Boost guide",
-    screenshot: `${import.meta.env.BASE_URL}screenshots/cali-boost.webp`,
-    alt: "Cali Boost panel with live CPU, memory, power and background app status",
+    illustration: `${import.meta.env.BASE_URL}feature-guides/boost.png`,
+    alt: "Cali performance feature overview",
     caption: "Cali Boost — Working Set Trim, HIGH_PRIORITY_CLASS, and Focus Mode",
     reverse: true,
     altMesh: true,
@@ -63,8 +63,8 @@ const FEATURES: FeatureItem[] = [
       "Smart Auto-Clips trigger automatically on highlights: unlocked Steam achievements, CS2 & Dota 2 Game State Integration, League of Legends Live Client API, and native Windows OCR (WinRT) across games (kills, aces, victories). Includes a minimalist gallery and 1-click Discord Webhook sharing.",
     ],
     ctaLabel: "Read the Instant Replay guide",
-    screenshot: `${import.meta.env.BASE_URL}screenshots/cali-replay.webp`,
-    alt: "Cali clips gallery with auto-clips, screenshots and filters by game",
+    illustration: `${import.meta.env.BASE_URL}feature-guides/replay.png`,
+    alt: "Cali instant replay shortcuts",
     caption: "GPU Instant Replay — Circular AV1 60 FPS buffer and smart Auto-Clips",
     reverse: false,
     altMesh: false,
@@ -78,8 +78,8 @@ const FEATURES: FeatureItem[] = [
       "Interactive charts: activity heatmap, game and platform breakdowns, session records, streaks, and a Monthly Recap ('Wrapped') card highlighting your #1 game, month-over-month delta, animated Top 3 podium, favorite time slot, and longest session.",
     ],
     ctaLabel: "Read the Stats guide",
-    screenshot: `${import.meta.env.BASE_URL}screenshots/cali-wrapped.webp`,
-    alt: "Cali Monthly Wrapped recap and activity heatmap screenshot",
+    illustration: `${import.meta.env.BASE_URL}feature-guides/wrapped.png`,
+    alt: "Cali playtime stats feature overview",
     caption: "Advanced Stats — Monthly Wrapped recap and annual activity heatmap",
     reverse: true,
     altMesh: true,
@@ -89,12 +89,12 @@ const FEATURES: FeatureItem[] = [
     articleId: "social",
     title: "Discord Rich Presence & Social",
     paragraphs: [
-      "Native Discord Rich Presence built over local IPC with zero external dependencies: automatically shows 'Playing Cali · In Cali' in the launcher, then switches to 'Playing <Game Name>' with a live session timer as soon as a game runs.",
+      "Connect your own Discord application in Settings to use Rich Presence over local IPC. Cali shows 'Playing Cali · In Cali' in the launcher, then switches to 'Playing <Game Name>' with a live session timer as soon as a game runs.",
       "Keep an eye on your real-time online Steam friends dock and customize your profile via a clean pop-up: display name, avatar, banner, accent ring color, and custom status.",
     ],
     ctaLabel: "Read the Discord RPC guide",
-    screenshot: `${import.meta.env.BASE_URL}screenshots/cali-social.webp`,
-    alt: "Cali friends list with in-game status and Steam account switcher",
+    illustration: `${import.meta.env.BASE_URL}feature-guides/social.png`,
+    alt: "Cali social feature overview",
     caption: "Native Discord RPC & Social — Profile customization and live Steam friends",
     reverse: false,
     altMesh: false,
@@ -152,12 +152,12 @@ export function FeatureZigZag({
                 </div>
               </div>
 
-              {/* Real Cali Screenshot inside Luminous Studio Frame */}
+              {/* Cali feature illustration */}
               <button
                 type="button"
                 onClick={() =>
                   onOpenLightbox({
-                    src: feat.screenshot,
+                    src: feat.illustration,
                     alt: feat.alt,
                     caption: feat.caption,
                   })
@@ -168,7 +168,7 @@ export function FeatureZigZag({
                 style={{ background: mesh }}
               >
                 <img
-                  src={feat.screenshot}
+                  src={feat.illustration}
                   alt={feat.alt}
                   width={1360}
                   height={820}
