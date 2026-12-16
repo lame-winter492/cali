@@ -1,3 +1,4 @@
+import { open } from "@tauri-apps/plugin-dialog";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
@@ -16,11 +17,11 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import type { CaptureItem, ReplayStatus } from "../types";
+import type { CaptureItem, ClipFormat, ReplayStatus } from "../types";
 import { dlog } from "../lib/debug";
 import { OVERLAY_FADE } from "../lib/overlayMotion";
 import { usePlatformInfo } from "../lib/platformInfo";
-import { formatSize, resolveImageSrc } from "../lib/tauri";
+import { api, formatSize, resolveImageSrc } from "../lib/tauri";
 import { useI18n } from "../lib/i18n";
 import { ClipIcon } from "./BrandLogo";
 import { CustomVideoPlayer } from "./CustomVideoPlayer";
@@ -44,11 +45,12 @@ interface CapturesViewProps {
   onTakeScreenshot: () => Promise<void>;
   onDeleteCapture: (path: string) => Promise<void>;
   /** Saves the [start, end] part of a clip as a new clip. */
-  onTrimClip?: (path: string, startSec: number, endSec: number) => Promise<void>;
+  onTrimClip?: (path: string, startSec: number, endSec: number, format: ClipFormat) => Promise<void>;
   /** Uploads a clip and copies a share link; resolves to the link. */
   onShareLink?: (path: string) => Promise<string | null>;
   onOpenFolder: () => Promise<void>;
   onOpenCaptureSettings: () => void;
+  onImportFinished: () => Promise<void>;
   onClose: () => void;
 }
 
@@ -141,6 +143,7 @@ export function CapturesView({
   onShareLink,
   onOpenFolder,
   onOpenCaptureSettings,
+  onImportFinished,
 }: CapturesViewProps) {
   useEffect(() => {
     dlog("mount", "CapturesView mounted");
@@ -154,6 +157,37 @@ export function CapturesView({
   const [sendingPath, setSendingPath] = useState<string | null>(null);
   const [trimMode, setTrimMode] = useState(false);
   const [sharing, setSharing] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const [clipActionMessage, setClipActionMessage] = useState("");
+
+  const importClips = async () => {
+    setImporting(true);
+    setClipActionMessage("");
+    try {
+      const paths = await open({
+        multiple: true,
+        filters: [{ name: "Video clips", extensions: ["mp4", "webm", "mov", "mkv"] }],
+      });
+      if (!paths) return;
+      const files = Array.isArray(paths) ? paths : [paths];
+      let added = 0;
+      const failed: string[] = [];
+      for (const file of files) {
+        try {
+          await api.importClipFile(file);
+          added += 1;
+        } catch (error) {
+          failed.push(String(error));
+        }
+      }
+      if (added > 0) await onImportFinished();
+      setClipActionMessage(added + " clip(s) imported." + (failed.length ? " " + failed.length + " failed. " + failed[0] : ""));
+    } catch (error) {
+      setClipActionMessage(String(error));
+    } finally {
+      setImporting(false);
+    }
+  };
   const [sharedLink, setSharedLink] = useState<string | null>(null);
 
   useEffect(() => {
@@ -267,6 +301,21 @@ export function CapturesView({
             <p className="mt-2 text-sm text-white/45 tabular-nums">
               {captures.length} {pick("captures", "captures", "capturas", "Aufnahmen", "nagrań")} · {formatSize(totalSize)}
             </p>
+          </div>
+
+          <div className="mb-6 flex flex-wrap items-center gap-2">
+            <button type="button" className={chip(false)}
+              onClick={() => void api.openMedal().catch((error) => setClipActionMessage(String(error)))}>
+              Open Medal
+            </button>
+            <button type="button" className={chip(false)}
+              onClick={() => void api.openLink("https://medal.tv/login").catch((error) => setClipActionMessage(String(error)))}>
+              Medal in browser
+            </button>
+            <button type="button" className={chip(false)} disabled={importing} onClick={() => void importClips()}>
+              {importing ? "Importing…" : "Import video clips"}
+            </button>
+            {clipActionMessage && <p role="status" className="basis-full text-xs text-white/65">{clipActionMessage}</p>}
           </div>
 
           {/* Replay is always on: the bar only shows up when it stopped */}
@@ -512,7 +561,7 @@ export function CapturesView({
                         }`}
                       >
                         <Scissors className="w-4 h-4" strokeWidth={1.85} />
-                        {pick("Découper", "Trim", "Recortar", "Schneiden", "Przytnij")}
+                        {pick("Modifier", "Edit clip", "Editar clip", "Clip bearbeiten", "Edytuj klip")}
                       </button>
                     )}
                     {onShareLink && (
@@ -594,8 +643,8 @@ export function CapturesView({
                       onTrimModeChange={setTrimMode}
                       onTrimClip={
                         onTrimClip
-                          ? async (start, end) => {
-                              await onTrimClip(previewItem.path, start, end);
+                          ? async (start, end, format) => {
+                              await onTrimClip(previewItem.path, start, end, format);
                               setTrimMode(false);
                             }
                           : undefined

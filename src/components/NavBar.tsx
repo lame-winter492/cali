@@ -23,7 +23,6 @@ export function NavBar({
     ...(platform && (platform.replay_capture || platform.screenshot)
       ? [{ id: "captures" as ViewMode, label: pick("Clips", "Clips", "Clips", "Clips", "Klipy") }]
       : []),
-    { id: "settings", label: pick("Paramètres", "Settings", "Ajustes", "Einstellungen", "Ustawienia") },
   ];
 
   return (

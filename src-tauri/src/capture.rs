@@ -1326,16 +1326,92 @@ pub fn save_replay_clip(app: &AppHandle) -> Result<CaptureItem, String> {
     save_replay_clip_with_meta(app, None, false, None, None)
 }
 
+#[derive(Clone, Copy, Default, serde::Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum ClipFormat {
+    #[default]
+    Mp4,
+    Webm,
+    Mov,
+}
+
+impl ClipFormat {
+    fn extension(self) -> &'static str {
+        match self {
+            Self::Mp4 => "mp4",
+            Self::Webm => "webm",
+            Self::Mov => "mov",
+        }
+    }
+
+    fn ffmpeg_options(self) -> &'static [&'static str] {
+        match self {
+            Self::Mp4 | Self::Mov => &[
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                "-movflags", "+faststart",
+            ],
+            Self::Webm => &[
+                "-c:v", "libvpx-vp9", "-crf", "30", "-b:v", "0",
+                "-deadline", "good", "-cpu-used", "4", "-pix_fmt", "yuv420p",
+                "-c:a", "libopus", "-b:a", "128k",
+            ],
+        }
+    }
+}
+
+fn capture_mime(filename: &str) -> &'static str {
+    match Path::new(filename).extension().unwrap_or_default().to_string_lossy().to_ascii_lowercase().as_str() {
+        "webm" => "video/webm",
+        "mov" => "video/quicktime",
+        "mkv" => "video/x-matroska",
+        "png" => "image/png",
+        "jpg" | "jpeg" => "image/jpeg",
+        "webp" => "image/webp",
+        _ => "video/mp4",
+    }
+}
+
+pub fn import_video(app: &AppHandle, path: String) -> Result<(), String> {
+    let source = fs::canonicalize(Path::new(&path)).map_err(|error| error.to_string())?;
+    let ext = source.extension().unwrap_or_default().to_string_lossy().to_ascii_lowercase();
+    if !matches!(ext.as_str(), "mp4" | "mov" | "webm" | "mkv") || !source.is_file() {
+        return Err("Choose an MP4, MOV, WebM, or MKV video.".into());
+    }
+    let base = captures_dir(app)?;
+    let canonical_base = fs::canonicalize(&base).map_err(|error| error.to_string())?;
+    if source.parent() == Some(canonical_base.as_path()) {
+        return Ok(());
+    }
+
+    let seq = FILE_SEQ.fetch_add(1, Ordering::Relaxed);
+    let name = format!("import_{}_{seq}.{ext}", now_unix());
+    let output = base.join(&name);
+    let temp = output.with_extension("part");
+    let result = fs::copy(&source, &temp).and_then(|_| fs::rename(&temp, &output));
+    if let Err(error) = result {
+        let _ = fs::remove_file(temp);
+        return Err(error.to_string());
+    }
+    save_meta_entry(&base, &name, CaptureMetaEntry {
+        custom_title: source.file_stem().map(|name| name.to_string_lossy().into_owned()),
+        trigger_label: Some("Imported".into()),
+        ..Default::default()
+    });
+    Ok(())
+}
+
 pub fn trim_clip(
     app: &AppHandle,
     path: String,
     start_sec: f64,
     end_sec: f64,
+    format: ClipFormat,
 ) -> Result<CaptureItem, String> {
     if !is_ffmpeg_available() {
         return Err(crate::tr!("FFmpeg introuvable dans le PATH système", "FFmpeg was not found in the system PATH"));
     }
-    if end_sec <= start_sec || (end_sec - start_sec) < 0.4 {
+    if !start_sec.is_finite() || !end_sec.is_finite() || start_sec < 0.0 || (end_sec - start_sec) < 0.4 {
         return Err(crate::tr!("La durée de découpe doit être d'au moins 0,4 s", "The trimmed clip must be at least 0.4 s long"));
     }
 
@@ -1344,7 +1420,7 @@ pub fn trim_clip(
     let canon_base = fs::canonicalize(&base).map_err(|e| crate::tr!("Erreur dossier: {e}", "Folder error: {e}"))?;
     let canon_src = fs::canonicalize(&src).map_err(|e| crate::tr!("Fichier introuvable: {e}", "File not found: {e}"))?;
 
-    if !canon_src.starts_with(&canon_base) {
+    if !canon_src.starts_with(&canon_base) || !canon_src.is_file() {
         return Err(crate::tr!("Chemin de clip invalide", "Invalid clip path"));
     }
 
@@ -1356,35 +1432,35 @@ pub fn trim_clip(
 
     let ts = now_unix();
     let seq = FILE_SEQ.fetch_add(1, Ordering::Relaxed);
-    let filename = format!("clip_trim_{ts}_{seq}.mp4");
+    let ext = format.extension();
+    let filename = format!("clip_export_{ts}_{seq}.{ext}");
     let out_path = base.join(&filename);
-    let start_str = format!("{start_sec:.3}");
-    let end_str = format!("{end_sec:.3}");
+    let temp_path = base.join(format!("clip_export_{ts}_{seq}.part"));
+    let start = format!("{start_sec:.3}");
+    let length = format!("{:.3}", end_sec - start_sec);
 
-    let status = Command::new("ffmpeg")
-        .args([
-            "-y",
-            "-hide_banner",
-            "-loglevel",
-            "error",
-            "-ss",
-            &start_str,
-            "-to",
-            &end_str,
-            "-i",
-        ])
+    let result = Command::new("ffmpeg")
+        .args(["-y", "-hide_banner", "-loglevel", "error", "-protocol_whitelist", "file", "-ss", &start, "-i"])
         .arg(&canon_src)
-        .args(["-c", "copy", "-movflags", "+faststart"])
-        .arg(&out_path)
+        .args(["-t", &length, "-map", "0:v:0", "-map", "0:a?", "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2"])
+        .args(format.ffmpeg_options())
+        .args(["-f", ext])
+        .arg(&temp_path)
         .stdin(Stdio::null())
         .stdout(Stdio::null())
-        .stderr(Stdio::null())
+        .stderr(Stdio::piped())
         .no_window()
-        .status()
-        .map_err(|e| crate::tr!("Erreur FFmpeg trim: {e}", "FFmpeg trim error: {e}"))?;
+        .output();
 
-    if !status.success() || !out_path.exists() {
-        return Err(crate::tr!("Échec de la découpe du clip", "Trimming the clip failed"));
+    let result = match result {
+        Ok(result) if result.status.success() => fs::rename(&temp_path, &out_path)
+            .map_err(|error| error.to_string()),
+        Ok(result) => Err(format!("FFmpeg export failed: {}", String::from_utf8_lossy(&result.stderr).trim().chars().take(350).collect::<String>())),
+        Err(error) => Err(error.to_string()),
+    };
+    if let Err(error) = result {
+        let _ = fs::remove_file(&temp_path);
+        return Err(error);
     }
 
     let game_name = prev_meta.as_ref().and_then(|m| m.game_name.clone());
@@ -1826,11 +1902,7 @@ pub async fn share_clip_link(
         .file_name()
         .map(|s| s.to_string_lossy().to_string())
         .unwrap_or_else(|| "clip.mp4".to_string());
-    let mime = if filename.to_ascii_lowercase().ends_with(".png") {
-        "image/png"
-    } else {
-        "video/mp4"
-    };
+    let mime = capture_mime(&filename);
 
     let mins = expire_minutes.clamp(60, 4320);
     let (litter_time, effective_mins) = if mins <= 60 {
@@ -1865,7 +1937,7 @@ pub async fn share_clip_link(
 
     // Streamable when an account is set (videos only): a permanent page with a player.
     let settings = load_settings(app);
-    if mime == "video/mp4" && !settings.streamable_email.trim().is_empty() {
+    if mime.starts_with("video/") && !settings.streamable_email.trim().is_empty() {
         let password = crate::protect::unprotect(&settings.streamable_password).ok_or_else(|| {
             crate::tr!(
                 "Mot de passe Streamable illisible : ressaisissez-le dans Paramètres → Captures",
@@ -2038,8 +2110,7 @@ pub async fn send_capture_to_discord_webhook(app: &AppHandle, path: String) -> R
         .file_name()
         .map(|s| s.to_string_lossy().to_string())
         .unwrap_or_else(|| "capture.mp4".to_string());
-    let is_png = filename.to_ascii_lowercase().ends_with(".png");
-    let mime = if is_png { "image/png" } else { "video/mp4" };
+    let mime = capture_mime(&filename);
 
     let meta_map = load_meta_map(&base);
     let meta_entry = meta_map.get(&filename);
@@ -2047,7 +2118,7 @@ pub async fn send_capture_to_discord_webhook(app: &AppHandle, path: String) -> R
     let orig_size = fs::metadata(&canon_target).map(|m| m.len()).unwrap_or(0);
     let mut temp_file: Option<PathBuf> = None;
 
-    let upload_bytes = if !is_png && orig_size > 9_600_000 && is_ffmpeg_available() {
+    let upload_bytes = if mime.starts_with("video/") && orig_size > 9_600_000 && is_ffmpeg_available() {
         let duration = probe_duration_secs(&canon_target).max(2.0);
         let total_kbps = (8.8 * 8.0 * 1024.0) / duration;
         let video_kbps = (total_kbps - 96.0).clamp(250.0, 4500.0).round() as u32;
@@ -2113,9 +2184,12 @@ pub async fn send_capture_to_discord_webhook(app: &AppHandle, path: String) -> R
         fs::read(&canon_target).map_err(|e| crate::tr!("Lecture impossible: {e}", "Can't read the file: {e}"))?
     };
 
-    if let Some(tmp) = temp_file {
+    let (filename, mime) = if let Some(tmp) = temp_file {
         let _ = fs::remove_file(tmp);
-    }
+        (format!("{}.mp4", Path::new(&filename).file_stem().unwrap_or_default().to_string_lossy()), "video/mp4")
+    } else {
+        (filename, mime)
+    };
 
     if upload_bytes.len() > 24 * 1024 * 1024 {
         return Err(crate::tr!("Fichier trop volumineux pour le Webhook Discord", "File too large for the Discord webhook"));
@@ -2443,7 +2517,7 @@ pub fn list_captures(app: &AppHandle) -> Vec<CaptureItem> {
 
         let kind = match ext.as_str() {
             "png" | "jpg" | "jpeg" | "webp" => "screenshot",
-            "mp4" | "mkv" => "clip",
+            "mp4" | "mkv" | "mov" | "webm" => "clip",
             _ => continue,
         };
 

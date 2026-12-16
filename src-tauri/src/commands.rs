@@ -2112,13 +2112,33 @@ pub fn save_replay_clip(app: AppHandle) -> Result<CaptureItem, String> {
 }
 
 #[tauri::command]
-pub fn trim_clip(
+pub async fn trim_clip(
     app: AppHandle,
     path: String,
     start_sec: f64,
     end_sec: f64,
+    format: Option<capture::ClipFormat>,
 ) -> Result<CaptureItem, String> {
-    capture::trim_clip(&app, path, start_sec, end_sec)
+    tauri::async_runtime::spawn_blocking(move || capture::trim_clip(&app, path, start_sec, end_sec, format.unwrap_or_default()))
+        .await.map_err(|error| error.to_string())?
+}
+
+#[tauri::command]
+pub async fn import_clip_file(app: AppHandle, path: String) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || capture::import_video(&app, path))
+        .await.map_err(|error| error.to_string())?
+}
+
+#[tauri::command]
+pub async fn open_medal(app: AppHandle) -> Result<(), String> {
+    if let Some(window) = app.get_webview_window("medal-account") {
+        return window.set_focus().map_err(|error| error.to_string());
+    }
+    let url = "https://medal.tv/login".parse::<tauri::Url>().map_err(|error| error.to_string())?;
+    tauri::WebviewWindowBuilder::new(&app, "medal-account", tauri::WebviewUrl::External(url))
+        .title("Medal")
+        .inner_size(1180.0, 780.0)
+        .build().map(|_| ()).map_err(|error| error.to_string())
 }
 
 #[tauri::command]

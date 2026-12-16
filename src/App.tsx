@@ -11,7 +11,6 @@ import type {
   Game,
   LauncherPreferences,
   PlaytimeAnalytics,
-  ProfileCustomization,
   ReplayStatus,
   SteamSocialData,
   ViewMode,
@@ -640,19 +639,6 @@ export default function App() {
     setSettings(updated);
   };
 
-  const handleUpdateProfileCustom = async (profile: ProfileCustomization) => {
-    const updated = await api.updateProfileCustomization(profile);
-    setSettings(updated);
-    showToast(
-      pick(
-        "Profil mis à jour",
-        "Profile updated",
-        "Perfil actualizado",
-        "Profil aktualisiert"
-      )
-    );
-  };
-
   const handleResetCustomHeroes = async () => {
     const updated = await api.resetCustomHeroes();
     setSettings(updated);
@@ -1123,7 +1109,6 @@ export default function App() {
           activeView={viewMode}
           onSelectView={(mode) => {
             if (mode === "library") setLibraryFilter("all");
-            if (mode === "settings") setSettingsTab("activity");
             setViewMode(mode);
           }}
         />
@@ -1131,19 +1116,19 @@ export default function App() {
         {/* Frameless Title Bar + Top-Right Quick Game Dock & Profile */}
         <TopBar
           allGames={sortedGames}
-          profile={social?.profile ?? null}
-          profileCustom={settings.profile_custom}
           showGameAndProfile={viewMode === "hero"}
-          showProfile={settings.show_profile_pill ?? true}
           onSelectGame={handleSelectGame}
           onPlayGame={(g) => void handlePlay(g)}
           onOpenLibrary={() => {
             setLibraryFilter("all");
             setViewMode("library");
           }}
-          onRefreshSocial={() => void loadSocial()}
-          onUpdateProfileCustom={handleUpdateProfileCustom}
           onEnterBigScreen={() => setBigScreen(true)}
+          settingsOpen={viewMode === "settings"}
+          onOpenSettings={() => {
+            if (viewMode !== "settings") setSettingsTab("activity");
+            setViewMode("settings");
+          }}
           extra={
             <>
               <SteamAccountMenu
@@ -1304,14 +1289,11 @@ export default function App() {
                 onSendToDiscord={handleSendToDiscord}
                 onTakeScreenshot={handleTakeScreenshot}
                 onDeleteCapture={handleDeleteCapture}
-                onTrimClip={async (path, start, end) => {
-                  try {
-                    const item = await api.trimClip(path, start, end);
-                    setCaptures((prev) => [item, ...prev]);
-                    showToast(pick("Clip découpé enregistré", "Trimmed clip saved", "Clip recortado guardado", "Geschnittener Clip gespeichert", "Przycięty klip zapisany"));
-                  } catch (err) {
-                    showToast(String(err));
-                  }
+                onImportFinished={loadCaptures}
+                onTrimClip={async (path, start, end, format) => {
+                  const item = await api.trimClip(path, start, end, format);
+                  setCaptures((prev) => [item, ...prev]);
+                  showToast(pick("Copie exportée", "Exported clip saved"));
                 }}
                 onShareLink={async (path) => {
                   try {

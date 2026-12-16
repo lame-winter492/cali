@@ -222,8 +222,10 @@ export const api = {
   startReplayBuffer: () => invoke<ReplayStatus>("start_replay_buffer"),
   stopReplayBuffer: () => invoke<ReplayStatus>("stop_replay_buffer"),
   saveReplayClip: () => invoke<CaptureItem>("save_replay_clip"),
-  trimClip: (path: string, startSec: number, endSec: number) =>
-    invoke<CaptureItem>("trim_clip", { path, startSec, endSec }),
+  trimClip: (path: string, startSec: number, endSec: number, format: import("../types").ClipFormat) =>
+    invoke<CaptureItem>("trim_clip", { path, startSec, endSec, format }),
+  openMedal: () => invoke<void>("open_medal"),
+  importClipFile: (path: string) => invoke<void>("import_clip_file", { path }),
   compressForDiscord: (path: string) =>
     invoke<CaptureItem>("compress_for_discord", { path }),
   shareClipLink: (path: string, expireMinutes: number) =>

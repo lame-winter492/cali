@@ -168,6 +168,8 @@ pub fn run() {
             stop_replay_buffer,
             save_replay_clip,
             trim_clip,
+            commands::import_clip_file,
+            commands::open_medal,
             compress_for_discord,
             share_clip_link,
             get_clip_waveform,

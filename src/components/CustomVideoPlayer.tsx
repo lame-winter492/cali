@@ -8,7 +8,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
-import type { ClipMarker } from "../types";
+import type { ClipFormat, ClipMarker } from "../types";
 import { useI18n } from "../lib/i18n";
 
 interface CustomVideoPlayerProps {
@@ -19,7 +19,7 @@ interface CustomVideoPlayerProps {
   trimMode?: boolean;
   onTrimModeChange?: (next: boolean) => void;
   onTimeUpdate?: (timeSec: number) => void;
-  onTrimClip?: (startSec: number, endSec: number) => Promise<void>;
+  onTrimClip?: (startSec: number, endSec: number, format: ClipFormat) => Promise<void>;
 }
 
 function formatClock(sec: number): string {
@@ -70,6 +70,8 @@ export function CustomVideoPlayer({
   >(null);
   const [draggingVol, setDraggingVol] = useState(false);
   const [trimming, setTrimming] = useState(false);
+  const [format, setFormat] = useState<ClipFormat>("mp4");
+  const [exportError, setExportError] = useState("");
 
   const idleTimer = useRef<number | null>(null);
 
@@ -165,7 +167,9 @@ export function CustomVideoPlayer({
     const onKey = (e: KeyboardEvent) => {
       if (
         e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLSelectElement ||
+        e.target instanceof HTMLButtonElement
       ) {
         return;
       }
@@ -281,11 +285,14 @@ export function CustomVideoPlayer({
   };
 
   const handleExportTrim = async () => {
-    if (!onTrimClip) return;
+    if (!onTrimClip || trimming) return;
     setTrimming(true);
+    setExportError("");
     try {
-      await onTrimClip(trimStart, trimEnd);
+      await onTrimClip(trimStart, trimEnd, format);
       onTrimModeChange?.(false);
+    } catch (error) {
+      setExportError(String(error));
     } finally {
       setTrimming(false);
     }
@@ -356,7 +363,7 @@ export function CustomVideoPlayer({
 
       {/* Optional Frosted Glass Trim Export Pill (appears ONLY when Découper is toggled on) */}
       {trimMode && duration > 0 && (
-        <div className="absolute inset-x-4 bottom-20 z-30 flex items-center justify-between gap-3 px-4 py-2 rounded-full bg-black/55 border border-white/15 text-xs shadow-xl">
+        <div className="absolute inset-x-4 bottom-20 z-30 flex flex-wrap items-center justify-between gap-3 px-4 py-2 rounded-2xl bg-black/85 border border-white/15 text-xs shadow-xl">
           <div className="flex items-center gap-2.5 font-mono text-[11px] text-white/90 tabular-nums">
             <span className="text-white/50 font-sans">
               {pick("Découpe :", "Trim:", "Recorte:", "Schnitt:")}
@@ -369,6 +376,17 @@ export function CustomVideoPlayer({
             </span>
           </div>
 
+          <div className="flex items-center gap-2">
+            <label className="text-white/70">
+              Format
+              <select aria-label="Export format" value={format} disabled={trimming}
+                onChange={(event) => setFormat(event.target.value as ClipFormat)}
+                className="ml-2 rounded-lg bg-zinc-800 px-2 py-1 text-white">
+                <option value="mp4">MP4</option>
+                <option value="webm">WebM</option>
+                <option value="mov">MOV</option>
+              </select>
+            </label>
           <button
             onClick={() => void handleExportTrim()}
             disabled={trimming}
@@ -380,12 +398,14 @@ export function CustomVideoPlayer({
                 ? pick("Export...", "Exporting...", "Exportando...", "Exportiere...")
                 : pick(
                     "Exporter la découpe",
-                    "Export trim",
+                    "Export copy",
                     "Exportar recorte",
                     "Schnitt exportieren"
                   )}
             </span>
           </button>
+          </div>
+          {exportError && <p role="alert" className="basis-full text-red-300">{exportError}</p>}
         </div>
       )}
 

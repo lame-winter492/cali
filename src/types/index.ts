@@ -1,3 +1,4 @@
+export type ClipFormat = "mp4" | "webm" | "mov";
 export type AccentPalette = "mono" | "ocean" | "sage" | "amber";
 export type GlassIntensity = "subtle" | "normal" | "strong";
 export type HeroVignette = "light" | "normal" | "dark";

@@ -2,7 +2,7 @@
   "name": "cali",
   "private": true,
   "license": "PolyForm-Noncommercial-1.0.0",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "type": "module",
   "scripts": {
     "dev": "vite",

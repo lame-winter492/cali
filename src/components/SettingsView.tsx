@@ -1968,39 +1968,6 @@ export function SettingsView({
                     <div>
                       <div className="text-sm font-semibold text-white">
                         {pick(
-                          "Pilule profil Steam (en haut)",
-                          "Steam profile pill (top)",
-                          "Píldora de perfil Steam (arriba)",
-                          "Steam-Profil-Pille (oben)"
-                        )}
-                      </div>
-                      <div className="text-xs text-white/50 mt-0.5">
-                        {pick(
-                          "Affiche votre avatar et statut Steam en ligne",
-                          "Shows your Steam avatar and online status",
-                          "Muestra tu avatar y estado de Steam en línea",
-                          "Zeigt deinen Steam-Avatar und Online-Status"
-                        )}
-                      </div>
-                    </div>
-                    <CorbelSwitch
-                      on={settings.show_profile_pill ?? true}
-                      label={pick(
-                        "Afficher le profil Steam",
-                        "Show Steam profile",
-                        "Mostrar perfil Steam",
-                        "Steam-Profil anzeigen"
-                      )}
-                      onChange={(next) =>
-                        void onUpdatePreferences({ show_profile_pill: next })
-                      }
-                    />
-                  </div>
-
-                  <div className="border-t border-white/10 pt-4 flex items-center justify-between gap-4">
-                    <div>
-                      <div className="text-sm font-semibold text-white">
-                        {pick(
                           "Dock amis Steam (à droite)",
                           "Steam friends dock (right)",
                           "Dock de amigos Steam (derecha)",
