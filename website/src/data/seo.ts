@@ -17,7 +17,7 @@ export const SITE_ORIGIN: string = (
 export const BASE_PATH: string = import.meta.env.BASE_URL || "/";
 
 export const SITE_NAME = "Cali";
-export const SOFTWARE_VERSION = "1.0 Alpha";
+export const SOFTWARE_VERSION = "1.0.4";
 
 /** Absolute canonical URL for a root-relative path ("" = home). */
 export function absoluteUrl(path = ""): string {
