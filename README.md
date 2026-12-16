@@ -1,6 +1,6 @@
 <div align="center">
   <img src="website/public/cali-logo.png" alt="Cali logo" width="96" />
-  <h1>Cali 1.0 Alpha</h1>
+  <h1>Cali</h1>
   <p><strong>Every game you own in one clean launcher, with instant replay, auto-clips and a real-time performance boost.</strong></p>
 
   <p>

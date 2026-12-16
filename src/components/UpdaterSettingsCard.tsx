@@ -97,7 +97,7 @@ export function UpdaterSettingsCard({
         <div className="text-xs font-medium text-white/45 uppercase tracking-wider">
           {pick("Mises à jour", "Updates", "Actualizaciones", "Updates", "Aktualizacje")}
         </div>
-        {version && <span className="text-[11px] text-white/55" title={"Build " + version}>Cali 1.0 Alpha</span>}
+        {version && <span className="text-[11px] text-white/55">Cali {version}</span>}
       </div>
 
       <div className="flex items-center justify-between gap-4">

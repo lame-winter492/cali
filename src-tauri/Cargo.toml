@@ -1,6 +1,6 @@
 [package]
 name = "cali"
-version = "2.0.5"
+version = "2.0.6"
 description = "Cali — Minimalist PC Game Launcher, Optimizer & GPU Replay Studio"
 license-file = "../LICENSE.md"
 edition = "2021"

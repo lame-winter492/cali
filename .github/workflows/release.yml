@@ -71,11 +71,14 @@ jobs:
           const tag = process.env.RELEASE_TAG;
           const app = require("./src-tauri/tauri.conf.json");
           const frontend = require("./package.json");
+          const lock = require("./package-lock.json");
           const cargo = fs.readFileSync("./src-tauri/Cargo.toml", "utf8");
           const cargoVersion = cargo.match(/^version = "([^"]+)"\r?$/m)?.[1];
           if (!/^v\d+\.\d+\.\d+$/.test(tag) ||
               tag !== "v" + app.version ||
               app.version !== frontend.version ||
+              app.version !== lock.version ||
+              app.version !== lock.packages[""].version ||
               app.version !== cargoVersion) {
             throw new Error("Tag and app versions must match");
           }
@@ -209,4 +212,4 @@ jobs:
           if [[ "$newest" == "$RELEASE_TAG" ]]; then mark_latest=true; fi
           gh release create "$RELEASE_TAG" release-assets/* latest.json LICENSE.md \
             --repo "$GITHUB_REPOSITORY" --verify-tag --latest="$mark_latest" \
-            --title "Cali $RELEASE_TAG" --notes "Cali desktop installers and signed update manifest."
+            --title "Cali ${RELEASE_TAG#v}" --notes "Cali desktop installers and signed update manifest."
