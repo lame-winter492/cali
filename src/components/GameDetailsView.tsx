@@ -182,13 +182,17 @@ export function GameDetailsView({
               </button>
             )}
           </div>
+          {game.source === "epic" && (
+            <div className="mt-5 max-w-lg rounded-2xl bg-zinc-950/85">
+              <EpicPlaytimeSync />
+            </div>
+          )}
         </div>
       </div>
 
       {/* Body */}
       <div className="px-[4vw] pb-16 grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0 flex flex-col gap-8">
-          {game.source === "epic" && <EpicPlaytimeSync />}
           {loading && <p className="text-sm text-white/40">{pick("Chargement…", "Loading…", "Cargando…", "Wird geladen…", "Wczytywanie…")}</p>}
 
           {details?.short_description && (
