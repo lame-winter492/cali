@@ -1,5 +1,5 @@
 export type ClipFormat = "mp4" | "webm" | "mov";
-export type AccentPalette = "mono" | "ocean" | "sage" | "amber";
+export type AccentPalette = "mono" | "ocean" | "sage" | "amber" | "pink";
 export type GlassIntensity = "subtle" | "normal" | "strong";
 export type HeroVignette = "light" | "normal" | "dark";
 export type LibrarySortMode = "recent" | "playtime" | "name" | "size";

@@ -118,6 +118,7 @@ const PALETTES: { id: AccentPalette; label: string; sw: string[] }[] = [
   { id: "mono", label: "Mono", sw: ["#121212", "#ffffff", "#d4d4d8", "#71717a"] },
   { id: "ocean", label: "Ocean", sw: ["#173f5f", "#56a3d9", "#9cd3f8", "#8fc6d6"] },
   { id: "sage", label: "Sage", sw: ["#1f4b38", "#2f6b4f", "#96dbb6", "#ece2a8"] },
+  { id: "pink", label: "Pink", sw: ["#612641", "#a34572", "#ec78ad", "#ffc9e1"] },
   { id: "amber", label: "Amber", sw: ["#664410", "#9c6818", "#d69429", "#f6c96c"] },
 ];
 
@@ -1824,18 +1825,18 @@ export function SettingsView({
                     <div>
                       <div className="text-sm font-semibold text-white">
                         {pick(
-                          "Palette des graphiques d'activité",
-                          "Activity charts palette",
-                          "Paleta de gráficos de actividad",
-                          "Farbpalette für Aktivitätsdiagramme"
+                          "Thème de Cali",
+                          "Cali theme",
+                          "Tema de Cali",
+                          "Cali-Design"
                         )}
                       </div>
                       <div className="text-xs text-white/50 mt-0.5">
                         {pick(
-                          "Appliquée aux barres et calendriers d'activité",
-                          "Applied to activity bars and heatmaps",
-                          "Aplicada a barras y calendarios de actividad",
-                          "Wird auf Balken und Aktivitätskalender angewendet"
+                          "Change les couleurs de toute l’interface",
+                          "Changes colors throughout Cali",
+                          "Cambia los colores de toda la interfaz",
+                          "Ändert die Farben in der gesamten App"
                         )}
                       </div>
                     </div>

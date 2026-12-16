@@ -50,18 +50,30 @@ export function EpicPlaytimeSync() {
         ) : (
           <button type="button" disabled={busy} onClick={() => {
             setError("");
-            setConnecting(true);
-            void api.openEpicPlaytimeLogin().catch((err) => setError(String(err)));
+            setBusy(true);
+            void api.openEpicPlaytimeLogin()
+              .then(() => setConnecting(true))
+              .catch((err) => setError(String(err)))
+              .finally(() => setBusy(false));
           }} className="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-zinc-950 disabled:opacity-50">
-            {status?.needs_sign_in ? "Reconnect Epic Games" : "Connect Epic Games"}
+            {connecting ? "Reopen Epic sign-in" : status?.needs_sign_in ? "Reconnect Epic Games" : "Connect Epic Games"}
           </button>
         )}
       </div>
       {connecting && (
         <form className="mt-3 flex flex-wrap items-end gap-2" onSubmit={(event) => {
           event.preventDefault();
-          if (!busy && code.trim()) void run(() => api.connectEpicPlaytime(code));
+          if (busy || !code.trim()) return;
+          if (code.includes("EULA_ACCEPTANCE")) {
+            setError("Epic requires you to review its agreement before it can issue a code.");
+            return;
+          }
+          void run(() => api.connectEpicPlaytime(code));
         }}>
+          <p className="w-full text-xs text-white/65">
+            Finish signing in in your browser. If Epic shows EULA_ACCEPTANCE, review the
+            agreement in the Epic Games Launcher, then reopen Epic sign-in.
+          </p>
           <label className="grid grow gap-1 text-xs text-white/75">
             Epic authorization code
             <input type="password" autoComplete="off" spellCheck={false} value={code}
@@ -72,6 +84,13 @@ export function EpicPlaytimeSync() {
           <button type="submit" disabled={busy || !code.trim()}
             className="rounded-full bg-white px-4 py-2 text-xs font-semibold text-zinc-950 disabled:opacity-50">
             {busy ? "Connecting…" : "Connect and sync"}
+          </button>
+          <button type="button" disabled={busy} onClick={() => {
+            setConnecting(false);
+            setCode("");
+            setError("");
+          }} className="rounded-full bg-white/10 px-4 py-2 text-xs">
+            Cancel
           </button>
         </form>
       )}

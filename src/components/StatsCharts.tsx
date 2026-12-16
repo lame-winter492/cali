@@ -23,6 +23,7 @@ const PALETTE_HEX: Record<
   mono: ["#ffffff", "#d4d4d8", "#a1a1aa", "#71717a", "#52525b"],
   ocean: ["#56a3d9", "#9cd3f8", "#38bdf8", "#818cf8", "#22d3ee"],
   sage: ["#8fd1ad", "#c9e8d3", "#56a07b", "#ece2a8", "#a9dcc6"],
+  pink: ["#ec78ad", "#ffc9e1", "#d9579a", "#b486e5", "#ff9ab6"],
   amber: ["#f6c96c", "#fde68a", "#d69429", "#fb923c", "#f59e0b"],
 };
 
@@ -36,6 +37,7 @@ const HEAT_PALETTES: Record<AccentPalette, [string, string, string, string, stri
   ],
   ocean: ["rgba(255,255,255,0.06)", "#1d4e73", "#2b73a8", "#56a3d9", "#9cd3f8"],
   sage: ["rgba(255,255,255,0.06)", "#1f4b38", "#2f6b4f", "#56a07b", "#96dbb6"],
+  pink: ["rgba(255,255,255,0.06)", "#612641", "#a34572", "#ec78ad", "#ffc9e1"],
   amber: ["rgba(255,255,255,0.06)", "#664410", "#9c6818", "#d69429", "#f6c96c"],
 };
 

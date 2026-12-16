@@ -2494,6 +2494,64 @@ pub fn take_screenshot(app: &AppHandle) -> Result<CaptureItem, String> {
     })
 }
 
+pub fn append_medal_clips(app: &AppHandle, folder: Option<&str>, items: &mut Vec<CaptureItem>) {
+    let roots = if let Some(folder) = folder.filter(|folder| !folder.is_empty()) {
+        let folder = PathBuf::from(folder);
+        let clips = folder.join("Clips");
+        vec![if clips.is_dir() { clips } else { folder }]
+    } else {
+        let mut roots = Vec::new();
+        if let Ok(videos) = app.path().video_dir() {
+            roots.push(videos.join("Medal").join("Clips"));
+        }
+        #[cfg(windows)]
+        if let Some(drive) = std::env::var_os("SystemDrive") {
+            roots.push(PathBuf::from(drive).join(r"\Medal\Clips"));
+        }
+        roots
+    };
+
+    let mut seen = std::collections::HashSet::new();
+    let mut dirs: Vec<_> = roots.into_iter().map(|root| (root, 0)).collect();
+    while let Some((dir, depth)) = dirs.pop() {
+        let Ok(entries) = fs::read_dir(dir) else { continue };
+        for entry in entries.flatten() {
+            let Ok(file_type) = entry.file_type() else { continue };
+            let path = entry.path();
+            if file_type.is_dir() && depth < 8 {
+                dirs.push((path, depth + 1));
+                continue;
+            }
+            if !file_type.is_file() || !path.extension().and_then(|ext| ext.to_str())
+                .is_some_and(|ext| matches!(ext.to_ascii_lowercase().as_str(), "mp4" | "mov" | "mkv" | "webm"))
+            {
+                continue;
+            }
+            let Ok(meta) = entry.metadata() else { continue };
+            if meta.len() == 0 || !seen.insert(path.clone()) {
+                continue;
+            }
+            let filename = entry.file_name().to_string_lossy().into_owned();
+            let game_name = (depth > 0).then(|| path.parent()?.file_name()?.to_str().map(str::to_owned)).flatten();
+            items.push(CaptureItem {
+                id: format!("medal:{}", path.display()),
+                filename,
+                path: path.to_string_lossy().into_owned(),
+                kind: "clip".into(),
+                created_at: meta.modified().ok().and_then(|date| date.duration_since(UNIX_EPOCH).ok())
+                    .map_or(0, |duration| duration.as_secs()),
+                size_bytes: meta.len(),
+                game_name,
+                auto_captured: false,
+                trigger_label: Some("Medal".into()),
+                pinned: false,
+                custom_title: None,
+                markers: Vec::new(),
+            });
+        }
+    }
+}
+
 pub fn list_captures(app: &AppHandle) -> Vec<CaptureItem> {
     let Ok(dir) = captures_dir(app) else {
         return Vec::new();

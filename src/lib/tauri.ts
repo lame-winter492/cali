@@ -246,7 +246,7 @@ export const api = {
   togglePinCapture: (filename: string) =>
     invoke<boolean>("toggle_pin_capture", { filename }),
   takeScreenshot: () => invoke<CaptureItem>("take_screenshot"),
-  listCaptures: () => invoke<CaptureItem[]>("list_captures"),
+  listCaptures: () => invoke<CaptureItem[]>("list_captures", { medalFolder: localStorage.getItem("cali.medalFolder") }),
   deleteCapture: (path: string) => invoke<void>("delete_capture", { path }),
   openCapturesFolder: () => invoke<void>("open_captures_folder"),
   uninstallApp: () => invoke<void>("uninstall_app"),

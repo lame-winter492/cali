@@ -105,6 +105,9 @@ export default function App() {
       overlay_position: "top-right",
     },
   });
+  useEffect(() => {
+    document.documentElement.dataset.palette = settings.accent_palette ?? "mono";
+  }, [settings.accent_palette]);
   const [settingsTab, setSettingsTab] = useState<SettingsTab>("activity");
   const prevViewRef = useRef<ViewMode>("hero");
   // Overlay -> overlay swaps are instant; only hero <-> overlay fades
@@ -429,11 +432,18 @@ export default function App() {
         .catch((e) => dlog("captures", "status poll failed", e));
     };
     sync();
+    void loadCaptures();
     const interval = setInterval(() => {
       if (!document.hidden) sync();
     }, 4_000);
-    return () => clearInterval(interval);
-  }, [viewMode]);
+    const clipsInterval = setInterval(() => {
+      if (!document.hidden) void loadCaptures();
+    }, 15_000);
+    return () => {
+      clearInterval(interval);
+      clearInterval(clipsInterval);
+    };
+  }, [viewMode, loadCaptures]);
 
   const sortedGames = useMemo(() => {
     const mode = settings.default_sort ?? "recent";
@@ -921,6 +931,7 @@ export default function App() {
         )
       );
       setSettingsTab("system");
+      setDetailsGameId(null);
       setViewMode("settings");
       return;
     }
@@ -1127,6 +1138,7 @@ export default function App() {
           settingsOpen={viewMode === "settings"}
           onOpenSettings={() => {
             if (viewMode !== "settings") setSettingsTab("activity");
+            setDetailsGameId(null);
             setViewMode("settings");
           }}
           extra={
@@ -1183,7 +1195,10 @@ export default function App() {
                   onPlay={(g) => void handlePlay(g)}
                   onStop={(g) => void handleStop(g)}
                   onToggleFavorite={(g) => void handleToggleFavorite(g)}
-                  onOpenSettings={() => setViewMode("settings")}
+                  onOpenSettings={() => {
+                    setDetailsGameId(null);
+                    setViewMode("settings");
+                  }}
                   onOpenDetails={(g) => setDetailsGameId(g.id)}
                 />
               )}
@@ -1247,6 +1262,7 @@ export default function App() {
               }}
               onOpenSettings={() => {
                 setSettingsTab("local");
+                setDetailsGameId(null);
                 setViewMode("settings");
               }}
               onClose={() => setViewMode("hero")}
@@ -1308,6 +1324,7 @@ export default function App() {
                 onOpenFolder={handleOpenCapturesFolder}
                 onOpenCaptureSettings={() => {
                   setSettingsTab("captures");
+                  setDetailsGameId(null);
                   setViewMode("settings");
                 }}
                 onClose={() => setViewMode("hero")}
@@ -1460,7 +1477,7 @@ export default function App() {
         {/* Game details page (over Home or the library) */}
         <Suspense fallback={null}>
         <AnimatePresence>
-          {detailsGame && (
+          {detailsGame && (viewMode === "hero" || viewMode === "library") && (
             <GameDetailsView
               key={detailsGame.id}
               game={detailsGame}

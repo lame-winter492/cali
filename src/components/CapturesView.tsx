@@ -160,6 +160,31 @@ export function CapturesView({
   const [importing, setImporting] = useState(false);
   const [clipActionMessage, setClipActionMessage] = useState("");
 
+  const chooseMedalFolder = async () => {
+    try {
+      const folder = await open({ directory: true, title: "Choose Medal capture folder" });
+      if (typeof folder !== "string") return;
+      localStorage.setItem("cali.medalFolder", folder);
+      await onImportFinished();
+    } catch (error) {
+      setClipActionMessage(String(error));
+    }
+  };
+
+  const copyMedalClipForEditing = async (path: string) => {
+    setImporting(true);
+    try {
+      await api.importClipFile(path);
+      await onImportFinished();
+      setPreviewItem(null);
+      setClipActionMessage("Cali copy ready to edit in Clips.");
+    } catch (error) {
+      setClipActionMessage(String(error));
+    } finally {
+      setImporting(false);
+    }
+  };
+
   const importClips = async () => {
     setImporting(true);
     setClipActionMessage("");
@@ -312,6 +337,17 @@ export function CapturesView({
               onClick={() => void api.openLink("https://medal.tv/login").catch((error) => setClipActionMessage(String(error)))}>
               Medal in browser
             </button>
+            <button type="button" className={chip(false)} onClick={() => void chooseMedalFolder()}>
+              Medal folder
+            </button>
+            {localStorage.getItem("cali.medalFolder") && (
+              <button type="button" className={chip(false)} onClick={() => {
+                localStorage.removeItem("cali.medalFolder");
+                void onImportFinished();
+              }}>
+                Use default Medal folders
+              </button>
+            )}
             <button type="button" className={chip(false)} disabled={importing} onClick={() => void importClips()}>
               {importing ? "Importing…" : "Import video clips"}
             </button>
@@ -551,6 +587,12 @@ export function CapturesView({
                         {pick("Lien copié", "Link copied", "Enlace copiado", "Link kopiert", "Link skopiowany")} · {sharedLink.replace(/^https?:\/\//, "")}
                       </span>
                     )}
+                    {previewItem.id.startsWith("medal:") ? (
+                      <button type="button" className={chip(false)} disabled={importing}
+                        onClick={() => void copyMedalClipForEditing(previewItem.path)}>
+                        {importing ? "Copying…" : "Copy to Cali to edit"}
+                      </button>
+                    ) : <>
                     {previewItem.kind !== "screenshot" && onTrimClip && (
                       <button
                         type="button"
@@ -611,6 +653,7 @@ export function CapturesView({
                     >
                       <Trash2 className="w-4 h-4" strokeWidth={1.85} />
                     </button>
+                    </>}
                     <button
                       type="button"
                       onClick={() => setPreviewItem(null)}
@@ -683,8 +726,9 @@ function CaptureCard({
   onDelete: () => void;
 }) {
   const { pick } = useI18n();
+  const isMedal = item.id.startsWith("medal:");
   const isShot = item.kind === "screenshot";
-  const title = item.custom_title || item.game_name || (isShot ? "Screenshot" : "Clip");
+  const title = item.custom_title || item.game_name || (isMedal ? item.filename : isShot ? "Screenshot" : "Clip");
   const stop = (fn: () => void) => (e: React.MouseEvent) => {
     e.stopPropagation();
     fn();
@@ -700,7 +744,7 @@ function CaptureCard({
 
         {/* Type badge */}
         <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-          {item.auto_captured ? (
+          {isMedal || item.auto_captured ? (
             <span className="px-2 py-1 rounded-md bg-black/60 text-[10px] font-semibold text-white">
               {item.trigger_label || "Auto"}
             </span>
@@ -731,7 +775,7 @@ function CaptureCard({
           </span>
         )}
 
-        {/* Hover actions */}
+        {!isMedal && (
         <div className="absolute bottom-2 right-2 flex items-center gap-0.5 p-0.5 rounded-full bg-black/60 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition">
           <button
             onClick={stop(onTogglePin)}
@@ -763,6 +807,7 @@ function CaptureCard({
             <Trash2 className="w-3.5 h-3.5" strokeWidth={1.8} />
           </button>
         </div>
+        )}
       </div>
 
       <div className="mt-2.5 px-0.5 flex items-baseline justify-between gap-2">

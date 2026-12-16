@@ -29,6 +29,7 @@ const PALETTE_STEPS: Record<AccentPalette, [string, string, string, string]> = {
   ],
   ocean: ["#1d4e73", "#2b73a8", "#56a3d9", "#9cd3f8"],
   sage: ["#1f4b38", "#2f6b4f", "#56a07b", "#96dbb6"],
+  pink: ["#612641", "#a34572", "#ec78ad", "#ffc9e1"],
   amber: ["#664410", "#9c6818", "#d69429", "#f6c96c"],
 };
 

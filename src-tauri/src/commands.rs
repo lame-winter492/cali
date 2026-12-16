@@ -2147,8 +2147,15 @@ pub fn take_screenshot(app: AppHandle) -> Result<CaptureItem, String> {
 }
 
 #[tauri::command]
-pub fn list_captures(app: AppHandle) -> Vec<CaptureItem> {
-    capture::list_captures(&app)
+pub async fn list_captures(app: AppHandle, medal_folder: Option<String>) -> Result<Vec<CaptureItem>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let mut items = capture::list_captures(&app);
+        capture::append_medal_clips(&app, medal_folder.as_deref(), &mut items);
+        items.sort_by(|a, b| b.created_at.cmp(&a.created_at));
+        items
+    })
+    .await
+    .map_err(|error| error.to_string())
 }
 
 #[tauri::command]
