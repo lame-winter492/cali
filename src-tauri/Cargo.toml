@@ -1,6 +1,6 @@
 [package]
 name = "cali"
-version = "2.0.4"
+version = "2.0.5"
 description = "Cali — Minimalist PC Game Launcher, Optimizer & GPU Replay Studio"
 license-file = "../LICENSE.md"
 edition = "2021"
@@ -29,6 +29,7 @@ sysinfo = "0.33"
 gilrs = "0.11.2"
 sha2 = "0.10"
 semver = "1.0.28"
+tokio = { version = "1.54.1", features = ["sync", "time"] }
 
 [target.'cfg(windows)'.dependencies]
 winreg = "0.55"

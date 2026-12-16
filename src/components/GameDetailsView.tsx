@@ -9,6 +9,7 @@ import { useI18n } from "../lib/i18n";
 import { gameHeroSrc, gameLogoSrc } from "./GameCover";
 import { CollectionMenu } from "./CollectionMenu";
 import { ProtonBadge } from "./ProtonBadge";
+import { EpicPlaytimeSync } from "./EpicPlaytimeSync";
 
 interface GameDetailsViewProps {
   game: Game;
@@ -19,7 +20,6 @@ interface GameDetailsViewProps {
   onStop: (game: Game) => void;
   onToggleFavorite: (game: Game) => void;
   onOpenFolder: (game: Game) => void;
-  onSetEpicPlaytime: (gameId: string, minutes: number | null) => Promise<void>;
   onClose: () => void;
 }
 
@@ -33,7 +33,6 @@ export function GameDetailsView({
   onStop,
   onToggleFavorite,
   onOpenFolder,
-  onSetEpicPlaytime,
   onClose,
 }: GameDetailsViewProps) {
   const { pick, lang } = useI18n();
@@ -44,24 +43,6 @@ export function GameDetailsView({
   const [aboutOpen, setAboutOpen] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
   const [shot, setShot] = useState<string | null>(null);
-  const [editingPlaytime, setEditingPlaytime] = useState(false);
-  const [epicHours, setEpicHours] = useState("");
-  const [epicMinutes, setEpicMinutes] = useState("");
-  const [savingPlaytime, setSavingPlaytime] = useState(false);
-  const [playtimeError, setPlaytimeError] = useState("");
-
-  const saveEpicPlaytime = async (total: number | null) => {
-    setSavingPlaytime(true);
-    setPlaytimeError("");
-    try {
-      await onSetEpicPlaytime(game.id, total);
-      setEditingPlaytime(false);
-    } catch (error) {
-      setPlaytimeError(String(error));
-    } finally {
-      setSavingPlaytime(false);
-    }
-  };
 
   useEffect(() => {
     let alive = true;
@@ -86,12 +67,11 @@ export function GameDetailsView({
       if (e.key !== "Escape") return;
       e.stopImmediatePropagation();
       if (shot) setShot(null);
-      else if (editingPlaytime) setEditingPlaytime(false);
       else onClose();
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
-  }, [shot, editingPlaytime, onClose]);
+  }, [shot, onClose]);
 
   const logo = gameLogoSrc(game);
   const uninstalled = game.source === "steam" && !game.install_dir;
@@ -156,64 +136,7 @@ export function GameDetailsView({
             {game.last_played > 0 && <span>{formatLastPlayed(game.last_played)}</span>}
             {game.size_on_disk > 0 && <span>{formatSize(game.size_on_disk)}</span>}
             <ProtonBadge game={game} />
-            {game.source === "epic" && !editingPlaytime && (
-              <button
-                type="button"
-                onClick={() => {
-                  setEpicHours(String(Math.floor(game.playtime_minutes / 60)));
-                  setEpicMinutes(String(game.playtime_minutes % 60));
-                  setPlaytimeError("");
-                  setEditingPlaytime(true);
-                }}
-                className="rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white hover:bg-black/80"
-              >
-                {pick("Renseigner le temps de jeu Epic", "Set Epic playtime")}
-              </button>
-            )}
           </div>
-          {editingPlaytime && (
-            <form
-              className="mt-4 max-w-xl rounded-2xl border border-white/10 bg-zinc-950/85 p-4"
-              onSubmit={(event) => {
-                event.preventDefault();
-                if (savingPlaytime) return;
-                const hours = Number(epicHours);
-                const minutes = Number(epicMinutes);
-                if (!Number.isInteger(hours) || hours < 0 || hours > 1_000_000 ||
-                    !Number.isInteger(minutes) || minutes < 0 || minutes > 59) return;
-                void saveEpicPlaytime(hours * 60 + minutes);
-              }}
-            >
-              <p className="mb-3 text-xs leading-relaxed text-white/70">
-                {pick(
-                  "Saisissez le total affiché dans la bibliothèque Epic. Cali ajoutera les nouvelles sessions qu’il enregistre.",
-                  "Enter the total shown in your Epic library. Cali will add new sessions it records."
-                )}
-              </p>
-              <div className="flex flex-wrap items-end gap-3">
-                <label className="grid gap-1 text-xs text-white/70">
-                  {pick("Heures", "Hours")}
-                  <input autoFocus type="number" min="0" max="1000000" step="1" required
-                    value={epicHours} onChange={(event) => setEpicHours(event.target.value)}
-                    className="w-24 rounded-md border border-white/10 bg-white/10 px-2 py-1.5 text-white" />
-                </label>
-                <label className="grid gap-1 text-xs text-white/70">
-                  {pick("Minutes", "Minutes")}
-                  <input type="number" min="0" max="59" step="1" required
-                    value={epicMinutes} onChange={(event) => setEpicMinutes(event.target.value)}
-                    className="w-20 rounded-md border border-white/10 bg-white/10 px-2 py-1.5 text-white" />
-                </label>
-                <button type="submit" disabled={savingPlaytime} className="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-zinc-950 disabled:opacity-50">
-                  {pick("Enregistrer", "Save")}
-                </button>
-                <button type="button" disabled={savingPlaytime} onClick={() => void saveEpicPlaytime(null)}
-                  className="rounded-full px-3 py-1.5 text-xs text-white/75 hover:bg-white/10 disabled:opacity-50">
-                  {pick("Réinitialiser", "Reset")}
-                </button>
-              </div>
-              {playtimeError && <p role="alert" className="mt-2 text-xs text-red-300">{playtimeError}</p>}
-            </form>
-          )}
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <button
               type="button"
@@ -265,6 +188,7 @@ export function GameDetailsView({
       {/* Body */}
       <div className="px-[4vw] pb-16 grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0 flex flex-col gap-8">
+          {game.source === "epic" && <EpicPlaytimeSync />}
           {loading && <p className="text-sm text-white/40">{pick("Chargement…", "Loading…", "Cargando…", "Wird geladen…", "Wczytywanie…")}</p>}
 
           {details?.short_description && (

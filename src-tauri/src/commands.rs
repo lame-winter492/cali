@@ -269,23 +269,6 @@ pub fn get_games_cached(app: &AppHandle) -> Vec<Game> {
     build_games(app, false)
 }
 
-#[tauri::command]
-pub fn set_epic_playtime_total(
-    app: AppHandle,
-    game_id: String,
-    total_minutes: Option<u64>,
-) -> Result<u64, String> {
-    if total_minutes.is_some_and(|minutes| minutes > 60_000_059) {
-        return Err(crate::tr!("Le temps de jeu saisi est trop élevé", "Playtime total is too large"));
-    }
-    let settings = load_settings(&app);
-    let library = library_snapshot(&settings.enabled_plugins, false);
-    let game = library.epic.iter().find(|game| game.id == game_id)
-        .ok_or_else(|| crate::tr!("Jeu Epic introuvable", "Epic game not found"))?;
-    let tracked = crate::epic_playtime::tracked_minutes(&settings.game_daily_playtime, &game_id);
-    crate::epic_playtime::save_import(&app, game_id, total_minutes, tracked)?;
-    Ok(game.playtime_minutes.max(total_minutes.unwrap_or(tracked)))
-}
 
 fn build_games(app: &AppHandle, rescan: bool) -> Vec<Game> {
     let settings = load_settings(app);
@@ -302,6 +285,7 @@ fn build_games(app: &AppHandle, rescan: bool) -> Vec<Game> {
         std::thread::spawn(move || optimizer::preassign_games_to_dgpu(&exes));
     }
     let epic_imports = crate::epic_playtime::epic_playtime_imports(app);
+    let epic_totals = crate::epic_account::totals(app);
     let fav_set: HashSet<String> = settings.favorites.into_iter().collect();
 
     let mut games = library.steam.clone();
@@ -430,7 +414,15 @@ fn build_games(app: &AppHandle, rescan: bool) -> Vec<Game> {
         } else {
             None
         };
-        g.playtime_minutes = g.playtime_minutes.max(imported_total.unwrap_or(tracked_total));
+        let epic_total = if g.source == "epic" {
+            g.id.strip_prefix("epic_")
+                .and_then(|artifact| epic_totals.get(&artifact.to_ascii_lowercase()).copied())
+        } else {
+            None
+        };
+        g.playtime_minutes = epic_total.unwrap_or_else(|| {
+            g.playtime_minutes.max(imported_total.unwrap_or(tracked_total))
+        });
 
         if g.playtime_2weeks_minutes == 0 {
             let log_14d: u64 = log_analytics

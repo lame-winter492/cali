@@ -1492,12 +1492,6 @@ export default function App() {
               onStop={(g) => void handleStop(g)}
               onToggleFavorite={(g) => void handleToggleFavorite(g)}
               onOpenFolder={(g) => void handleOpenFolder(g)}
-              onSetEpicPlaytime={async (gameId, minutes) => {
-                const total = await api.setEpicPlaytimeTotal(gameId, minutes);
-                setGames((previous) => previous.map((game) =>
-                  game.id === gameId ? { ...game, playtime_minutes: total } : game
-                ));
-              }}
               onClose={() => setDetailsGameId(null)}
             />
           )}

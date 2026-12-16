@@ -114,6 +114,12 @@ export interface AchievementOverviewGame {
   }[];
 }
 
+export interface EpicSyncStatus {
+  connected: boolean;
+  last_synced: number;
+  needs_sign_in: boolean;
+}
+
 export const api = {
   getPlatformInfo: () => invoke<PlatformInfo>("get_platform_info"),
   getSteamPath: () => invoke<string | null>("get_steam_path"),
@@ -147,8 +153,12 @@ export const api = {
     invoke<AppSettings>("update_discord_settings", { enabled, clientId, webhookUrl }),
   getDiscordRpcStatus: () => invoke<DiscordRpcStatus>("get_discord_rpc_status"),
   getPcGames: (rescan = false) => invoke<FoundGame[]>("get_pc_games", { rescan }),
-  setEpicPlaytimeTotal: (gameId: string, totalMinutes: number | null) =>
-    invoke<number>("set_epic_playtime_total", { gameId, totalMinutes }),
+  epicSyncStatus: () => invoke<EpicSyncStatus>("epic_sync_status"),
+  openEpicPlaytimeLogin: () => invoke<void>("open_epic_playtime_login"),
+  connectEpicPlaytime: (authorizationCode: string) =>
+    invoke<EpicSyncStatus>("connect_epic_playtime", { authorizationCode }),
+  refreshEpicPlaytime: () => invoke<EpicSyncStatus>("refresh_epic_playtime"),
+  disconnectEpicPlaytime: () => invoke<EpicSyncStatus>("disconnect_epic_playtime"),
   getGameInstallInfo: (gameId: string) => invoke<GameInstallInfo>("get_game_install_info", { gameId }),
   getProtonDbSummary: (appid: string) => invoke<ProtonDbSummary | null>("get_protondb_summary", { appid }),
   openLink: (url: string) => invoke<void>("open_link", { url }),

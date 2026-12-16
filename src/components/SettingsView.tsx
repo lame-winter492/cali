@@ -48,6 +48,7 @@ import { ActivityHeatmap } from "./ActivityHeatmap";
 import { PluginsPanel } from "./PluginsPanel";
 import { GamepadSettingsCard } from "./GamepadSettingsCard";
 import { UpdaterSettingsCard } from "./UpdaterSettingsCard";
+import { EpicPlaytimeSync } from "./EpicPlaytimeSync";
 import { BoostPanel } from "./BoostPanel";
 import { AchievementsPanel } from "./AchievementsPanel";
 import { StreamableCard } from "./StreamableCard";
@@ -2267,6 +2268,8 @@ export function SettingsView({
                   autoUpdate={settings.auto_update ?? true}
                   onChange={(next) => onUpdatePreferences({ auto_update: next })}
                 />
+
+                <EpicPlaytimeSync />
 
                 {/* Intégrations Discord */}
                 <div className="rounded-2xl bg-white/[0.05] p-5 flex flex-col gap-5">

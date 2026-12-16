@@ -4,6 +4,7 @@ mod commands;
 mod diagnostics;
 mod discord_rpc;
 mod epic_local;
+mod epic_account;
 mod epic_playtime;
 mod game_scan;
 mod gamepad;
@@ -105,6 +106,7 @@ pub fn run() {
             }
             let rt_app = handle.clone();
             optimizer::start_realtime_boost_daemon(rt_app);
+            epic_account::start_sync(handle.clone());
             watcher::start_background_watcher(handle);
             Ok(())
         })
@@ -114,7 +116,11 @@ pub fn run() {
             get_launcher_diagnostics,
             export_launcher_diagnostics,
             get_games,
-            commands::set_epic_playtime_total,
+            epic_account::epic_sync_status,
+            epic_account::open_epic_playtime_login,
+            epic_account::connect_epic_playtime,
+            epic_account::refresh_epic_playtime,
+            epic_account::disconnect_epic_playtime,
             get_playtime_analytics,
             launch_game,
             get_running_games,
