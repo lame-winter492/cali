@@ -1401,12 +1401,37 @@ pub fn import_video(app: &AppHandle, path: String) -> Result<(), String> {
     Ok(())
 }
 
+#[derive(Deserialize)]
+#[serde(default)]
+pub struct ClipEditOptions {
+    title: String,
+    speed: f64,
+    volume: f64,
+    aspect: String,
+    max_size: u32,
+    fps: u32,
+}
+
+impl Default for ClipEditOptions {
+    fn default() -> Self {
+        Self {
+            title: String::new(),
+            speed: 1.0,
+            volume: 1.0,
+            aspect: "original".into(),
+            max_size: 0,
+            fps: 0,
+        }
+    }
+}
+
 pub fn trim_clip(
     app: &AppHandle,
     path: String,
     start_sec: f64,
     end_sec: f64,
     format: ClipFormat,
+    options: ClipEditOptions,
 ) -> Result<CaptureItem, String> {
     if !is_ffmpeg_available() {
         return Err(crate::tr!("FFmpeg introuvable dans le PATH système", "FFmpeg was not found in the system PATH"));
@@ -1414,6 +1439,19 @@ pub fn trim_clip(
     if !start_sec.is_finite() || !end_sec.is_finite() || start_sec < 0.0 || (end_sec - start_sec) < 0.4 {
         return Err(crate::tr!("La durée de découpe doit être d'au moins 0,4 s", "The trimmed clip must be at least 0.4 s long"));
     }
+
+    if !(0.5..=2.0).contains(&options.speed) || !(0.0..=1.0).contains(&options.volume)
+        || !matches!(options.max_size, 0 | 720 | 1080) || !matches!(options.fps, 0 | 30 | 60)
+    {
+        return Err("Invalid clip export settings.".into());
+    }
+    let ratio = match options.aspect.as_str() {
+        "original" => None,
+        "landscape" => Some("16/9"),
+        "square" => Some("1"),
+        "portrait" => Some("9/16"),
+        _ => return Err("Invalid crop preset.".into()),
+    };
 
     let base = captures_dir(app)?;
     let src = PathBuf::from(&path);
@@ -1437,12 +1475,32 @@ pub fn trim_clip(
     let out_path = base.join(&filename);
     let temp_path = base.join(format!("clip_export_{ts}_{seq}.part"));
     let start = format!("{start_sec:.3}");
-    let length = format!("{:.3}", end_sec - start_sec);
+    let length = format!("{:.6}", (end_sec - start_sec) / options.speed);
+    let mut video_filters = Vec::new();
+    if let Some(ratio) = ratio {
+        video_filters.push(format!("crop='min(iw,ih*({ratio}))':'min(ih,iw/({ratio}))'"));
+    }
+    if options.max_size > 0 {
+        let size = options.max_size;
+        video_filters.push(format!("scale='min(iw,{size})':'min(ih,{size})':force_original_aspect_ratio=decrease:force_divisible_by=2"));
+    } else {
+        video_filters.push("scale=trunc(iw/2)*2:trunc(ih/2)*2".into());
+    }
+    if options.speed != 1.0 {
+        video_filters.push(format!("setpts=(PTS-STARTPTS)/{}", options.speed));
+    }
+    if options.fps > 0 {
+        video_filters.push(format!("fps={}", options.fps));
+    }
+    let video_filter = video_filters.join(",");
+    let audio_filter = format!("atempo={},volume={}", options.speed, options.volume);
+
 
     let result = Command::new("ffmpeg")
         .args(["-y", "-hide_banner", "-loglevel", "error", "-protocol_whitelist", "file", "-ss", &start, "-i"])
         .arg(&canon_src)
-        .args(["-t", &length, "-map", "0:v:0", "-map", "0:a?", "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2"])
+        .args(["-t", &length, "-map", "0:v:0", "-map", "0:a?", "-vf", &video_filter])
+        .args(if options.volume == 0.0 { vec!["-an"] } else { vec!["-af", &audio_filter] })
         .args(format.ffmpeg_options())
         .args(["-f", ext])
         .arg(&temp_path)
@@ -1464,7 +1522,11 @@ pub fn trim_clip(
     }
 
     let game_name = prev_meta.as_ref().and_then(|m| m.game_name.clone());
-    let custom_title = prev_meta.as_ref().and_then(|m| m.custom_title.clone());
+    let custom_title = if options.title.trim().is_empty() {
+        prev_meta.as_ref().and_then(|m| m.custom_title.clone())
+    } else {
+        Some(options.title.trim().chars().take(100).collect())
+    };
     let shifted_markers: Vec<ClipMarker> = prev_meta
         .as_ref()
         .map(|m| {
@@ -1472,7 +1534,7 @@ pub fn trim_clip(
                 .iter()
                 .filter(|mk| mk.time_sec >= start_sec && mk.time_sec <= end_sec)
                 .map(|mk| ClipMarker {
-                    time_sec: (mk.time_sec - start_sec).max(0.0),
+                    time_sec: (mk.time_sec - start_sec).max(0.0) / options.speed,
                     label: mk.label.clone(),
                     kind: mk.kind.clone(),
                 })
@@ -1562,7 +1624,7 @@ pub fn get_clip_waveform(app: &AppHandle, path: String) -> Result<Vec<f32>, Stri
     }
 
     let Ok(output) = Command::new("ffmpeg")
-        .args(["-hide_banner", "-loglevel", "error", "-i"])
+        .args(["-hide_banner", "-loglevel", "error", "-protocol_whitelist", "file", "-i"])
         .arg(&canon_src)
         .args(["-vn", "-ac", "1", "-ar", "200", "-f", "s16le", "-"])
         .stdin(Stdio::null())
@@ -1570,12 +1632,12 @@ pub fn get_clip_waveform(app: &AppHandle, path: String) -> Result<Vec<f32>, Stri
         .no_window()
         .output()
     else {
-        return Ok(vec![0.12; BARS]);
+        return Ok(Vec::new());
     };
 
     let bytes = output.stdout;
     if !output.status.success() || bytes.len() < 4 {
-        return Ok(vec![0.12; BARS]);
+        return Ok(Vec::new());
     }
 
     let sample_count = bytes.len() / 2;

@@ -1329,8 +1329,8 @@ export default function App() {
                 onTakeScreenshot={handleTakeScreenshot}
                 onDeleteCapture={handleDeleteCapture}
                 onImportFinished={loadCaptures}
-                onTrimClip={async (path, start, end, format) => {
-                  const item = await api.trimClip(path, start, end, format);
+                onTrimClip={async (path, start, end, format, options) => {
+                  const item = await api.trimClip(path, start, end, format, options);
                   setCaptures((prev) => [item, ...prev]);
                   showToast(pick("Copie exportée", "Exported clip saved"));
                 }}

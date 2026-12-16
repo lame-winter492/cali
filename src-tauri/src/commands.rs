@@ -2122,8 +2122,9 @@ pub async fn trim_clip(
     start_sec: f64,
     end_sec: f64,
     format: Option<capture::ClipFormat>,
+    options: Option<capture::ClipEditOptions>,
 ) -> Result<CaptureItem, String> {
-    tauri::async_runtime::spawn_blocking(move || capture::trim_clip(&app, path, start_sec, end_sec, format.unwrap_or_default()))
+    tauri::async_runtime::spawn_blocking(move || capture::trim_clip(&app, path, start_sec, end_sec, format.unwrap_or_default(), options.unwrap_or_default()))
         .await.map_err(|error| error.to_string())?
 }
 
@@ -2202,8 +2203,10 @@ pub async fn share_clip_link(
 }
 
 #[tauri::command]
-pub fn get_clip_waveform(app: AppHandle, path: String) -> Result<Vec<f32>, String> {
-    capture::get_clip_waveform(&app, path)
+pub async fn get_clip_waveform(app: AppHandle, path: String) -> Result<Vec<f32>, String> {
+    tauri::async_runtime::spawn_blocking(move || capture::get_clip_waveform(&app, path))
+        .await
+        .map_err(|error| error.to_string())?
 }
 
 #[tauri::command]

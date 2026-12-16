@@ -17,13 +17,14 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import type { CaptureItem, ClipFormat, ReplayStatus } from "../types";
+import type { CaptureItem, ClipEditOptions, ClipFormat, ReplayStatus } from "../types";
 import { dlog } from "../lib/debug";
 import { OVERLAY_FADE } from "../lib/overlayMotion";
 import { usePlatformInfo } from "../lib/platformInfo";
 import { api, formatSize, resolveImageSrc } from "../lib/tauri";
 import { useI18n } from "../lib/i18n";
 import { ClipIcon } from "./BrandLogo";
+import { ClipEditor } from "./ClipEditor";
 import { CustomVideoPlayer } from "./CustomVideoPlayer";
 
 type CaptureFilter = "all" | "clip" | "auto" | "pinned" | "screenshot";
@@ -45,7 +46,7 @@ interface CapturesViewProps {
   onTakeScreenshot: () => Promise<void>;
   onDeleteCapture: (path: string) => Promise<void>;
   /** Saves the [start, end] part of a clip as a new clip. */
-  onTrimClip?: (path: string, startSec: number, endSec: number, format: ClipFormat) => Promise<void>;
+  onTrimClip?: (path: string, startSec: number, endSec: number, format: ClipFormat, options?: ClipEditOptions) => Promise<void>;
   /** Uploads a clip and copies a share link; resolves to the link. */
   onShareLink?: (path: string) => Promise<string | null>;
   onOpenFolder: () => Promise<void>;
@@ -251,12 +252,13 @@ export function CapturesView({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.stopPropagation();
-        setPreviewItem(null);
+        if (trimMode) setTrimMode(false);
+        else setPreviewItem(null);
       }
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
-  }, [previewItem]);
+  }, [previewItem, trimMode]);
 
   const gameNames = useMemo(() => {
     const set = new Set<string>();
@@ -700,21 +702,19 @@ export function CapturesView({
                         className="max-h-full max-w-full object-contain"
                       />
                     </div>
+                  ) : trimMode && onTrimClip ? (
+                    <ClipEditor
+                      key={previewItem.path}
+                      clip={previewItem}
+                      onClose={() => setTrimMode(false)}
+                      onExport={(start, end, format, options) =>
+                        onTrimClip(previewItem.path, start, end, format, options)}
+                    />
                   ) : (
                     <CustomVideoPlayer
                       src={resolveImageSrc(previewItem.path)}
                       markers={previewItem.markers}
                       loop={false}
-                      trimMode={trimMode}
-                      onTrimModeChange={setTrimMode}
-                      onTrimClip={
-                        onTrimClip
-                          ? async (start, end, format) => {
-                              await onTrimClip(previewItem.path, start, end, format);
-                              setTrimMode(false);
-                            }
-                          : undefined
-                      }
                     />
                   )}
                 </div>

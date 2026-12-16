@@ -1,3 +1,12 @@
+export interface ClipEditOptions {
+  title: string;
+  speed: number;
+  volume: number;
+  aspect: "original" | "landscape" | "square" | "portrait";
+  max_size: number;
+  fps: number;
+}
+
 export type ClipFormat = "mp4" | "webm" | "mov";
 export type AccentPalette = "mono" | "ocean" | "sage" | "amber" | "pink" | "custom";
 export type GlassIntensity = "subtle" | "normal" | "strong";
