@@ -1,6 +1,6 @@
 <div align="center">
   <img src="website/public/cali-logo.png" alt="Cali logo" width="96" />
-  <h1>Cali</h1>
+  <h1>Cali 1.0 Alpha</h1>
   <p><strong>Every game you own in one clean launcher, with instant replay, auto-clips and a real-time performance boost.</strong></p>
 
   <p>
@@ -24,6 +24,8 @@ It is built with Tauri and Rust: a small native app, not an Electron wrapper.
 ---
 
 ## Features
+
+On Home, press **Ctrl+F** to search the game library. Use the arrow keys to browse results, Enter to open a game, or Esc to close search.
 
 ### One library for every store
 - **Detected automatically:** Steam, Epic Games, Riot Games, Battle.net, Ubisoft Connect, EA App, GOG Galaxy,

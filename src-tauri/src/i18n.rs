@@ -10,6 +10,13 @@ fn is_french_code(lang: &str) -> bool {
     lang.trim().eq_ignore_ascii_case("fr")
 }
 
+pub fn supported_language(raw: &str) -> Option<&'static str> {
+    let code = raw.trim().split(['-', '_']).next()?;
+    ["fr", "en", "es", "de", "pl", "ja", "ru"]
+        .into_iter()
+        .find(|lang| lang.eq_ignore_ascii_case(code))
+}
+
 pub fn set_language(lang: &str) {
     FRENCH.store(is_french_code(lang), Ordering::Relaxed);
 }
@@ -40,10 +47,18 @@ mod tests {
     // Tests never switch the global language: others run in parallel and
     // expect the default (English) messages.
     #[test]
+    fn supported_languages_normalize_locale_codes() {
+        assert_eq!(super::supported_language(" JA-jp "), Some("ja"));
+        assert_eq!(super::supported_language("ru_RU"), Some("ru"));
+        assert_eq!(super::supported_language(""), None);
+        assert_eq!(super::supported_language("unknown"), None);
+    }
+
+    #[test]
     fn french_only_for_fr() {
         assert!(super::is_french_code("fr"));
         assert!(super::is_french_code(" FR "));
-        for other in ["en", "es", "de", "pl", ""] {
+        for other in ["en", "es", "de", "pl", "ja", "ru", ""] {
             assert!(!super::is_french_code(other));
         }
     }

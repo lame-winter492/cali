@@ -2293,11 +2293,11 @@ export function SettingsView({
                   </div>
 
                   <div className="flex items-center justify-between gap-4">
-                    <div className="text-sm font-semibold text-white">Discord Rich Presence</div>
-                    <CorbelSwitch on={presenceEnabled} onChange={setPresenceEnabled} label="Discord Rich Presence" />
+                    <div className="text-sm font-semibold text-white">{pick("Discord Rich Presence", "Discord Rich Presence")}</div>
+                    <CorbelSwitch on={presenceEnabled} onChange={setPresenceEnabled} label={pick("Discord Rich Presence", "Discord Rich Presence")} />
                   </div>
                   <label className="flex flex-col gap-1.5 text-xs font-medium text-white/75">
-                    Discord Application ID
+                    {pick("ID d’application Discord", "Discord Application ID")}
                     <input
                       type="text"
                       inputMode="numeric"

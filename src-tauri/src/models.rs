@@ -386,8 +386,8 @@ pub struct PreferencesPayload {
     pub hide_unplayed_quick: bool,
     pub minimize_on_launch: bool,
     pub process_poll_secs: u32,
-    #[serde(default = "default_language")]
-    pub language: String,
+    #[serde(default)]
+    pub language: Option<String>,
     #[serde(default = "default_true")]
     pub auto_update: bool,
 }

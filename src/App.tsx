@@ -633,7 +633,7 @@ export default function App() {
       minimize_on_launch:
         patch.minimize_on_launch ?? settings.minimize_on_launch ?? false,
       process_poll_secs: patch.process_poll_secs ?? settings.process_poll_secs ?? 3,
-      language: patch.language ?? settings.language ?? detectSystemLanguage(),
+      language: patch.language,
       auto_update: patch.auto_update ?? settings.auto_update ?? true,
     };
     const updated = await api.updatePreferences(nextPrefs);

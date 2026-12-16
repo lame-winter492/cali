@@ -1220,12 +1220,14 @@ pub fn update_preferences(
     settings.minimize_on_launch = preferences.minimize_on_launch;
     settings.process_poll_secs = preferences.process_poll_secs.clamp(2, 15);
     settings.auto_update = preferences.auto_update;
-    settings.language = match preferences.language.trim().to_ascii_lowercase().as_str() {
-        "en" | "es" | "de" | "fr" | "pl" => preferences.language.trim().to_ascii_lowercase(),
-        _ => "fr".to_string(),
-    };
-    crate::i18n::set_language(&settings.language);
+    let language = preferences.language.as_deref().and_then(crate::i18n::supported_language);
+    if let Some(language) = language {
+        settings.language = language.to_string();
+    }
     save_settings_to_disk(&app, &settings)?;
+    if let Some(language) = language {
+        crate::i18n::set_language(language);
+    }
     Ok(settings)
 }
 

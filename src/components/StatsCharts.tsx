@@ -197,6 +197,8 @@ export function ActivityKpiGrid({
       es: ["Dom.", "Lun.", "Mar.", "Mié.", "Jue.", "Vie.", "Sáb."],
       de: ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."],
       pl: ["Nd.", "Pn.", "Wt.", "Śr.", "Cz.", "Pt.", "So."],
+      ja: ["日", "月", "火", "水", "木", "金", "土"],
+      ru: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
     };
     const weekdays = weekdaysByLang[lang];
     return series7.map((_, idx) => {
@@ -1383,6 +1385,8 @@ const WEEKDAY_LABELS_BY_LANG = {
   es: ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
   de: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
   pl: ["Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd"],
+  ja: ["月", "火", "水", "木", "金", "土", "日"],
+  ru: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
 };
 const DAYPART_LABELS_BY_LANG = {
   fr: ["00h – 08h", "08h – 12h", "12h – 18h", "18h – 00h"],
@@ -1390,6 +1394,8 @@ const DAYPART_LABELS_BY_LANG = {
   es: ["00h – 08h", "08h – 12h", "12h – 18h", "18h – 00h"],
   de: ["00 – 08 Uhr", "08 – 12 Uhr", "12 – 18 Uhr", "18 – 00 Uhr"],
   pl: ["00:00 – 08:00", "08:00 – 12:00", "12:00 – 18:00", "18:00 – 00:00"],
+  ja: ["00:00 – 08:00", "08:00 – 12:00", "12:00 – 18:00", "18:00 – 00:00"],
+  ru: ["00:00 – 08:00", "08:00 – 12:00", "12:00 – 18:00", "18:00 – 00:00"],
 };
 
 export function PlaytimeByHourHeatmap({
@@ -1771,6 +1777,8 @@ const WRAPPED_DAY_NAMES_BY_LANG = {
   es: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"],
   de: ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
   pl: ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota", "Niedziela"],
+  ja: ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"],
+  ru: ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"],
 };
 const WRAPPED_SLOT_NAMES_BY_LANG = {
   fr: ["Nuit (0h-8h)", "Matin (8h-12h)", "Après-midi", "Soirée"],
@@ -1778,6 +1786,8 @@ const WRAPPED_SLOT_NAMES_BY_LANG = {
   es: ["Madrugada (0h-8h)", "Mañana (8h-12h)", "Tarde", "Noche"],
   de: ["Nacht (0-8 Uhr)", "Vormittag (8-12 Uhr)", "Nachmittag", "Abend"],
   pl: ["Noc (0:00-8:00)", "Rano (8:00-12:00)", "Popołudnie", "Wieczór"],
+  ja: ["深夜（0時～8時）", "朝（8時～12時）", "午後", "夜"],
+  ru: ["Ночь (0:00–8:00)", "Утро (8:00–12:00)", "День", "Вечер"],
 };
 
 function monthKeyOffset(offsetMonths: number, locale: string): { ym: string; label: string } {

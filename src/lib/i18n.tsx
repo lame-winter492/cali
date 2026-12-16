@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, type ReactNode } from "react";
 import type { AppLanguage } from "../types";
 import { PL_DICTIONARY } from "./i18n.pl";
+import { JA_DICTIONARY, RU_DICTIONARY } from "./i18n.extra";
 
 export const LANGUAGE_OPTIONS: { id: AppLanguage; label: string; native: string }[] = [
   { id: "fr", label: "Français", native: "FR" },
@@ -8,6 +9,8 @@ export const LANGUAGE_OPTIONS: { id: AppLanguage; label: string; native: string 
   { id: "es", label: "Español", native: "ES" },
   { id: "de", label: "Deutsch", native: "DE" },
   { id: "pl", label: "Polski", native: "PL" },
+  { id: "ja", label: "日本語", native: "JA" },
+  { id: "ru", label: "Русский", native: "RU" },
 ];
 
 export const LOCALE_BY_LANG: Record<AppLanguage, string> = {
@@ -16,6 +19,8 @@ export const LOCALE_BY_LANG: Record<AppLanguage, string> = {
   es: "es-ES",
   de: "de-DE",
   pl: "pl-PL",
+  ja: "ja-JP",
+  ru: "ru-RU",
 };
 
 export function detectSystemLanguage(): AppLanguage {
@@ -29,9 +34,8 @@ export function detectSystemLanguage(): AppLanguage {
   ];
   for (const raw of candidates) {
     const code = raw.trim().toLowerCase().split(/[-_]/)[0];
-    if (code === "fr" || code === "en" || code === "es" || code === "de" || code === "pl") {
-      return code;
-    }
+    const supported = LANGUAGE_OPTIONS.find(({ id }) => id === code);
+    if (supported) return supported.id;
   }
   return "en";
 }
@@ -39,11 +43,8 @@ export function detectSystemLanguage(): AppLanguage {
 let activeLang: AppLanguage = detectSystemLanguage();
 
 export function normalizeLang(raw?: string | null): AppLanguage {
-  const clean = raw?.trim().toLowerCase();
-  if (clean === "fr" || clean === "en" || clean === "es" || clean === "de" || clean === "pl") {
-    return clean;
-  }
-  return detectSystemLanguage();
+  const clean = raw?.trim().toLowerCase().split(/[-_]/)[0];
+  return LANGUAGE_OPTIONS.find(({ id }) => id === clean)?.id ?? detectSystemLanguage();
 }
 
 export function getActiveLanguage(): AppLanguage {
@@ -63,6 +64,10 @@ export function pickText(
   pl?: string
 ): string {
   switch (lang) {
+    case "ja":
+      return JA_DICTIONARY[en] ?? en;
+    case "ru":
+      return RU_DICTIONARY[en] ?? en;
     case "pl":
       return pl ?? PL_DICTIONARY[en] ?? en;
     case "en":

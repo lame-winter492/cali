@@ -97,7 +97,7 @@ export function UpdaterSettingsCard({
         <div className="text-xs font-medium text-white/45 uppercase tracking-wider">
           {pick("Mises à jour", "Updates", "Actualizaciones", "Updates", "Aktualizacje")}
         </div>
-        {version && <span className="text-[11px] text-white/55">Cali v{version}</span>}
+        {version && <span className="text-[11px] text-white/55" title={"Build " + version}>Cali 1.0 Alpha</span>}
       </div>
 
       <div className="flex items-center justify-between gap-4">
@@ -155,21 +155,21 @@ export function UpdaterSettingsCard({
       <div className="border-t border-white/10 pt-4 flex flex-wrap items-center gap-2">
         <button type="button" disabled={busy || loadingVersions} onClick={() => void loadOlderVersions()}
           className="h-8 px-3.5 rounded-full bg-white/[0.08] text-white/80 text-xs font-semibold disabled:opacity-60">
-          {loadingVersions ? "Loading versions…" : "Find older versions"}
+          {loadingVersions ? pick("Chargement des versions…", "Loading versions…") : pick("Versions antérieures", "Find older versions")}
         </button>
         {!!olderVersions?.length && (
           <>
-            <select aria-label="Older Cali version" value={selectedVersion} disabled={busy || loadingVersions}
+            <select aria-label={pick("Versions antérieures", "Find older versions")} value={selectedVersion} disabled={busy || loadingVersions}
               onChange={(event) => setSelectedVersion(event.target.value)} className="h-8 rounded-md bg-zinc-800 px-2 text-xs">
               {olderVersions.map((older) => <option key={older} value={older}>Cali v{older}</option>)}
             </select>
             <button type="button" disabled={busy || loadingVersions} onClick={() => void handleRollback()}
               className="h-8 px-3.5 rounded-full bg-white text-zinc-950 text-xs font-semibold disabled:opacity-60">
-              Install older version
+              {pick("Installer une ancienne version", "Install older version")}
             </button>
           </>
         )}
-        {olderVersions?.length === 0 && <span className="text-xs text-white/60">No older signed releases found.</span>}
+        {olderVersions?.length === 0 && <span className="text-xs text-white/60">{pick("Aucune version antérieure signée trouvée.", "No older signed releases found.")}</span>}
         {versionError && <p role="alert" className="basis-full text-xs text-red-300">{versionError}</p>}
       </div>
     </div>
