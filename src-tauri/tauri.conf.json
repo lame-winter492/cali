@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Kuro",
-  "version": "2.0.0",
-  "identifier": "com.personal.steamlauncher",
+  "productName": "Cali",
+  "version": "2.0.1",
+  "identifier": "com.personal.cali",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Kuro",
+        "title": "Cali",
         "width": 1360,
         "height": 820,
         "minWidth": 1080,
@@ -31,7 +31,9 @@
       "assetProtocol": {
         "enable": true,
         "scope": {
-          "allow": ["**"],
+          "allow": [
+            "**"
+          ],
           "requireLiteralLeadingDot": false
         }
       }
@@ -49,13 +51,14 @@
     ],
     "macOS": {
       "minimumSystemVersion": "10.15"
-    }
+    },
+    "licenseFile": "../LICENSE.md"
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEVGNDFDNzNEMUI4RjUzNTQKUldSVVU0OGJQY2RCNzl4OHA2SEh4Zk0rdVcycVlPVTZJVlJmQmZhWlRRNnJwSHl4Wk9ub2U0Y1gK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEJDMzEzQzg3MERCQzlFODIKUldTQ25yd05oend4dk1yK3FYS0FiUjZNQy9lbVlZOWxnaXovS0VsNmRFRk1XdXlTcDhtSEw1anoK",
       "endpoints": [
-        "https://github.com/blasteur1916/kuro-launcher/releases/latest/download/latest.json"
+        "https://github.com/lame-winter492/cali/releases/latest/download/latest.json"
       ],
       "windows": {
         "installMode": "quiet"

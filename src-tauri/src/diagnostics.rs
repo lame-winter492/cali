@@ -351,7 +351,7 @@ fn redact_hex_ids(text: &str) -> String {
 /// Human-readable, sanitized report.
 pub fn render_text(report: &DiagnosticsReport) -> String {
     let mut s = format!(
-        "Kuro launcher detection report\nversion {} · {} {}\n",
+        "Cali launcher detection report\nversion {} · {} {}\n",
         report.app_version, report.os, report.arch
     );
     for l in &report.launchers {

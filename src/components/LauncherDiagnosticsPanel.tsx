@@ -35,7 +35,7 @@ export function LauncherDiagnosticsPanel() {
   const exportFile = async () => {
     try {
       const path = await save({
-        defaultPath: "kuro-launcher-report.txt",
+        defaultPath: "cali-launcher-report.txt",
         filters: [{ name: "Text", extensions: ["txt"] }],
       });
       if (!path) return;

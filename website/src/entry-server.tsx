@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import App from "./App";
-import { BLOG_ARTICLES } from "./data/kuroBlog";
+import { BLOG_ARTICLES } from "./data/caliBlog";
 import { BLOG_TAGS, getArticleTags, getArticlesForTag } from "./data/blogTags";
 import { HOME_FAQ } from "./data/faq";
 import {

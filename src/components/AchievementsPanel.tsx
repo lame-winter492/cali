@@ -82,11 +82,11 @@ export function AchievementsPanel() {
         </p>
         <p className="mt-1 text-xs text-white/45 max-w-md mx-auto">
           {pick(
-            "Kuro lit les succès enregistrés par Steam sur ce PC, même si votre profil est privé. Lancez un jeu Steam une fois pour qu'ils apparaissent.",
-            "Kuro reads the achievements Steam stores on this PC, even with a private profile. Launch a Steam game once for them to show up.",
-            "Kuro lee los logros que Steam guarda en este PC, incluso con un perfil privado. Abre un juego de Steam una vez para verlos.",
-            "Kuro liest die Erfolge, die Steam auf diesem PC speichert, auch bei privatem Profil. Starte ein Steam-Spiel einmal, damit sie erscheinen.",
-            "Kuro czyta osiągnięcia zapisane przez Steam na tym PC, nawet przy prywatnym profilu. Uruchom grę Steam raz, aby się pojawiły."
+            "Cali lit les succès enregistrés par Steam sur ce PC, même si votre profil est privé. Lancez un jeu Steam une fois pour qu'ils apparaissent.",
+            "Cali reads the achievements Steam stores on this PC, even with a private profile. Launch a Steam game once for them to show up.",
+            "Cali lee los logros que Steam guarda en este PC, incluso con un perfil privado. Abre un juego de Steam una vez para verlos.",
+            "Cali liest die Erfolge, die Steam auf diesem PC speichert, auch bei privatem Profil. Starte ein Steam-Spiel einmal, damit sie erscheinen.",
+            "Cali czyta osiągnięcia zapisane przez Steam na tym PC, nawet przy prywatnym profilu. Uruchom grę Steam raz, aby się pojawiły."
           )}
         </p>
       </div>

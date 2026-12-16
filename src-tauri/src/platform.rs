@@ -35,9 +35,9 @@ pub fn lower_current_thread_priority() {
     }
 }
 
-/// Makes the OS kill `child` when Kuro exits, even on a crash or a forced
+/// Makes the OS kill `child` when Cali exits, even on a crash or a forced
 /// kill, so a capture ffmpeg never keeps recording in the background. Windows
-/// only (Job Object with KILL_ON_JOB_CLOSE, whose handle dies with Kuro).
+/// only (Job Object with KILL_ON_JOB_CLOSE, whose handle dies with Cali).
 pub fn tie_to_app_lifetime(child: &std::process::Child) {
     #[cfg(target_os = "windows")]
     {

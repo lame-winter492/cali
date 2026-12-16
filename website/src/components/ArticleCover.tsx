@@ -1,6 +1,6 @@
 import { Activity, Gamepad2, Gauge, LayoutGrid, RefreshCw, Sparkles, Terminal, Video, Zap } from "lucide-react";
-import { getArticleById, type ArticleId } from "../data/kuroBlog";
-import type { PaletteConfig } from "../data/kuroData";
+import { getArticleById, type ArticleId } from "../data/caliBlog";
+import type { PaletteConfig } from "../data/caliData";
 import { BrandLogo, ClipIcon, DiscordIcon, PlatformMark } from "./BrandIcons";
 
 interface ArticleCoverProps {
@@ -122,7 +122,7 @@ export function ArticleCover({
         return (
           <div className="flex flex-col items-center justify-center gap-2 text-[#171717]">
             <Zap className={iconSize} strokeWidth={2} />
-            <span className={labelClass}>Kuro Boost</span>
+            <span className={labelClass}>Cali Boost</span>
           </div>
         );
       case "replay":

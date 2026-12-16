@@ -2474,7 +2474,7 @@ mod tests {
 
     #[test]
     fn reads_recomp_launcher_library() {
-        let root = std::env::temp_dir().join(format!("kuro-recomp-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("cali-recomp-{}", std::process::id()));
         let game_dir = root.join("Games").join("Zelda64Recomp");
         fs::create_dir_all(&game_dir).unwrap();
         fs::write(root.join("cover.png"), b"x").unwrap();
@@ -2525,7 +2525,7 @@ mod tests {
 
     #[test]
     fn rockstar_picks_real_game_binary() {
-        let dir = std::env::temp_dir().join(format!("kuro-rockstar-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("cali-rockstar-{}", std::process::id()));
         fs::create_dir_all(&dir).unwrap();
         for f in ["GTA5_BE.exe", "GTAVLanguageSelect.exe", "GTA5.exe", "PlayGTAV.exe", "uninstall.exe"] {
             fs::write(dir.join(f), b"").unwrap();

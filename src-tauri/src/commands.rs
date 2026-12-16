@@ -41,7 +41,7 @@ use crate::watcher;
 /// Installed libraries, reused by the running-game poll: it runs every few
 /// seconds (UI + background watcher), even mid-game, and re-reading every
 /// manifest, registry key and launcher database each time is the costliest
-/// thing Kuro does while a game is running.
+/// thing Cali does while a game is running.
 struct LibrarySnapshot {
     steam: Vec<Game>,
     epic: Vec<Game>,
@@ -1294,9 +1294,7 @@ pub fn uninstall_app(app: AppHandle) -> Result<(), String> {
                 for key_name in root.enum_keys().flatten() {
                     if let Ok(entry) = root.open_subkey(&key_name) {
                         let display_name: String = entry.get_value("DisplayName").unwrap_or_default();
-                        if display_name.eq_ignore_ascii_case("Kuro")
-                            || display_name.eq_ignore_ascii_case("steam-launcher")
-                        {
+                        if display_name.eq_ignore_ascii_case("Cali") {
                             let uninstall_cmd: String =
                                 entry.get_value("UninstallString").unwrap_or_default();
                             if !uninstall_cmd.trim().is_empty() {
@@ -1328,7 +1326,7 @@ pub fn uninstall_app(app: AppHandle) -> Result<(), String> {
         if let Ok(exe_path) = std::env::current_exe() {
             #[cfg(target_os = "macos")]
             {
-                // Remove entire Kuro.app bundle if running from *.app/Contents/MacOS/*
+                // Remove entire Cali.app bundle if running from *.app/Contents/MacOS/*
                 if let Some(app_bundle) = exe_path
                     .parent()
                     .and_then(|p| p.parent())
@@ -1809,7 +1807,7 @@ pub fn update_boost_settings(
 #[tauri::command]
 pub fn run_manual_boost(app: AppHandle) -> BoostStatus {
     let settings = load_settings(&app);
-    let label = detect_active_game_name(&app).unwrap_or_else(|| "Kuro".to_string());
+    let label = detect_active_game_name(&app).unwrap_or_else(|| "Cali".to_string());
     optimizer::activate_boost_for_launch(&settings.boost, &label, None)
 }
 
@@ -1971,7 +1969,7 @@ pub async fn get_protondb_summary(appid: String) -> Option<ProtonDbSummary> {
     let json: Option<serde_json::Value> = async {
         let client = reqwest::Client::builder()
             .timeout(std::time::Duration::from_secs(8))
-            .user_agent("Kuro")
+            .user_agent("Cali")
             .build()
             .ok()?;
         let resp = client.get(&url).send().await.ok()?;
@@ -2348,197 +2346,7 @@ pub fn get_playtime_analytics(app: AppHandle) -> PlaytimeAnalytics {
     analytics
 }
 
-#[derive(Debug, Clone, serde::Serialize)]
-pub struct UpdateCheckResult {
-    pub current_version: String,
-    pub latest_version: String,
-    pub update_available: bool,
-    pub release_url: String,
-    pub download_url: Option<String>,
-    pub asset_name: Option<String>,
-    pub notes: String,
-}
-
-#[derive(Debug, serde::Deserialize, Default)]
-struct GithubAsset {
-    name: String,
-    browser_download_url: String,
-}
-
-#[derive(Debug, serde::Deserialize, Default)]
-struct GithubRelease {
-    tag_name: String,
-    html_url: String,
-    body: Option<String>,
-    #[serde(default)]
-    assets: Vec<GithubAsset>,
-}
-
-fn parse_semver_tuple(raw: &str) -> (u64, u64, u64) {
-    let clean = raw
-        .trim()
-        .trim_start_matches(['v', 'V'])
-        .split(['-', '+'])
-        .next()
-        .unwrap_or("0.0.0");
-    let mut parts = clean.split('.').map(|p| p.parse::<u64>().unwrap_or(0));
-    (
-        parts.next().unwrap_or(0),
-        parts.next().unwrap_or(0),
-        parts.next().unwrap_or(0),
-    )
-}
-
-fn pick_platform_asset(assets: &[GithubAsset]) -> Option<&GithubAsset> {
-    #[cfg(target_os = "windows")]
-    let exts: &[&str] = &[".exe", ".msi"];
-    #[cfg(target_os = "macos")]
-    let exts: &[&str] = &[".dmg"];
-    // AppImage copies update through tauri-plugin-updater; this fallback only
-    // hands a system package to the distro's installer.
-    #[cfg(target_os = "linux")]
-    let exts: &[&str] = if std::env::var_os("APPIMAGE").is_some() {
-        &[]
-    } else if Path::new("/usr/bin/dpkg").exists() {
-        &[".deb"]
-    } else {
-        &[".rpm"]
-    };
-    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
-    let exts: &[&str] = &[];
-
-    for ext in exts {
-        if let Some(found) = assets
-            .iter()
-            .find(|a| a.name.to_ascii_lowercase().ends_with(&ext.to_ascii_lowercase()))
-        {
-            return Some(found);
-        }
-    }
-    None
-}
-
-#[tauri::command]
-pub async fn check_for_update() -> Result<UpdateCheckResult, String> {
-    let current_version = env!("CARGO_PKG_VERSION").to_string();
-    let client = reqwest::Client::builder()
-        .timeout(std::time::Duration::from_secs(10))
-        .build()
-        .map_err(|e| format!("Client HTTP erreur: {e}"))?;
-
-    let resp = client
-        .get("https://api.github.com/repos/blasteur1916/kuro-launcher/releases/latest")
-        .header("User-Agent", format!("Kuro-Launcher/{current_version}"))
-        .header("Accept", "application/vnd.github+json")
-        .send()
-        .await
-        .map_err(|e| crate::tr!("Vérification mise à jour impossible: {e}", "Couldn't check for updates: {e}"))?;
-
-    if !resp.status().is_success() {
-        return Err(format!("GitHub API HTTP {}", resp.status()));
-    }
-
-    let release: GithubRelease = resp
-        .json()
-        .await
-        .map_err(|e| crate::tr!("Réponse release invalide: {e}", "Invalid release response: {e}"))?;
-
-    let latest_version = release
-        .tag_name
-        .trim()
-        .trim_start_matches(['v', 'V'])
-        .to_string();
-
-    let update_available =
-        parse_semver_tuple(&latest_version) > parse_semver_tuple(&current_version);
-    let asset = pick_platform_asset(&release.assets);
-
-    Ok(UpdateCheckResult {
-        current_version,
-        latest_version,
-        update_available,
-        release_url: release.html_url,
-        download_url: asset.map(|a| a.browser_download_url.clone()),
-        asset_name: asset.map(|a| a.name.clone()),
-        notes: release.body.unwrap_or_default(),
-    })
-}
-
-#[tauri::command]
-pub async fn download_and_install_update(url: String, filename: String) -> Result<String, String> {
-    let allowed = url.starts_with("https://github.com/blasteur1916/kuro-launcher/")
-        || url.starts_with("https://objects.githubusercontent.com/")
-        || url.starts_with("https://release-assets.githubusercontent.com/");
-    if !allowed {
-        return Err(crate::tr!("URL de mise à jour non autorisée.", "Update URL not allowed."));
-    }
-
-    let safe_name: String = filename
-        .chars()
-        .map(|c| {
-            if c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_') {
-                c
-            } else {
-                '_'
-            }
-        })
-        .collect();
-    let safe_name = if safe_name.trim_matches('.').is_empty() {
-        "Kuro-Update.exe".to_string()
-    } else {
-        safe_name
-    };
-
-    let update_dir = std::env::temp_dir().join("kuro-updates");
-    fs::create_dir_all(&update_dir).map_err(|e| crate::tr!("Dossier temp erreur: {e}", "Temporary folder error: {e}"))?;
-    let target_path = update_dir.join(&safe_name);
-
-    let client = reqwest::Client::builder()
-        .timeout(std::time::Duration::from_secs(180))
-        .build()
-        .map_err(|e| format!("Client HTTP erreur: {e}"))?;
-
-    let resp = client
-        .get(&url)
-        .header("User-Agent", "Kuro-Launcher-Updater")
-        .send()
-        .await
-        .map_err(|e| crate::tr!("Téléchargement échoué: {e}", "Download failed: {e}"))?;
-
-    if !resp.status().is_success() {
-        return Err(crate::tr!("Téléchargement HTTP {}", "Download HTTP {}", resp.status()));
-    }
-
-    let bytes = resp
-        .bytes()
-        .await
-        .map_err(|e| crate::tr!("Lecture téléchargement échouée: {e}", "Reading the download failed: {e}"))?;
-    fs::write(&target_path, &bytes).map_err(|e| crate::tr!("Écriture fichier échouée: {e}", "Writing the file failed: {e}"))?;
-
-    #[cfg(target_os = "windows")]
-    crate::platform::open_uri(&target_path.to_string_lossy())
-        .map_err(|e| crate::tr!("Lancement installeur échoué: {e}", "Starting the installer failed: {e}"))?;
-
-    #[cfg(target_os = "macos")]
-    {
-        std::process::Command::new("open")
-            .arg(&target_path)
-            .spawn()
-            .map_err(|e| crate::tr!("Ouverture installeur échouée: {e}", "Opening the installer failed: {e}"))?;
-    }
-
-    #[cfg(target_os = "linux")]
-    {
-        std::process::Command::new("xdg-open")
-            .arg(&target_path)
-            .spawn()
-            .map_err(|e| crate::tr!("Ouverture installeur échouée: {e}", "Opening the installer failed: {e}"))?;
-    }
-
-    Ok(target_path.to_string_lossy().to_string())
-}
-
-/// Opens a Kuro GitHub page (release notes) in the default browser.
+/// Opens a Cali GitHub page (release notes) in the default browser.
 /// Opens a web link in the browser (game website, ProtonDB, store page).
 /// Only plain https links: never files, other schemes or command lines.
 #[tauri::command]
@@ -2552,7 +2360,7 @@ pub fn open_link(url: String) -> Result<(), String> {
 
 #[tauri::command]
 pub fn open_release_page(url: String) -> Result<(), String> {
-    if !url.starts_with("https://github.com/blasteur1916/kuro-launcher/") {
+    if !url.starts_with("https://github.com/lame-winter492/cali/releases/") {
         return Err(crate::tr!("URL non autorisée.", "URL not allowed."));
     }
     crate::platform::open_uri(&url)

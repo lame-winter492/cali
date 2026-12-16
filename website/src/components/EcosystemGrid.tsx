@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
-import { ECOSYSTEM_CARDS, type PaletteConfig } from "../data/kuroData";
-import type { ArticleId } from "../data/kuroBlog";
+import { ECOSYSTEM_CARDS, type PaletteConfig } from "../data/caliData";
+import type { ArticleId } from "../data/caliBlog";
 import { getArticleHref, getBlogHref } from "../data/seo";
 import { ArticleCover } from "./ArticleCover";
 

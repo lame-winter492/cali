@@ -160,7 +160,7 @@ export function BoostPanel({
         {
           key: "disable_game_dvr",
           title: pick("Couper l'enregistrement Xbox Game Bar", "Turn off Xbox Game Bar recording", "Desactivar la grabación de Xbox Game Bar", "Xbox-Game-Bar-Aufnahme aus", "Wyłącz nagrywanie Xbox Game Bar"),
-          desc: pick("Inutile avec le replay Kuro, et il consomme des ressources.", "Redundant with Kuro replay, and it costs resources.", "Innecesario con el replay de Kuro y consume recursos.", "Überflüssig mit Kuro-Replay und kostet Leistung.", "Zbędne przy replay Kuro i zużywa zasoby."),
+          desc: pick("Inutile avec le replay Cali, et il consomme des ressources.", "Redundant with Cali replay, and it costs resources.", "Innecesario con el replay de Cali y consume recursos.", "Überflüssig mit Cali-Replay und kostet Leistung.", "Zbędne przy replay Cali i zużywa zasoby."),
           show: platform?.game_dvr,
         },
       ],
@@ -371,11 +371,11 @@ export function BoostPanel({
         </div>
       </div>
 
-      {/* Auto-detection of games started outside Kuro */}
+      {/* Auto-detection of games started outside Cali */}
       <div className="rounded-2xl bg-white/[0.03] px-5 py-4 flex items-center justify-between gap-4">
         <div>
           <div className="text-sm font-medium text-white">
-            {pick("Détecter aussi les jeux lancés hors de Kuro", "Also detect games started outside Kuro", "Detectar también juegos abiertos fuera de Kuro", "Auch außerhalb von Kuro gestartete Spiele erkennen", "Wykrywaj też gry uruchomione poza Kuro")}
+            {pick("Détecter aussi les jeux lancés hors de Cali", "Also detect games started outside Cali", "Detectar también juegos abiertos fuera de Cali", "Auch außerhalb von Cali gestartete Spiele erkennen", "Wykrywaj też gry uruchomione poza Cali")}
           </div>
           <div className="text-xs text-white/45 mt-0.5">
             {isWindows

@@ -17,7 +17,7 @@ import type {
   ViewMode,
 } from "./types";
 import { api, playCaptureChime, type UpdateCheckResult } from "./lib/tauri";
-import { checkForUpdates, hasPendingUpdate, installPendingUpdate } from "./lib/updater";
+import { checkForUpdates, installPendingUpdate } from "./lib/updater";
 import { detectSystemLanguage, getActiveLanguage, I18nProvider, normalizeLang, pickText } from "./lib/i18n";
 import { useGamepadNavigation } from "./lib/gamepadNav";
 import { installSmoothWheelScroll } from "./lib/smoothScroll";
@@ -174,7 +174,7 @@ export default function App() {
   const [installingUpdate, setInstallingUpdate] = useState(false);
   const [showUninstalledSteam, setShowUninstalledSteam] = useState<boolean>(() => {
     try {
-      return localStorage.getItem("kuro_show_uninstalled_steam") === "1";
+      return localStorage.getItem("cali_show_uninstalled_steam") === "1";
     } catch {
       return false;
     }
@@ -364,7 +364,7 @@ export default function App() {
     const unlistenPlaytime = listen("playtime-updated", () => {
       void loadLibrary();
     });
-    // A game was installed or removed in a launcher while Kuro is open.
+    // A game was installed or removed in a launcher while Cali is open.
     const unlistenLibrary = listen("library-changed", () => {
       void loadLibrary();
     });
@@ -394,7 +394,7 @@ export default function App() {
   // Poll running Steam / local .exe processes at user-configured interval
   useEffect(() => {
     const pollMs = Math.max(2, Math.min(15, settings.process_poll_secs ?? 3)) * 1000;
-    // Paused while Kuro is minimized or hidden (usually: a game is being played).
+    // Paused while Cali is minimized or hidden (usually: a game is being played).
     const interval = setInterval(() => {
       if (!document.hidden) void loadRunningGames();
     }, pollMs);
@@ -410,7 +410,7 @@ export default function App() {
 
   // Auto-refresh Steam profile & friends every 60 seconds
   useEffect(() => {
-    // Skipped while Kuro is hidden: no network while a game is being played.
+    // Skipped while Cali is hidden: no network while a game is being played.
     const interval = setInterval(() => {
       if (!document.hidden) void loadSocial();
     }, 60_000);
@@ -518,7 +518,7 @@ export default function App() {
     setShowUninstalledSteam((prev) => {
       const next = !prev;
       try {
-        localStorage.setItem("kuro_show_uninstalled_steam", next ? "1" : "0");
+        localStorage.setItem("cali_show_uninstalled_steam", next ? "1" : "0");
       } catch {
         // Ignore
       }
@@ -687,10 +687,10 @@ export default function App() {
     setSettings(updated);
     showToast(
       pick(
-        "Paramètres Kuro Boost mis à jour",
-        "Kuro Boost settings updated",
-        "Ajustes de Kuro Boost actualizados",
-        "Kuro Boost-Einstellungen aktualisiert"
+        "Paramètres Cali Boost mis à jour",
+        "Cali Boost settings updated",
+        "Ajustes de Cali Boost actualizados",
+        "Cali Boost-Einstellungen aktualisiert"
       )
     );
   };
@@ -1013,30 +1013,17 @@ export default function App() {
 
   const isUpdateDismissed = (version: string) => {
     try {
-      return localStorage.getItem("kuro_dismissed_update") === version;
+      return localStorage.getItem("cali_dismissed_update") === version;
     } catch {
       return false;
     }
   };
-
-  /** Pre-updater releases (no latest.json) and .deb/.rpm installs: GitHub API + installer download. */
-  const runLegacyUpdateCheck = useCallback(async () => {
-    try {
-      const res = await api.checkForUpdate();
-      if (res.update_available && !isUpdateDismissed(res.latest_version)) {
-        setAvailableUpdate(res);
-      }
-    } catch {
-      // Offline or GitHub rate limit: fail silently
-    }
-  }, []);
 
   const runUpdateCheck = useCallback(async () => {
     let update;
     try {
       update = await checkForUpdates();
     } catch {
-      await runLegacyUpdateCheck();
       return;
     }
     if (!update) return;
@@ -1044,12 +1031,10 @@ export default function App() {
       current_version: update.currentVersion,
       latest_version: update.version,
       update_available: true,
-      release_url: `https://github.com/blasteur1916/kuro-launcher/releases/tag/v${update.version}`,
-      download_url: null,
-      asset_name: null,
+      release_url: `https://github.com/lame-winter492/cali/releases/tag/v${update.version}`,
       notes: update.body ?? "",
     };
-    // Never restart Kuro under a running game: it tracks playtime and boosts.
+    // Never restart Cali under a running game: it tracks playtime and boosts.
     const gameRunning = await api
       .getRunningGames()
       .then((ids) => ids.length > 0)
@@ -1058,24 +1043,22 @@ export default function App() {
       showToast(
         pickText(
           getActiveLanguage(),
-          `Mise à jour vers Kuro v${update.version} en arrière-plan…`,
-          `Updating to Kuro v${update.version} in the background…`,
-          `Actualizando a Kuro v${update.version} en segundo plano…`,
-          `Kuro v${update.version} wird im Hintergrund installiert…`,
-          `Aktualizacja do Kuro v${update.version} w tle…`
+          `Mise à jour vers Cali v${update.version} en arrière-plan…`,
+          `Updating to Cali v${update.version} in the background…`,
+          `Actualizando a Cali v${update.version} en segundo plano…`,
+          `Cali v${update.version} wird im Hintergrund installiert…`,
+          `Aktualizacja do Cali v${update.version} w tle…`
         )
       );
       try {
         await installPendingUpdate();
         return;
       } catch {
-        // .deb/.rpm installs can't self-update: offer the package instead
-        await runLegacyUpdateCheck();
-        return;
+        // The banner offers the release page if in-place installation fails.
       }
     }
     if (!isUpdateDismissed(update.version)) setAvailableUpdate(bannerInfo);
-  }, [runLegacyUpdateCheck, showToast]);
+  }, [showToast]);
 
   useEffect(() => {
     if (initialLoading) return;
@@ -1089,48 +1072,11 @@ export default function App() {
 
   const handleInstallUpdate = async () => {
     if (!availableUpdate) return;
-    if (!availableUpdate.download_url && hasPendingUpdate()) {
-      setInstallingUpdate(true);
-      try {
-        await installPendingUpdate();
-      } catch {
-        // .deb/.rpm installs can't self-update: swap in the package download
-        setAvailableUpdate(null);
-        await runLegacyUpdateCheck();
-      } finally {
-        setInstallingUpdate(false);
-      }
-      return;
-    }
-    if (!availableUpdate.download_url || !availableUpdate.asset_name) {
-      void api.openReleasePage(availableUpdate.release_url).catch(() => {});
-      return;
-    }
     setInstallingUpdate(true);
     try {
-      showToast(
-        pick(
-          `Téléchargement de Kuro v${availableUpdate.latest_version}...`,
-          `Downloading Kuro v${availableUpdate.latest_version}...`
-        )
-      );
-      await api.downloadAndInstallUpdate(
-        availableUpdate.download_url,
-        availableUpdate.asset_name
-      );
-      showToast(
-        pick(
-          "Installeur lancé !",
-          "Installer launched!"
-        )
-      );
+      await installPendingUpdate();
     } catch (err) {
-      showToast(
-        pick(
-          `Mise à jour impossible: ${String(err)}`,
-          `Update failed: ${String(err)}`
-        )
-      );
+      showToast(pick(`Mise à jour impossible: ${String(err)}`, `Update failed: ${String(err)}`));
     } finally {
       setInstallingUpdate(false);
     }
@@ -1139,7 +1085,7 @@ export default function App() {
   const handleDismissUpdate = () => {
     if (availableUpdate) {
       try {
-        localStorage.setItem("kuro_dismissed_update", availableUpdate.latest_version);
+        localStorage.setItem("cali_dismissed_update", availableUpdate.latest_version);
       } catch {
         // Ignore
       }

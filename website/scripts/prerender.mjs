@@ -6,7 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const distDir = path.join(rootDir, "dist");
 const ssrDir = path.join(rootDir, "dist-ssr");
-const basePath = process.env.SITE_BASE || "/kuro-launcher/";
+const basePath = process.env.SITE_BASE || "/";
 
 function escapeHtml(str) {
   return String(str)
@@ -32,14 +32,14 @@ function buildSeoHead(seo, rssUrl) {
     `<link rel="canonical" href="${canonical}" />`,
     `<link rel="alternate" hreflang="en" href="${canonical}" />`,
     `<link rel="alternate" hreflang="x-default" href="${canonical}" />`,
-    `<link rel="alternate" type="application/rss+xml" title="Kuro Blog" href="${escapeHtml(rssUrl)}" />`,
+    `<link rel="alternate" type="application/rss+xml" title="Cali Blog" href="${escapeHtml(rssUrl)}" />`,
   ];
   if (seo.keywords?.length) {
     lines.push(`<meta name="keywords" content="${escapeHtml(seo.keywords.join(", "))}" />`);
   }
   lines.push(
     `<meta property="og:type" content="${escapeHtml(seo.ogType)}" />`,
-    `<meta property="og:site_name" content="Kuro Launcher" />`,
+    `<meta property="og:site_name" content="Cali Launcher" />`,
     `<meta property="og:locale" content="en_US" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${desc}" />`,
@@ -107,7 +107,7 @@ async function main() {
       html = html.replace(
         "</title>",
         `</title>
-    <link rel="preload" as="image" type="image/webp" href="${basePath}screenshots/kuro-hero.webp" fetchpriority="high" />`
+    <link rel="preload" as="image" type="image/webp" href="${basePath}screenshots/cali-hero.webp" fetchpriority="high" />`
       );
     }
 
@@ -118,7 +118,7 @@ async function main() {
   }
 
   // sitemap.xml, with the screenshots attached to the home page for Google Images
-  const homeImages = ["kuro-hero", "kuro-library", "kuro-replay", "kuro-boost", "kuro-wrapped", "kuro-social", "kuro-bigscreen"]
+  const homeImages = ["cali-hero", "cali-library", "cali-replay", "cali-boost", "cali-wrapped", "cali-social", "cali-bigscreen"]
     .map((n) => `\n    <image:image><image:loc>${feed.home}screenshots/${n}.png</image:loc></image:image>`)
     .join("");
   const urlNodes = routes
@@ -158,10 +158,10 @@ ${a.tags.map((t) => `      <category>${escapeHtml(t)}</category>`).join("\n")}
     `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Kuro Blog</title>
+    <title>Cali Blog</title>
     <link>${feed.blog}</link>
     <atom:link href="${rssUrl}" rel="self" type="application/rss+xml" />
-    <description>Guides for Kuro, the free all-in-one PC game launcher: auto-clips, instant replay, FPS boost and every store it supports.</description>
+    <description>Guides for Cali, the free all-in-one PC game launcher: auto-clips, instant replay, FPS boost and every store it supports.</description>
     <language>en</language>
     <lastBuildDate>${rfc822(feed.articles[0].dateIso)}</lastBuildDate>
 ${items}
@@ -173,13 +173,13 @@ ${items}
   // llms.txt: a plain summary for AI assistants and answer engines
   write(
     "llms.txt",
-    `# Kuro
+    `# Cali
 
-> Kuro (Kuro Desktop, Kuro Launcher) is a free all-in-one PC game launcher for Windows, macOS and Linux. It gathers Steam, Epic Games, Riot Games, Battle.net, Ubisoft Connect, EA App, GOG, Xbox / Microsoft Store, Rockstar Games Launcher, RecompLauncher, Prism Launcher and local .exe games into one library, with Medal-style auto-clips, zero-copy GPU instant replay, Kuro Boost, playtime stats and Discord Rich Presence. Built with Tauri v2 and Rust (~45 MB of RAM).
+> Cali (Cali Desktop, Cali Launcher) is a free all-in-one PC game launcher for Windows, macOS and Linux. It gathers Steam, Epic Games, Riot Games, Battle.net, Ubisoft Connect, EA App, GOG, Xbox / Microsoft Store, Rockstar Games Launcher, RecompLauncher, Prism Launcher and local .exe games into one library, with Medal-style auto-clips, zero-copy GPU instant replay, Cali Boost, playtime stats and Discord Rich Presence. Built with Tauri v2 and Rust (~45 MB of RAM).
 
 - Website: ${feed.home}
-- Download: https://github.com/blasteur1916/kuro-launcher/releases/latest
-- Source code: https://github.com/blasteur1916/kuro-launcher
+- Download: https://github.com/lame-winter492/cali/releases/latest
+- Source code: https://github.com/lame-winter492/cali
 
 ## FAQ
 
@@ -208,8 +208,8 @@ Sitemap: ${feed.home}sitemap.xml
     "site.webmanifest",
     JSON.stringify(
       {
-        name: "Kuro — PC Game Launcher",
-        short_name: "Kuro",
+        name: "Cali — PC Game Launcher",
+        short_name: "Cali",
         description: "Free all-in-one PC game launcher with auto-clips, GPU replay and FPS boost.",
         start_url: basePath,
         scope: basePath,
@@ -254,13 +254,13 @@ https://:version.:project.pages.dev/*
   );
 
   // Cloudflare Pages redirects: one-click installers, counted in Cloudflare analytics as /download/*
-  const latest = "https://github.com/blasteur1916/kuro-launcher/releases/latest/download";
+  const latest = "https://github.com/lame-winter492/cali/releases/latest/download";
   write(
     "_redirects",
-    `/download/windows ${latest}/Kuro-Windows-Setup.exe 302
-/download/macos ${latest}/Kuro-macOS.dmg 302
-/download/linux ${latest}/Kuro-Linux.AppImage 302
-/download https://github.com/blasteur1916/kuro-launcher/releases/latest 302
+    `/download/windows ${latest}/Cali-Windows-Setup.exe 302
+/download/macos ${latest}/Cali-macOS.dmg 302
+/download/linux ${latest}/Cali-Linux.AppImage 302
+/download https://github.com/lame-winter492/cali/releases/latest 302
 `
   );
 
@@ -289,7 +289,7 @@ https://:version.:project.pages.dev/*
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <title>404 — Page Not Found | Kuro</title>
+    <title>404 — Page Not Found | Cali</title>
     <link rel="icon" type="image/png" href="${basePath}favicon-32.png" />
     <style>
       body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1f1f1f; color: #f5f5f5; font-family: system-ui, -apple-system, sans-serif; padding: 24px; }
@@ -307,9 +307,9 @@ https://:version.:project.pages.dev/*
     <main class="card">
       <div class="code">404 · PAGE NOT FOUND</div>
       <h1>This page doesn't exist</h1>
-      <p>The link may be outdated or mistyped. Jump back to Kuro Desktop or browse our guides.</p>
+      <p>The link may be outdated or mistyped. Jump back to Cali Desktop or browse our guides.</p>
       <div class="actions">
-        <a class="primary" href="${basePath}">Kuro Home</a>
+        <a class="primary" href="${basePath}">Cali Home</a>
         <a class="secondary" href="${basePath}blog/">Read the Blog</a>
       </div>
     </main>

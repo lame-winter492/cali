@@ -65,19 +65,19 @@ section[id] {
 }
 
 /* Tactile button press */
-.kuro-press {
+.cali-press {
   transition: transform 160ms var(--ease-out-expo),
     background-color 160ms ease,
     color 160ms ease,
     opacity 160ms ease;
 }
 
-.kuro-press:active {
+.cali-press:active {
   transform: scale(0.97);
 }
 
-/* Kuro desktop internal frosted black pill */
-.kuro-pill-black {
+/* Cali desktop internal frosted black pill */
+.cali-pill-black {
   background: rgba(0, 0, 0, 0.78);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);

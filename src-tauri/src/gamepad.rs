@@ -2,10 +2,10 @@
 //!
 //! A background thread reads every connected pad and turns its input into
 //! high-level UI actions ("up", "confirm", "back"...) emitted to the frontend
-//! as `gamepad-action` events. Navigation is only forwarded while the Kuro
+//! as `gamepad-action` events. Navigation is only forwarded while the Cali
 //! window has focus, so playing a game with the pad never clicks around in the
 //! launcher. The "home" shortcut (Guide button, or View + Menu held together)
-//! brings Kuro to the front from anywhere.
+//! brings Cali to the front from anywhere.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};

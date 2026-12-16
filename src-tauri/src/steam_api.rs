@@ -231,7 +231,7 @@ fn decode_html_entities(s: &str) -> String {
         .replace("&apos;", "'")
 }
 
-/// Maps a Kuro UI language code to the Steam Web API `l=` value.
+/// Maps a Cali UI language code to the Steam Web API `l=` value.
 pub fn steam_lang_code(lang: &str) -> &'static str {
     match lang.trim().to_ascii_lowercase().as_str() {
         "fr" => "french",
@@ -752,7 +752,7 @@ pub async fn fetch_owned_steam_games(
 
     let Ok(client) = reqwest::Client::builder()
         .timeout(std::time::Duration::from_secs(10))
-        .user_agent("Kuro-Launcher/1.6")
+        .user_agent("Cali-Launcher/1.6")
         .build()
     else {
         return Vec::new();

@@ -23,6 +23,7 @@ mod steam_local;
 mod steam_stats;
 mod steam_accounts;
 mod protect;
+mod release_updates;
 mod storage;
 mod thumbs;
 mod valorant;
@@ -31,8 +32,8 @@ mod watcher;
 
 use commands::{
     add_custom_game, add_timeline_bookmark, apply_boost_preset, apply_windows_gaming_baseline,
-    capture_clip_frame, check_for_update, clean_shader_and_temp_cache, compress_for_discord,
-    copy_capture_to_clipboard, delete_capture, download_and_install_update, open_release_page, get_boost_status, get_clip_waveform,
+    capture_clip_frame, clean_shader_and_temp_cache, compress_for_discord,
+    copy_capture_to_clipboard, delete_capture, open_release_page, get_boost_status, get_clip_waveform,
     get_discord_rpc_status, get_epic_path, get_launcher_diagnostics, export_launcher_diagnostics, get_game_achievements, get_game_details, get_games,
     get_hd_backdrop, get_latest_overlay_toast, get_playtime_analytics, get_replay_status,
     debug_log, get_debug_log_path, get_platform_info, get_gamepad_status, get_plugins, get_running_games, get_settings, get_steam_path, get_steam_social, get_uninstalled_steam_games, install_cs2_gsi,
@@ -171,8 +172,8 @@ pub fn run() {
             list_captures,
             delete_capture,
             open_captures_folder,
-            check_for_update,
-            download_and_install_update,
+            release_updates::list_older_releases,
+            release_updates::install_older_release,
             open_release_page,
             i18n::set_ui_language,
             commands::get_achievement_overview,

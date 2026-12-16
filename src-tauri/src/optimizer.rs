@@ -523,7 +523,7 @@ fn apply_directx_global_directflip() {
 }
 
 /// Paths that must never be pinned to the dedicated GPU: Windows itself
-/// (Start menu, search, lock screen…), WebView2 and Kuro. Keeping those on the
+/// (Start menu, search, lock screen…), WebView2 and Cali. Keeping those on the
 /// dGPU stops it from ever idling on laptops: heat, then throttling in game.
 #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
 fn is_gpu_pref_forbidden(exe_path: &str) -> bool {
@@ -533,9 +533,9 @@ fn is_gpu_pref_forbidden(exe_path: &str) -> bool {
         .to_ascii_lowercase();
     let name = lower.rsplit('\\').next().unwrap_or("");
     lower.starts_with(&(windir + "\\"))
-        || lower.contains("\\kuro-updates\\")
+        || lower.contains("\\cali-updates\\")
         || lower.contains("\\microsoft\\edgewebview\\")
-        || name == "kuro.exe"
+        || name == "cali.exe"
         || name == "uninstall.exe"
         || name.ends_with("-setup.exe")
         || is_sensitive_process(name)
@@ -570,13 +570,13 @@ pub fn preassign_games_to_dgpu(exe_paths: &[String]) {
 #[cfg(not(target_os = "windows"))]
 pub fn preassign_games_to_dgpu(_exe_paths: &[String]) {}
 
-/// One-time repair of what Kuro 1.7 did: it pinned every foreground app,
+/// One-time repair of what Cali 1.7 did: it pinned every foreground app,
 /// Windows shell included, to the dedicated GPU. Only `GpuPreference=2`
 /// tokens on forbidden paths are removed.
 #[cfg(target_os = "windows")]
 pub fn repair_gpu_preferences_once() {
     let hkcu = RegKey::predef(HKEY_CURRENT_USER);
-    let Ok((marker, _)) = hkcu.create_subkey(r"Software\Kuro") else {
+    let Ok((marker, _)) = hkcu.create_subkey(r"Software\Cali") else {
         return;
     };
     if marker.get_value::<u32, _>("GpuPrefRepairV1").unwrap_or(0) == 1 {
@@ -726,7 +726,7 @@ fn is_protected_process(proc_name: &str) -> bool {
             | "vgtray.exe"
             | "easyanticheat_eos.exe"
             | "beservice.exe"
-            | "kuro.exe"
+            | "cali.exe"
             | "steam-launcher.exe"
     )
 }
@@ -803,7 +803,7 @@ fn set_process_eco_qos(pid: u32, mode: EcoQosMode) -> bool {
     }
 }
 
-/// While a game runs, Kuro's own UI (its WebView2 processes) drops to EcoQoS
+/// While a game runs, Cali's own UI (its WebView2 processes) drops to EcoQoS
 /// and below-normal priority so it never competes with the game; restored
 /// when the game closes. The capture ffmpeg is not a WebView2 process and is
 /// left alone, so clips keep their frame rate.
@@ -817,7 +817,7 @@ pub fn set_launcher_in_background(on: bool) {
     let self_pid = sysinfo::Pid::from_u32(std::process::id());
     let mut sys = sys_monitor_mutex().lock().unwrap_or_else(|e| e.into_inner());
     sys.refresh_processes_specifics(ProcessesToUpdate::All, true, ProcessRefreshKind::nothing());
-    let descends_from_kuro = |mut pid: sysinfo::Pid| {
+    let descends_from_cali = |mut pid: sysinfo::Pid| {
         for _ in 0..8 {
             match sys.process(pid).and_then(|p| p.parent()) {
                 Some(parent) if parent == self_pid => return true,
@@ -829,7 +829,7 @@ pub fn set_launcher_in_background(on: bool) {
     };
     for (pid, proc_info) in sys.processes() {
         let name = proc_info.name().to_string_lossy().to_ascii_lowercase();
-        if !name.contains("msedgewebview2") || !descends_from_kuro(*pid) {
+        if !name.contains("msedgewebview2") || !descends_from_cali(*pid) {
             continue;
         }
         let raw = pid.as_u32();
@@ -846,7 +846,7 @@ pub fn set_launcher_in_background(on: bool) {
 #[cfg(not(target_os = "windows"))]
 pub fn set_launcher_in_background(_on: bool) {}
 
-/// Puts one of Kuro's own helper processes (OCR ffmpeg) in EcoQoS, so
+/// Puts one of Cali's own helper processes (OCR ffmpeg) in EcoQoS, so
 /// Windows keeps it on efficiency cores and off the game's.
 #[cfg(target_os = "windows")]
 pub fn eco_qos_helper(pid: u32) {
@@ -1471,7 +1471,7 @@ pub fn restore_after_game() -> BoostStatus {
 }
 
 /* -------------------------------------------------------------------------
-   Real-time boost: detects games Kuro did not launch (fullscreen foreground app)
+   Real-time boost: detects games Cali did not launch (fullscreen foreground app)
    ------------------------------------------------------------------------- */
 
 /// Foreground window's process, and whether that window covers its whole
@@ -1718,7 +1718,7 @@ pub fn get_boost_status() -> BoostStatus {
         throttled_apps_count: 0,
         game_mode_enabled: false,
         hags_enabled: false,
-        last_boost_summary: "Kuro HyperBoost (Windows uniquement)".to_string(),
+        last_boost_summary: "Cali HyperBoost (Windows uniquement)".to_string(),
         optimization_score: 0,
         timer_resolution_ms: 1.0,
         timer_boost_active: false,
@@ -1779,14 +1779,14 @@ mod tests {
     use super::*;
 
     #[test]
-    fn gpu_pref_never_targets_windows_shell_or_kuro() {
+    fn gpu_pref_never_targets_windows_shell_or_cali() {
         assert!(is_gpu_pref_forbidden(r"C:\Windows\SystemApps\Microsoft.LockApp_cw5n1h2txyewy\LockApp.exe"));
         assert!(is_gpu_pref_forbidden(r"C:\Windows\System32\Taskmgr.exe"));
         assert!(is_gpu_pref_forbidden(
             r"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe"
         ));
-        assert!(is_gpu_pref_forbidden(r"C:\Users\a\AppData\Local\Kuro\uninstall.exe"));
-        assert!(is_gpu_pref_forbidden(r"C:\Users\a\AppData\Local\Temp\kuro-updates\Kuro_1.7.0_x64-setup.exe"));
+        assert!(is_gpu_pref_forbidden(r"C:\Users\a\AppData\Local\Cali\uninstall.exe"));
+        assert!(is_gpu_pref_forbidden(r"C:\Users\a\AppData\Local\Temp\cali-updates\Cali_1.7.0_x64-setup.exe"));
         assert!(!is_gpu_pref_forbidden(r"D:\GTA5\Grand Theft Auto V Legacy\GTA5.exe"));
         assert!(!is_gpu_pref_forbidden(
             r"D:\Jeux\Valorant\Riot Games\VALORANT\live\ShooterGame\Binaries\Win64\VALORANT-Win64-Shipping.exe"

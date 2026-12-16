@@ -30,8 +30,6 @@ export interface UpdateCheckResult {
   latest_version: string;
   update_available: boolean;
   release_url: string;
-  download_url: string | null;
-  asset_name: string | null;
   notes: string;
 }
 
@@ -238,9 +236,8 @@ export const api = {
   deleteCapture: (path: string) => invoke<void>("delete_capture", { path }),
   openCapturesFolder: () => invoke<void>("open_captures_folder"),
   uninstallApp: () => invoke<void>("uninstall_app"),
-  checkForUpdate: () => invoke<UpdateCheckResult>("check_for_update"),
-  downloadAndInstallUpdate: (url: string, filename: string) =>
-    invoke<string>("download_and_install_update", { url, filename }),
+  listOlderReleases: () => invoke<string[]>("list_older_releases"),
+  installOlderRelease: (version: string) => invoke<void>("install_older_release", { version }),
   openReleasePage: (url: string) => invoke<void>("open_release_page", { url }),
   setUiLanguage: (lang: string) => invoke<void>("set_ui_language", { lang }),
   getAchievementOverview: (limit?: number) =>

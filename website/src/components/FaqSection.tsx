@@ -1,5 +1,5 @@
 import { Plus } from "lucide-react";
-import type { PaletteConfig } from "../data/kuroData";
+import type { PaletteConfig } from "../data/caliData";
 import { HOME_FAQ } from "../data/faq";
 
 interface FaqSectionProps {
@@ -22,7 +22,7 @@ export function FaqSection({ palette }: FaqSectionProps) {
             className="font-semibold text-[38px] sm:text-[50px] leading-[1.02] tracking-[-0.058em] text-[#f5f5f5]"
             style={{ textWrap: "balance" }}
           >
-            Questions about Kuro
+            Questions about Cali
           </h2>
           <p className="mt-6 max-w-[440px] text-[17px] leading-[1.62] text-[#b4b4b4]">
             Everything people ask before switching to an all-in-one game launcher.

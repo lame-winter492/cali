@@ -118,7 +118,7 @@ function LibraryCard({
       draggable={dragFrom !== undefined}
       onDragStart={(e) => {
         if (dragFrom === undefined) return;
-        e.dataTransfer.setData("application/x-kuro-game", JSON.stringify({ id: game.id, from: dragFrom }));
+        e.dataTransfer.setData("application/x-cali-game", JSON.stringify({ id: game.id, from: dragFrom }));
         e.dataTransfer.effectAllowed = "move";
       }}
       onFocus={onHover}
@@ -332,7 +332,7 @@ export function LibraryGrid({
   const [newCollection, setNewCollection] = useState<string | null>(null);
   const [grouped, setGrouped] = useState<boolean>(() => {
     try {
-      return localStorage.getItem("kuro_library_grouped") === "1";
+      return localStorage.getItem("cali_library_grouped") === "1";
     } catch {
       return false;
     }
@@ -340,7 +340,7 @@ export function LibraryGrid({
   const toggleGrouped = () => {
     setGrouped((g) => {
       try {
-        localStorage.setItem("kuro_library_grouped", g ? "0" : "1");
+        localStorage.setItem("cali_library_grouped", g ? "0" : "1");
       } catch {
         // Ignore storage error
       }
@@ -349,7 +349,7 @@ export function LibraryGrid({
   };
   const [displayMode, setDisplayMode] = useState<"grid" | "list">(() => {
     try {
-      return localStorage.getItem("kuro_library_view") === "list" ? "list" : "grid";
+      return localStorage.getItem("cali_library_view") === "list" ? "list" : "grid";
     } catch {
       return "grid";
     }
@@ -358,7 +358,7 @@ export function LibraryGrid({
   const handleSetDisplayMode = (next: "grid" | "list") => {
     setDisplayMode(next);
     try {
-      localStorage.setItem("kuro_library_view", next);
+      localStorage.setItem("cali_library_view", next);
     } catch {
       // Ignore storage error
     }
@@ -814,7 +814,7 @@ export function LibraryGrid({
                 <section
                   key={sec.id}
                   onDragOver={(e) => {
-                    if (!grouped || !e.dataTransfer.types.includes("application/x-kuro-game")) return;
+                    if (!grouped || !e.dataTransfer.types.includes("application/x-cali-game")) return;
                     e.preventDefault();
                     e.dataTransfer.dropEffect = "move";
                     if (dropTarget !== sec.id) setDropTarget(sec.id);
@@ -824,7 +824,7 @@ export function LibraryGrid({
                   }}
                   onDrop={(e) => {
                     setDropTarget(null);
-                    const raw = e.dataTransfer.getData("application/x-kuro-game");
+                    const raw = e.dataTransfer.getData("application/x-cali-game");
                     if (!raw) return;
                     e.preventDefault();
                     const { id, from } = JSON.parse(raw) as { id: string; from: string };

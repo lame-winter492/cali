@@ -1,17 +1,17 @@
 [package]
-name = "steam-launcher"
-version = "2.0.0"
-description = "Kuro — Minimalist PC Game Launcher, Optimizer & GPU Replay Studio"
+name = "cali"
+version = "2.0.1"
+description = "Cali — Minimalist PC Game Launcher, Optimizer & GPU Replay Studio"
 authors = ["blasteur1916"]
 license-file = "../LICENSE.md"
 edition = "2021"
 
 [[bin]]
-name = "Kuro"
+name = "Cali"
 path = "src/main.rs"
 
 [lib]
-name = "steam_launcher_lib"
+name = "cali_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
@@ -29,6 +29,7 @@ reqwest = { version = "0.12", default-features = false, features = ["json", "rus
 sysinfo = "0.33"
 gilrs = "0.11.2"
 sha2 = "0.10"
+semver = "1.0.28"
 
 [target.'cfg(windows)'.dependencies]
 winreg = "0.55"

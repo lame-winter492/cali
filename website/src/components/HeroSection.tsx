@@ -8,7 +8,7 @@ import {
   Sparkles,
   Terminal,
 } from "lucide-react";
-import type { PaletteConfig } from "../data/kuroData";
+import type { PaletteConfig } from "../data/caliData";
 import { getDownloadHref, type DownloadOs } from "../data/seo";
 import { AppleIcon, WindowsIcon } from "./BrandIcons";
 import type { LightboxImage } from "./ImageLightbox";
@@ -39,7 +39,7 @@ export function HeroSection({
   const PlatformIcon =
     platform === "macos" ? AppleIcon : platform === "linux" ? Terminal : WindowsIcon;
   const platformLabel =
-    platform === "macos" ? "Download for macOS" : platform === "linux" ? "Download for Linux" : "Download Kuro";
+    platform === "macos" ? "Download for macOS" : platform === "linux" ? "Download for Linux" : "Download Cali";
 
   useEffect(() => {
     const onOutside = (e: MouseEvent) => {
@@ -74,7 +74,7 @@ export function HeroSection({
             </span>
             <span className="inline-flex items-center gap-1.5 pr-1">
               <Sparkles className="w-3.5 h-3.5" style={{ color: palette.accentHex }} />
-              <span>Introducing Kuro Desktop</span>
+              <span>Introducing Cali Desktop</span>
             </span>
           </motion.a>
 
@@ -86,7 +86,7 @@ export function HeroSection({
             className="font-semibold text-[#f5f5f5] text-[48px] sm:text-[68px] lg:text-[92px] leading-[0.96] tracking-[-0.052em]"
             style={{ textWrap: "balance" }}
           >
-            Meet Kuro Desktop
+            Meet Cali Desktop
           </motion.h1>
 
           {/* 2-line subtitle */}
@@ -121,15 +121,15 @@ export function HeroSection({
                   <button
                     type="button"
                     onClick={onOpenDownload}
-                    className="kuro-press inline-flex items-center gap-2.5 pl-[22px] pr-3 min-h-[58px] text-[15px] font-semibold leading-none tracking-[0.01em] hover:opacity-90"
+                    className="cali-press inline-flex items-center gap-2.5 pl-[22px] pr-3 min-h-[58px] text-[15px] font-semibold leading-none tracking-[0.01em] hover:opacity-90"
                   >
                     <WindowsIcon className="w-[18px] h-[18px]" />
-                    <span>Download Kuro</span>
+                    <span>Download Cali</span>
                   </button>
                 ) : (
                   <a
                     href={getDownloadHref(platform)}
-                    className="kuro-press inline-flex items-center gap-2.5 pl-[22px] pr-3 min-h-[58px] text-[15px] font-semibold leading-none tracking-[0.01em] hover:opacity-90"
+                    className="cali-press inline-flex items-center gap-2.5 pl-[22px] pr-3 min-h-[58px] text-[15px] font-semibold leading-none tracking-[0.01em] hover:opacity-90"
                   >
                     <PlatformIcon className="w-[18px] h-[18px]" />
                     <span>{platformLabel}</span>
@@ -255,14 +255,14 @@ export function HeroSection({
 
             <a
               href="#library"
-              className="kuro-press inline-flex items-center justify-center min-h-[58px] px-6 rounded-full text-[15px] font-semibold bg-[#383838] hover:bg-[#484848] text-[#f5f5f5]"
+              className="cali-press inline-flex items-center justify-center min-h-[58px] px-6 rounded-full text-[15px] font-semibold bg-[#383838] hover:bg-[#484848] text-[#f5f5f5]"
             >
               Explore features
             </a>
           </motion.div>
         </div>
 
-        {/* Real Kuro Desktop App Screenshot inside Luminous Studio Frame */}
+        {/* Real Cali Desktop App Screenshot inside Luminous Studio Frame */}
         <motion.div
           initial={{ y: 22 }}
           animate={{ y: 0 }}
@@ -273,18 +273,18 @@ export function HeroSection({
             type="button"
             onClick={() =>
               onOpenLightbox({
-                src: `${import.meta.env.BASE_URL}screenshots/kuro-hero.webp`,
-                alt: "Kuro Desktop home screen featuring ELDEN RING",
+                src: `${import.meta.env.BASE_URL}screenshots/cali-hero.webp`,
+                alt: "Cali Desktop home screen featuring ELDEN RING",
                 caption:
-                  "Kuro Desktop — Home screen, HD artwork slideshow, favorites bar, and active Kuro Boost",
+                  "Cali Desktop — Home screen, HD artwork slideshow, favorites bar, and active Cali Boost",
               })
             }
             className="group relative block w-full rounded-[24px] p-3 sm:p-6 md:p-8 overflow-hidden text-left cursor-zoom-in"
             style={{ background: palette.studioMesh }}
           >
             <img
-              src={`${import.meta.env.BASE_URL}screenshots/kuro-hero.webp`}
-              alt="Kuro Desktop game launcher home screen with ELDEN RING artwork, favorites bar and Kuro Boost"
+              src={`${import.meta.env.BASE_URL}screenshots/cali-hero.webp`}
+              alt="Cali Desktop game launcher home screen with ELDEN RING artwork, favorites bar and Cali Boost"
               width={1360}
               height={820}
               {...({ fetchpriority: "high" } as Record<string, string>)}

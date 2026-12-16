@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
-import { PALETTES, type PaletteId } from "./data/kuroData";
-import type { ArticleId } from "./data/kuroBlog";
+import { PALETTES, type PaletteId } from "./data/caliData";
+import type { ArticleId } from "./data/caliBlog";
 import type { TagId } from "./data/blogTags";
 import {
   getArticleHref,

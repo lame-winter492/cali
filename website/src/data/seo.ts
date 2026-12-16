@@ -1,4 +1,4 @@
-import { BLOG_ARTICLES, getArticleById, type ArticleId, type BlogArticle } from "./kuroBlog";
+import { BLOG_ARTICLES, getArticleById, type ArticleId, type BlogArticle } from "./caliBlog";
 import {
   BLOG_TAGS,
   getArticleTags,
@@ -7,24 +7,21 @@ import {
   type TagId,
 } from "./blogTags";
 import { HOME_FAQ } from "./faq";
-import { KURO_LINKS } from "./kuroData";
+import { CALI_LINKS } from "./caliData";
 
-/**
- * Canonical origin. Every build (Cloudflare or the GitHub Pages mirror) points
- * search engines to this domain so the two copies never compete.
- */
+/** Origin used for canonical links and public assets. */
 export const SITE_ORIGIN: string = (
-  import.meta.env.VITE_SITE_ORIGIN || "https://kurolauncher.xyz"
+  import.meta.env.VITE_SITE_ORIGIN || "http://localhost:4173"
 ).replace(/\/+$/, "");
-/** Path the current build is served under (`/` on Cloudflare, `/kuro-launcher/` on GitHub Pages). */
-export const BASE_PATH: string = import.meta.env.BASE_URL || "/kuro-launcher/";
+/** Path the current build is served under. */
+export const BASE_PATH: string = import.meta.env.BASE_URL || "/";
 
-export const SITE_NAME = "Kuro";
-export const SOFTWARE_VERSION = "2.0.0";
+export const SITE_NAME = "Cali";
+export const SOFTWARE_VERSION = "2.0.1";
 
 /** Absolute canonical URL for a root-relative path ("" = home). */
 export function absoluteUrl(path = ""): string {
-  return `${SITE_ORIGIN}/${path.replace(/^\/+/, "")}`;
+  return `${SITE_ORIGIN}${BASE_PATH}${path.replace(/^\/+/, "")}`;
 }
 
 export type RouteView =
@@ -110,8 +107,8 @@ export interface PageSeo {
 }
 
 const COVER_IMAGE = {
-  url: absoluteUrl("kuro-cover.png"),
-  alt: "Kuro Desktop, the free all-in-one PC game launcher",
+  url: absoluteUrl("cali-cover.png"),
+  alt: "Cali Desktop, the free all-in-one PC game launcher",
   width: 1024,
   height: 576,
 };
@@ -125,26 +122,26 @@ const ORGANIZATION = {
   "@type": "Organization",
   "@id": ORG_ID,
   name: SITE_NAME,
-  alternateName: ["Kuro Launcher", "Kuro Desktop"],
+  alternateName: ["Cali Launcher", "Cali Desktop"],
   url: absoluteUrl(),
   logo: {
     "@type": "ImageObject",
-    url: absoluteUrl("kuro-logo.png"),
+    url: absoluteUrl("cali-logo.png"),
     width: 1024,
     height: 1024,
   },
-  sameAs: [KURO_LINKS.github, KURO_LINKS.discord, KURO_LINKS.kofi],
+  sameAs: [CALI_LINKS.github, CALI_LINKS.discord, CALI_LINKS.kofi],
 };
 
 const WEBSITE = {
   "@type": "WebSite",
   "@id": WEBSITE_ID,
   url: absoluteUrl(),
-  // Google shows this as the site name; "Kuro" alone collides with Kuro Games
-  name: "Kuro Launcher",
-  alternateName: ["Kuro", "Kuro Desktop", "kurolauncher.xyz"],
+  // Google shows this as the site name; "Cali" alone collides with Cali Games
+  name: "Cali Launcher",
+  alternateName: ["Cali", "Cali Desktop"],
   description:
-    "Kuro is a free all-in-one PC game launcher for Windows, macOS and Linux with auto-clips, GPU instant replay and FPS boost.",
+    "Cali is a free all-in-one PC game launcher for Windows, macOS and Linux with auto-clips, GPU instant replay and FPS boost.",
   inLanguage: "en",
   publisher: { "@id": ORG_ID },
 };
@@ -152,8 +149,8 @@ const WEBSITE = {
 const SOFTWARE_APP = {
   "@type": "SoftwareApplication",
   "@id": SOFTWARE_ID,
-  name: "Kuro Desktop",
-  alternateName: "Kuro Launcher",
+  name: "Cali Desktop",
+  alternateName: "Cali Launcher",
   applicationCategory: "GameApplication",
   applicationSubCategory: "Game launcher",
   operatingSystem: "Windows 10, Windows 11, macOS, Linux",
@@ -161,12 +158,12 @@ const SOFTWARE_APP = {
   isAccessibleForFree: true,
   license: "https://polyformproject.org/licenses/noncommercial/1.0.0/",
   description:
-    "Free, lightweight PC game launcher built with Tauri v2 (Rust) for Windows, macOS and Linux: every store in one library, Medal-style auto-clips, zero-copy GPU instant replay, Kuro Boost, playtime stats and Discord Rich Presence.",
+    "Free, lightweight PC game launcher built with Tauri v2 (Rust) for Windows, macOS and Linux: every store in one library, Medal-style auto-clips, zero-copy GPU instant replay, Cali Boost, playtime stats and Discord Rich Presence.",
   featureList: [
     "Unified library: Steam, Epic Games, Riot Games, Battle.net, Ubisoft Connect, EA App, GOG, Xbox / Microsoft Store, Rockstar Games Launcher, RecompLauncher, Prism Launcher and local .exe games",
     "Automatic clips: VALORANT kill feed, Counter-Strike 2, Dota 2 and League of Legends multi-kills",
     "Zero-copy GPU instant replay (NVENC, AMF, Quick Sync)",
-    "Kuro Boost: dedicated GPU, high-performance power plan, background apps held back",
+    "Cali Boost: dedicated GPU, high-performance power plan, background apps held back",
     "Playtime stats, activity heatmap and monthly Wrapped",
     "Discord Rich Presence and live Steam friends",
     "Signed silent auto-updates",
@@ -174,14 +171,14 @@ const SOFTWARE_APP = {
   keywords:
     "game launcher, all-in-one game launcher, free game launcher, PC game library, auto clips, instant replay, FPS boost, Steam, Epic Games, VALORANT, Linux game launcher",
   url: absoluteUrl(),
-  downloadUrl: KURO_LINKS.release,
-  installUrl: KURO_LINKS.release,
+  downloadUrl: CALI_LINKS.release,
+  installUrl: CALI_LINKS.release,
   image: COVER_IMAGE.url,
   screenshot: [
-    absoluteUrl("screenshots/kuro-hero.png"),
-    absoluteUrl("screenshots/kuro-library.png"),
-    absoluteUrl("screenshots/kuro-replay.png"),
-    absoluteUrl("screenshots/kuro-boost.png"),
+    absoluteUrl("screenshots/cali-hero.png"),
+    absoluteUrl("screenshots/cali-library.png"),
+    absoluteUrl("screenshots/cali-replay.png"),
+    absoluteUrl("screenshots/cali-boost.png"),
   ],
   offers: {
     "@type": "Offer",
@@ -263,7 +260,7 @@ export function getPageSeo(route: RouteView): PageSeo {
     const canonical = absoluteUrl();
     return {
       routePath: "/",
-      title: "Kuro Launcher: Free All-in-One PC Game Launcher & Auto-Clips",
+      title: "Cali Launcher: Free All-in-One PC Game Launcher & Auto-Clips",
       description:
         "Every game from Steam, Epic, Riot, Battle.net, Xbox, GOG, EA & Ubisoft in one free launcher for Windows, macOS & Linux, with auto-clips, GPU replay & FPS boost.",
       canonical,
@@ -283,7 +280,7 @@ export function getPageSeo(route: RouteView): PageSeo {
             "@type": ["WebPage", "FAQPage"],
             "@id": `${canonical}#webpage`,
             url: canonical,
-            name: "Kuro Launcher: Free All-in-One PC Game Launcher & Auto-Clips",
+            name: "Cali Launcher: Free All-in-One PC Game Launcher & Auto-Clips",
             isPartOf: { "@id": WEBSITE_ID },
             about: { "@id": SOFTWARE_ID },
             primaryImageOfPage: { "@type": "ImageObject", url: COVER_IMAGE.url },
@@ -303,16 +300,16 @@ export function getPageSeo(route: RouteView): PageSeo {
     const canonical = absoluteUrl("blog/");
     return {
       routePath: "/blog/",
-      title: "Kuro Blog — Game Launcher Guides, Auto-Clips & FPS Tips",
+      title: "Cali Blog — Game Launcher Guides, Auto-Clips & FPS Tips",
       description:
-        "Guides for Kuro: VALORANT and CS2 auto-clips, zero-copy GPU replay, what really boosts FPS on a gaming laptop, every launcher supported, Linux and macOS.",
+        "Guides for Cali: VALORANT and CS2 auto-clips, zero-copy GPU replay, what really boosts FPS on a gaming laptop, every launcher supported, Linux and macOS.",
       canonical,
       ogType: "website",
       ogImage: COVER_IMAGE.url,
       ogImageAlt: COVER_IMAGE.alt,
       ogImageWidth: COVER_IMAGE.width,
       ogImageHeight: COVER_IMAGE.height,
-      keywords: ["Kuro blog", "game launcher guide", ...BLOG_TAGS.map((t) => t.label)],
+      keywords: ["Cali blog", "game launcher guide", ...BLOG_TAGS.map((t) => t.label)],
       jsonLd: {
         "@context": "https://schema.org",
         "@graph": [
@@ -321,9 +318,9 @@ export function getPageSeo(route: RouteView): PageSeo {
           {
             "@type": "Blog",
             "@id": BLOG_ID,
-            name: "Kuro Blog",
+            name: "Cali Blog",
             url: canonical,
-            description: "Guides and engineering notes for the Kuro PC game launcher.",
+            description: "Guides and engineering notes for the Cali PC game launcher.",
             publisher: { "@id": ORG_ID },
             inLanguage: "en",
             blogPost: BLOG_ARTICLES.map(articleSummaryNode),
@@ -332,7 +329,7 @@ export function getPageSeo(route: RouteView): PageSeo {
             "@type": "CollectionPage",
             "@id": `${canonical}#webpage`,
             url: canonical,
-            name: "Kuro Blog",
+            name: "Cali Blog",
             isPartOf: { "@id": WEBSITE_ID },
             mainEntity: { "@id": BLOG_ID },
             breadcrumb: { "@id": `${canonical}#breadcrumb` },
@@ -353,7 +350,7 @@ export function getPageSeo(route: RouteView): PageSeo {
     const articles = getArticlesForTag(tag.id).map((id) => getArticleById(id));
     return {
       routePath: `/blog/tag/${tag.id}/`,
-      title: `${tag.heading} | Kuro Blog`,
+      title: `${tag.heading} | Cali Blog`,
       description: trimDescription(tag.description),
       canonical,
       ogType: "website",
@@ -361,7 +358,7 @@ export function getPageSeo(route: RouteView): PageSeo {
       ogImageAlt: COVER_IMAGE.alt,
       ogImageWidth: COVER_IMAGE.width,
       ogImageHeight: COVER_IMAGE.height,
-      keywords: [tag.label, `${tag.label} Kuro`, "game launcher"],
+      keywords: [tag.label, `${tag.label} Cali`, "game launcher"],
       jsonLd: {
         "@context": "https://schema.org",
         "@graph": [
@@ -405,7 +402,7 @@ export function getPageSeo(route: RouteView): PageSeo {
 
   return {
     routePath: `/blog/${article.id}/`,
-    title: `${article.title} | Kuro`,
+    title: `${article.title} | Cali`,
     description: trimDescription(article.summary),
     canonical,
     ogType: "article",

@@ -3,10 +3,10 @@ import { invoke } from "@tauri-apps/api/core";
 
 const t0 = performance.now();
 
-/** Opt in with `localStorage.setItem("kuro_debug", "1")` in devtools, then restart Kuro. */
+/** Opt in with `localStorage.setItem("cali_debug", "1")` in devtools, then restart Cali. */
 const ENABLED = (() => {
   try {
-    return import.meta.env.DEV || localStorage.getItem("kuro_debug") === "1";
+    return import.meta.env.DEV || localStorage.getItem("cali_debug") === "1";
   } catch {
     return false;
   }

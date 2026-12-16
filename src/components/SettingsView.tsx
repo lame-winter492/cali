@@ -2073,10 +2073,10 @@ export function SettingsView({
                     </div>
                     <div className="text-xs text-white/50 mt-1">
                       {pick(
-                        "Langue de l'interface de Kuro",
-                        "Kuro interface language",
-                        "Idioma de la interfaz de Kuro",
-                        "Sprache der Kuro-Oberfläche"
+                        "Langue de l'interface de Cali",
+                        "Cali interface language",
+                        "Idioma de la interfaz de Cali",
+                        "Sprache der Cali-Oberfläche"
                       )}
                     </div>
                   </div>
@@ -2302,10 +2302,10 @@ export function SettingsView({
                       </div>
                       <div className="text-xs text-white/50 mt-0.5">
                         {pick(
-                          "Toujours actif automatiquement sur votre profil Discord (Dans Kuro + jeu en cours)",
-                          "Always active automatically on your Discord profile (In Kuro + current game)",
-                          "Siempre activo automáticamente en tu perfil de Discord (En Kuro + juego actual)",
-                          "Automatisch immer auf deinem Discord-Profil aktiv (In Kuro + aktuelles Spiel)"
+                          "Toujours actif automatiquement sur votre profil Discord (Dans Cali + jeu en cours)",
+                          "Always active automatically on your Discord profile (In Cali + current game)",
+                          "Siempre activo automáticamente en tu perfil de Discord (En Cali + juego actual)",
+                          "Automatisch immer auf deinem Discord-Profil aktiv (In Cali + aktuelles Spiel)"
                         )}
                       </div>
                     </div>
@@ -2534,10 +2534,10 @@ export function SettingsView({
                     <div>
                       <div className="text-sm font-semibold text-white">
                         {pick(
-                          "Désinstaller Kuro",
-                          "Uninstall Kuro",
-                          "Desinstalar Kuro",
-                          "Kuro deinstallieren"
+                          "Désinstaller Cali",
+                          "Uninstall Cali",
+                          "Desinstalar Cali",
+                          "Cali deinstallieren"
                         )}
                       </div>
                       <div className="text-xs text-white/50 mt-0.5">

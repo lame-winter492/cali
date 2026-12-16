@@ -54,26 +54,26 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     dateIso: "2026-12-13",
     readTime: "5 min read",
     summary:
-      "Steam, Epic, Xbox, Battle.net, Riot, Ubisoft, EA, GOG and your own .exe games in a single library: how to set up Kuro, the free all-in-one game launcher, in a few minutes.",
+      "Steam, Epic, Xbox, Battle.net, Riot, Ubisoft, EA, GOG and your own .exe games in a single library: how to set up Cali, the free all-in-one game launcher, in a few minutes.",
     searchKeywords:
       "all games in one launcher all in one game launcher combine steam epic xbox game pass library unified game library pc one launcher for all games",
     mediaType: "screenshot",
-    screenshotSrc: `${import.meta.env.BASE_URL}screenshots/kuro-library.webp`,
+    screenshotSrc: `${import.meta.env.BASE_URL}screenshots/cali-library.webp`,
     markdown: `## Why one launcher for everything?
 
 Most PC players end up with five or six launchers: Steam for most games, Epic for the free weekly games, the Xbox app for Game Pass, Battle.net for Blizzard, the Riot Client for VALORANT and League. Each one has its own library, its own playtime counter and its own background process.
 
 An all-in-one launcher doesn't replace those stores: they still handle purchases, downloads and updates. It reads what each store has installed and gives you **one library, one search bar and one playtime history** for all of it.
 
-## Step 1: install Kuro
+## Step 1: install Cali
 
-Download the latest release for Windows, macOS or Linux from the [download page on GitHub](https://github.com/blasteur1916/kuro-launcher/releases/latest). Kuro is free and updates itself silently afterwards.
+Build Cali from source using the project README. Published installers are available on [Cali releases](https://github.com/lame-winter492/cali/releases/latest).
 
 ## Step 2: let it scan your stores
 
-There is nothing to connect and no account to create. On first launch Kuro reads each store's local install data and builds your library:
+There is nothing to connect and no account to create. On first launch Cali reads each store's local install data and builds your library:
 
-| Store | What Kuro finds |
+| Store | What Cali finds |
 | --- | --- |
 | **Steam** | Every SteamLibrary folder on every drive, with playtime and achievements |
 | **Epic Games** | Installed games from the Epic launcher (Heroic or Legendary on Linux) |
@@ -87,7 +87,7 @@ Store-specific details are in the guides for [Steam](/blog/steam/), [Riot Games]
 
 ## Step 3: add games that aren't in any store
 
-Emulators, DRM-free games, mods and indie builds can be added by hand: open **Settings → Local games**, choose **Add an executable (.exe)** and pick the file. Kuro looks the game up on the Steam store by name to fetch its artwork, and you can set your own cover and backdrop.
+Emulators, DRM-free games, mods and indie builds can be added by hand: open **Settings → Local games**, choose **Add an executable (.exe)** and pick the file. Cali looks the game up on the Steam store by name to fetch its artwork, and you can set your own cover and backdrop.
 
 ## Step 4: organize the library
 
@@ -95,15 +95,15 @@ Emulators, DRM-free games, mods and indie builds can be added by hand: open **Se
 - **Collections** group games your way (by genre, by friend group, "backlog"…) with drag and drop.
 - **Custom covers** replace any artwork you don't like.
 
-## Step 5: play from Kuro
+## Step 5: play from Cali
 
-Launching a game from Kuro starts it through its own store, so cloud saves, DRM and overlays keep working. On top of that you get things the stores don't do together:
+Launching a game from Cali starts it through its own store, so cloud saves, DRM and overlays keep working. On top of that you get things the stores don't do together:
 
 - **One playtime history** across every launcher, with a [heatmap and a monthly Wrapped](/blog/wrapped/).
-- **[Kuro Boost](/blog/boost/)**, which prepares your PC for the game and restores it when you quit.
+- **[Cali Boost](/blog/boost/)**, which prepares your PC for the game and restores it when you quit.
 - **[Automatic clips](/blog/auto-clips/)** of your best moments in VALORANT, CS2, Dota 2 and League of Legends.
 
-> Kuro uses about 45 MB of RAM at idle ([here's why](/blog/tauri-rust/)), so keeping it open next to your other launchers costs almost nothing.`,
+> Cali uses about 45 MB of RAM at idle ([here's why](/blog/tauri-rust/)), so keeping it open next to your other launchers costs almost nothing.`,
   },
   {
     id: "valorant-auto-clip",
@@ -114,7 +114,7 @@ Launching a game from Kuro starts it through its own store, so cloud saves, DRM 
     dateIso: "2026-12-13",
     readTime: "4 min read",
     summary:
-      "Set up automatic VALORANT clips in Kuro: every multi-kill, ACE and clutch saved on its own from the kill feed, with no hotkey to press mid-fight.",
+      "Set up automatic VALORANT clips in Cali: every multi-kill, ACE and clutch saved on its own from the kill feed, with no hotkey to press mid-fight.",
     searchKeywords:
       "valorant auto clip how to clip valorant automatically valorant clips without hotkey valorant highlights recorder ace clip valorant medal alternative",
     mediaType: "emblem",
@@ -123,13 +123,13 @@ Launching a game from Kuro starts it through its own store, so cloud saves, DRM 
 
 The best moments in VALORANT are the ones where your hands are busiest. By the time the round is over and you remember to hit your clip key, the 4K is already out of the replay buffer, or you saved 30 seconds of walking back to spawn.
 
-Kuro solves that by watching the game for you and saving clips on its own.
+Cali solves that by watching the game for you and saving clips on its own.
 
-## How Kuro detects your kills
+## How Cali detects your kills
 
-VALORANT doesn't offer a game-event API to third-party apps, so Kuro reads the **kill feed** in the top-right corner of the screen:
+VALORANT doesn't offer a game-event API to third-party apps, so Cali reads the **kill feed** in the top-right corner of the screen:
 
-1. Kuro gets your Riot ID from the Riot Client running on your PC.
+1. Cali gets your Riot ID from the Riot Client running on your PC.
 2. It analyzes **already recorded** replay segments, not the live game: nothing is injected into VALORANT and there is no effect on your FPS.
 3. Each kill feed row is read with the Windows OCR engine. Your name on the left is a kill, your name on the right is a death (ignored).
 4. Kills that follow each other are chained into one clip named **Double Kill**, **Triple Kill**, **Quadra Kill** or **ACE**. The ACE, CLUTCH and FLAWLESS banners are detected too.
@@ -138,10 +138,10 @@ The full technical breakdown is in [Medal-style auto-clips](/blog/auto-clips/).
 
 ## Setup in 4 steps
 
-1. **Open Settings → Captures** in Kuro.
+1. **Open Settings → Captures** in Cali.
 2. **Turn on the instant replay.** The defaults are fine for most PCs: a 30-second buffer at 60 FPS in H.264.
 3. Under **Smart Auto-Capture (Medal style)**, enable **Universal Auto-Clip (Windows native OCR)**.
-4. **Launch VALORANT from Kuro** (or just start it: Kuro detects the Riot Client) and play.
+4. **Launch VALORANT from Cali** (or just start it: Cali detects the Riot Client) and play.
 
 Clips only happen **during a match**: menus, agent select and your desktop when you alt-tab are skipped.
 
@@ -150,7 +150,7 @@ Clips only happen **during a match**: menus, agent select and your desktop when 
 - **Keep the kill feed visible.** Don't cover the top-right corner with overlays or other apps.
 - **Leave the cooldown on.** "Cooldown between 2 Auto-Clips" stops near-duplicate clips of the same play.
 - **Your manual hotkey still works.** Press **F9** to save the last 30 seconds whenever you want, or **F10** to bookmark a moment.
-- **Check the end-of-match recap.** Kuro lists every clip from the game so you can keep the good ones and delete the rest.
+- **Check the end-of-match recap.** Cali lists every clip from the game so you can keep the good ones and delete the rest.
 
 ## Other games
 
@@ -165,7 +165,7 @@ The same engine clips **Counter-Strike 2** and **Dota 2** through official Game 
     dateIso: "2026-12-13",
     readTime: "6 min read",
     summary:
-      "The settings that actually raise FPS on a Windows 11 gaming laptop: dedicated GPU, power mode, MUX switch, background apps, drivers and heat, and how Kuro Boost automates them.",
+      "The settings that actually raise FPS on a Windows 11 gaming laptop: dedicated GPU, power mode, MUX switch, background apps, drivers and heat, and how Cali Boost automates them.",
     searchKeywords:
       "more fps gaming laptop increase fps windows 11 laptop low fps fix dedicated gpu not used power mode best performance mux switch boost fps laptop",
     mediaType: "emblem",
@@ -211,11 +211,11 @@ Get the latest driver straight from NVIDIA or AMD. New drivers regularly add per
 
 A laptop that runs too hot lowers its clocks (thermal throttling). Keep the vents clear, play on a hard surface, use a cooling pad if needed and clean the fans now and then.
 
-## Let Kuro Boost do it every time
+## Let Cali Boost do it every time
 
-Doing all this before each session is tedious, so [Kuro Boost](/blog/boost/) automates the parts a launcher can safely handle:
+Doing all this before each session is tedious, so [Cali Boost](/blog/boost/) automates the parts a launcher can safely handle:
 
-| Step | Manual | Kuro Boost |
+| Step | Manual | Cali Boost |
 | --- | --- | --- |
 | Dedicated GPU | Set per game in Windows settings | Set for every game in your library **before** launch |
 | Power | Switch the power mode by hand | High / Ultimate Performance plan, or Best performance mode on laptops that only allow Balanced |
@@ -223,7 +223,7 @@ Doing all this before each session is tedious, so [Kuro Boost](/blog/boost/) aut
 | The game itself | — | Kept out of Windows efficiency mode and timer coalescing |
 | Afterwards | Switch everything back | Restored automatically when you quit |
 
-Kuro Boost never touches audio, anti-cheat, overlays or voice chat, and only acts while a game is running. Under **Settings → Performance**, it also shows your power plan, Game Mode, HAGS and DirectFlip status and can clear DirectX shader caches.
+Cali Boost never touches audio, anti-cheat, overlays or voice chat, and only acts while a game is running. Under **Settings → Performance**, it also shows your power plan, Game Mode, HAGS and DirectFlip status and can clear DirectX shader caches.
 
 > Recording your games too? Read [how to record gameplay without losing FPS](/blog/record-gameplay-without-fps-loss/).`,
   },
@@ -231,26 +231,26 @@ Kuro Boost never touches audio, anti-cheat, overlays or voice chat, and only act
     id: "playnite-gog-galaxy-alternative",
     category: "launchers",
     categoryLabel: "Guide · Alternatives",
-    title: "Kuro vs Playnite vs GOG Galaxy: a free launcher alternative",
+    title: "Cali vs Playnite vs GOG Galaxy: a free launcher alternative",
     date: "Dec 13, 2026",
     dateIso: "2026-12-13",
     readTime: "4 min read",
     summary:
-      "Looking for a Playnite or GOG Galaxy 2.0 alternative? How Kuro compares as an all-in-one game launcher, with Linux support, auto-clips and GPU replay built in.",
+      "Looking for a Playnite or GOG Galaxy 2.0 alternative? How Cali compares as an all-in-one game launcher, with Linux support, auto-clips and GPU replay built in.",
     searchKeywords:
       "playnite alternative gog galaxy alternative gog galaxy 2.0 alternative best game launcher all in one launcher comparison playnite vs gog galaxy linux",
     mediaType: "emblem",
     markdown: `## Three ways to get one library
 
-**Playnite**, **GOG Galaxy 2.0** and **Kuro** all answer the same question: how do I see every PC game I own in one place? They take different routes.
+**Playnite**, **GOG Galaxy 2.0** and **Cali** all answer the same question: how do I see every PC game I own in one place? They take different routes.
 
 - **Playnite** is a free, open-source library manager for Windows, built around a large ecosystem of community extensions and themes.
 - **GOG Galaxy 2.0** is GOG's own client for Windows and macOS. It combines your GOG library with other platforms through integrations.
-- **Kuro** is a free launcher for Windows, macOS and Linux that detects each store's installed games on its own and adds capture and performance tools on top.
+- **Cali** is a free launcher for Windows, macOS and Linux that detects each store's installed games on its own and adds capture and performance tools on top.
 
 ## Side by side
 
-| | Kuro | Playnite | GOG Galaxy 2.0 |
+| | Cali | Playnite | GOG Galaxy 2.0 |
 | --- | --- | --- | --- |
 | Price | Free | Free, open source | Free |
 | Windows | Yes | Yes | Yes |
@@ -258,19 +258,19 @@ Kuro Boost never touches audio, anti-cheat, overlays or voice chat, and only act
 | Linux | Yes (AppImage, deb, rpm) | No | No |
 | Multi-store library | Built in | Through extensions | Through integrations |
 | Built-in instant replay & auto-clips | Yes | No | No |
-| FPS boost while playing | Yes (Kuro Boost) | No | No |
+| FPS boost while playing | Yes (Cali Boost) | No | No |
 | Playtime stats | Yes, with heatmap & monthly Wrapped | Yes | Yes |
 
-## When Kuro is the better fit
+## When Cali is the better fit
 
-- **You play on Linux or switch between systems.** Kuro runs on all three and finds Steam (Proton included), Heroic, Legendary and Prism Launcher games on Linux. See [Kuro on Windows, macOS and Linux](/blog/linux-macos/).
-- **You want clips without another app.** Kuro records with your GPU's hardware encoder and saves your best moments automatically. See [auto-clips](/blog/auto-clips/) and [zero-copy GPU replay](/blog/zero-copy-replay/).
-- **You care about performance.** Kuro stays around 45 MB of RAM ([why](/blog/tauri-rust/)) and [Kuro Boost](/blog/boost/) prepares your PC for each game.
+- **You play on Linux or switch between systems.** Cali runs on all three and finds Steam (Proton included), Heroic, Legendary and Prism Launcher games on Linux. See [Cali on Windows, macOS and Linux](/blog/linux-macos/).
+- **You want clips without another app.** Cali records with your GPU's hardware encoder and saves your best moments automatically. See [auto-clips](/blog/auto-clips/) and [zero-copy GPU replay](/blog/zero-copy-replay/).
+- **You care about performance.** Cali stays around 45 MB of RAM ([why](/blog/tauri-rust/)) and [Cali Boost](/blog/boost/) prepares your PC for each game.
 - **You don't want to set anything up.** Store detection works out of the box, with no plugin to install per store.
 
 ## When another launcher may suit you
 
-If you rely on a specific Playnite extension or theme, or you mainly buy on GOG and like Galaxy's achievements and friends integration, those tools remain good choices. Nothing stops you from trying Kuro alongside them: it doesn't change anything in your stores.
+If you rely on a specific Playnite extension or theme, or you mainly buy on GOG and like Galaxy's achievements and friends integration, those tools remain good choices. Nothing stops you from trying Cali alongside them: it doesn't change anything in your stores.
 
 > Ready to try it? Follow [how to put all your PC games in one launcher](/blog/all-games-one-launcher/).`,
   },
@@ -324,12 +324,12 @@ Full-session recording writes huge files and keeps the disk busy. An **instant r
 
 Many recorders capture a frame on the GPU, copy it to system memory, then send it back to the GPU encoder. That round trip costs CPU time and memory bandwidth on every frame.
 
-Kuro's instant replay is **zero-copy**: frames stay on the graphics card from capture to NVENC or AMF encoding. On an RTX 4070 laptop that meant about **5x less CPU** than the previous pipeline. The details are in [Zero-copy GPU replay](/blog/zero-copy-replay/).
+Cali's instant replay is **zero-copy**: frames stay on the graphics card from capture to NVENC or AMF encoding. On an RTX 4070 laptop that meant about **5x less CPU** than the previous pipeline. The details are in [Zero-copy GPU replay](/blog/zero-copy-replay/).
 
-## How to set it up in Kuro
+## How to set it up in Cali
 
 1. Open **Settings → Captures** and turn on the instant replay.
-2. Keep the defaults to start: **30-second buffer, 60 FPS, H.264, native resolution**. Kuro picks your GPU's hardware encoder.
+2. Keep the defaults to start: **30-second buffer, 60 FPS, H.264, native resolution**. Cali picks your GPU's hardware encoder.
 3. Press **F9** to save the last 30 seconds, **F8** for a screenshot, **F10** to bookmark a moment.
 4. Optional: turn on [auto-clips](/blog/auto-clips/) so kills and highlights are saved without pressing anything.
 
@@ -344,25 +344,25 @@ Kuro's instant replay is **zero-copy**: frames stay on the graphics card from ca
     dateIso: "2026-12-10",
     readTime: "4 min read",
     summary:
-      "How Kuro clips your multi-kills automatically: it reads the VALORANT kill feed, chains kills into Double, Triple and Quadra clips, and shows a recap at the end of each match.",
+      "How Cali clips your multi-kills automatically: it reads the VALORANT kill feed, chains kills into Double, Triple and Quadra clips, and shows a recap at the end of each match.",
     searchKeywords: "auto clip valorant kill feed medal alternative cs2 gsi dota 2 lol multikill double kill ace clutch end of match recap",
     mediaType: "emblem",
     markdown: `## One clip per action, named after the best moment
 
-Kuro keeps the last seconds of gameplay in a GPU replay buffer. When something happens, it doesn't save a clip right away: it opens a short window. If a second kill lands in that window, the window is extended and the clip gets a better name: **Double Kill**, then **Triple Kill**, then **Quadra Kill** or **ACE**.
+Cali keeps the last seconds of gameplay in a GPU replay buffer. When something happens, it doesn't save a clip right away: it opens a short window. If a second kill lands in that window, the window is extended and the clip gets a better name: **Double Kill**, then **Triple Kill**, then **Quadra Kill** or **ACE**.
 
 You get a single clip covering the whole sequence, saved a few seconds after the last kill so the aftermath is in it too. A lone kill doesn't make a clip on its own: it's kept in case a second one follows.
 
 ## VALORANT: reading the kill feed
 
-VALORANT has no game-event API for third-party apps, and a double kill shows no text on screen. So Kuro reads the **kill feed** in the top-right corner:
+VALORANT has no game-event API for third-party apps, and a double kill shows no text on screen. So Cali reads the **kill feed** in the top-right corner:
 
 1. Your Riot name comes from the Riot Client running on your PC (its local API).
 2. Each finished replay segment is decoded on its keyframes only, which keeps it light.
 3. The white names are isolated from the red and teal plates and read with the Windows OCR engine.
 4. In each feed row, the killer is on the left and the victim on the right: your name on the left is **your kill**, on the right it's **your death** and is ignored.
 
-Kuro only does this **during a match**: menus, agent select and your desktop when you alt-tab are skipped.
+Cali only does this **during a match**: menus, agent select and your desktop when you alt-tab are skipped.
 
 | Game | How kills are detected |
 | --- | --- |
@@ -374,7 +374,7 @@ Kuro only does this **during a match**: menus, agent select and your desktop whe
 
 ## End-of-match recap
 
-When a VALORANT match ends, Kuro shows how many clips were saved, how many were automatic, and how many of your kills it detected, both in game and in the launcher. For other games, the recap appears when you close the game.
+When a VALORANT match ends, Cali shows how many clips were saved, how many were automatic, and how many of your kills it detected, both in game and in the launcher. For other games, the recap appears when you close the game.
 
 > If a moment was missed, \`captures/.buffer/.ocr/ocr.log\` lists what was read on each segment, so it can be checked instead of guessed.`,
   },
@@ -387,16 +387,16 @@ When a VALORANT match ends, Kuro shows how many clips were saved, how many were 
     dateIso: "2026-12-10",
     readTime: "3 min read",
     summary:
-      "Kuro's instant replay now keeps every frame on the graphics card, from screen capture to NVENC or AMF encoding. Measured on an RTX 4070 laptop: about 5x less CPU.",
+      "Cali's instant replay now keeps every frame on the graphics card, from screen capture to NVENC or AMF encoding. Measured on an RTX 4070 laptop: about 5x less CPU.",
     searchKeywords: "zero copy capture ddagrab nvenc amf quick sync instant replay low cpu desktop duplication shadowplay alternative",
     mediaType: "emblem",
     markdown: `## The problem: a round trip through the CPU
 
 Capturing the screen with the Desktop Duplication API gives you frames that already live on the GPU. Many recorders then copy each frame back to system memory, convert its colors on the CPU, and send it to the GPU encoder again, 60 times per second.
 
-## What Kuro does now
+## What Cali does now
 
-The captured frame goes **straight to the hardware encoder**: NVIDIA NVENC and AMD AMF take Direct3D 11 textures directly, Intel Quick Sync maps them without a copy. The older paths are still there as fallbacks, tried in order, and Kuro remembers which one worked last time.
+The captured frame goes **straight to the hardware encoder**: NVIDIA NVENC and AMD AMF take Direct3D 11 textures directly, Intel Quick Sync maps them without a copy. The older paths are still there as fallbacks, tried in order, and Cali remembers which one worked last time.
 
 | Path | CPU time for 8 s of 1080p60 capture* |
 | --- | --- |
@@ -409,7 +409,7 @@ The captured frame goes **straight to the hardware encoder**: NVIDIA NVENC and A
 
 - **The last seconds are kept.** The segment being written when you press the hotkey used to be dropped, so clips missed up to 3 seconds of the action. It's now included and cut cleanly before its unfinished end.
 - **One recorder only.** Two parts of the launcher could start the replay at once and record into the same folder. Starts are now serialized.
-- **No orphan recorder.** On Windows, the capture process is tied to Kuro: if Kuro crashes or is killed, the recorder stops with it.
+- **No orphan recorder.** On Windows, the capture process is tied to Cali: if Cali crashes or is killed, the recorder stops with it.
 - **Game audio stays in.** Started on a silent desktop, the replay used to fall back to video only for the whole session. It now restarts with sound once a game is running.`,
   },
   {
@@ -421,12 +421,12 @@ The captured frame goes **straight to the hardware encoder**: NVIDIA NVENC and A
     dateIso: "2026-12-10",
     readTime: "2 min read",
     summary:
-      "GTA V, Red Dead Redemption 2 and other Rockstar titles now appear in Kuro with their artwork, and so do PC recomps installed with RecompLauncher.",
+      "GTA V, Red Dead Redemption 2 and other Rockstar titles now appear in Cali with their artwork, and so do PC recomps installed with RecompLauncher.",
     searchKeywords: "rockstar games launcher gta v red dead redemption 2 recomplauncher recomp zelda 64 recompiled majora's mask n64 pc port launcher",
     mediaType: "emblem",
     markdown: `## Rockstar Games Launcher
 
-Kuro reads the games registered by the Rockstar Games Launcher on Windows and starts them through it, so sign-in and updates keep working.
+Cali reads the games registered by the Rockstar Games Launcher on Windows and starts them through it, so sign-in and updates keep working.
 
 - The real game program is picked, not the BattlEye loader or the language selector.
 - Copies bought on Steam or Epic stay under those stores and aren't listed twice.
@@ -434,22 +434,22 @@ Kuro reads the games registered by the Rockstar Games Launcher on Windows and st
 
 ## RecompLauncher
 
-[RecompLauncher](https://github.com/elripalda/RecompLauncher) installs PC recomps: native PC versions of console games, built from your own copy of the game. Kuro reads its library and lists every installed recomp:
+[RecompLauncher](https://github.com/elripalda/RecompLauncher) installs PC recomps: native PC versions of console games, built from your own copy of the game. Cali reads its library and lists every installed recomp:
 
 - On **Windows, macOS and Linux**, including the Flatpak and portable installs.
-- Games start through RecompLauncher (\`--play\`), so its play time, save backups and quick menu keep working. Without the launcher, Kuro runs the game's program directly.
+- Games start through RecompLauncher (\`--play\`), so its play time, save backups and quick menu keep working. Without the launcher, Cali runs the game's program directly.
 - Your custom covers from RecompLauncher are reused, and the original game's name is shown when it's known.`,
   },
   {
     id: "linux-macos",
     category: "launchers",
     categoryLabel: "Platforms",
-    title: "Kuro on Windows, macOS and Linux",
+    title: "Cali on Windows, macOS and Linux",
     date: "Dec 10, 2026",
     dateIso: "2026-12-10",
     readTime: "3 min read",
     summary:
-      "Kuro ships for Windows, macOS and Linux (AppImage, deb, rpm). Here is what works on each system, from Heroic and Prism Launcher to Epic on macOS.",
+      "Cali ships for Windows, macOS and Linux (AppImage, deb, rpm). Here is what works on each system, from Heroic and Prism Launcher to Epic on macOS.",
     searchKeywords: "linux game launcher appimage deb rpm heroic legendary proton wine macos epic games prism launcher minecraft cross platform",
     mediaType: "emblem",
     markdown: `## One launcher, three systems
@@ -481,33 +481,33 @@ Every release is built and tested on Windows, macOS and Linux by the project's C
     dateIso: "2026-12-10",
     readTime: "2 min read",
     summary:
-      "Kuro now downloads, verifies and installs new versions in the background with no installer window, never during a game, and can no longer lose your stats in a crash.",
+      "Cali now downloads, verifies and installs new versions in the background with no installer window, never during a game, and can no longer lose your stats in a crash.",
     searchKeywords: "auto update silent tauri updater signed release no installer window windows macos linux appimage atomic save",
     mediaType: "emblem",
     markdown: `## Updates you don't have to think about
 
-With **Settings → Automatic updates** on (the default), Kuro checks for a new version at startup and every few hours:
+With **Settings → Automatic updates** on (the default), Cali checks for a new version at startup and every few hours:
 
 1. The update is downloaded in the background.
-2. Its signature is checked against the key built into Kuro, so a tampered file is refused.
-3. It installs with **no installer window** and Kuro restarts on its own.
+2. Its signature is checked against the key built into Cali, so a tampered file is refused.
+3. It installs with **no installer window** and Cali restarts on its own.
 
-Kuro never restarts under a running game: the update waits until you're done. You can also check by hand from the same settings card.
+Cali never restarts under a running game: the update waits until you're done. You can also check by hand from the same settings card.
 
 ## Your stats are safer too
 
-Kuro stores your playtime, favorites and settings in a single file. It used to be written in place: a crash or power cut during a save could corrupt it, and the launcher would then start from zero. Saves are now written to a temporary file and swapped in atomically, and a file that can't be read is set aside instead of being overwritten.`,
+Cali stores your playtime, favorites and settings in a single file. It used to be written in place: a crash or power cut during a save could corrupt it, and the launcher would then start from zero. Saves are now written to a temporary file and swapped in atomically, and a file that can't be read is set aside instead of being overwritten.`,
   },
   {
     id: "tauri-rust",
     category: "product",
     categoryLabel: "Architecture · Rust",
-    title: "Tauri v2 + Rust: why Kuro uses ~45 MB of RAM",
+    title: "Tauri v2 + Rust: why Cali uses ~45 MB of RAM",
     date: "Dec 6, 2026",
     dateIso: "2026-12-06",
     readTime: "3 min read",
     summary:
-      "How Kuro's Tauri v2 (Rust + WebView2) architecture replaces heavy Electron processes with a native, ultra-fast Windows desktop app.",
+      "How Cali's Tauri v2 (Rust + WebView2) architecture replaces heavy Electron processes with a native, ultra-fast Windows desktop app.",
     searchKeywords: "tauri v2 rust react typescript tailwind framer motion memory ram electron",
     mediaType: "emblem",
     platform: "rust",
@@ -515,14 +515,14 @@ Kuro stores your playtime, favorites and settings in a single file. It used to b
 
 Most modern PC launchers bundle an entire Chromium browser and Node.js runtime via Electron. That means hundreds of megabytes of RAM consumed continuously before you even launch a single game.
 
-**Kuro** takes the opposite approach with **Tauri v2**:
+**Cali** takes the opposite approach with **Tauri v2**:
 
-- The system backend (launcher scanning, process tracking, Kuro Boost, GPU recording, Discord IPC) is compiled natively in **Rust**.
+- The system backend (launcher scanning, process tracking, Cali Boost, GPU recording, Discord IPC) is compiled natively in **Rust**.
 - The UI (React, TypeScript, Tailwind CSS, Framer Motion) runs inside Windows' built-in **WebView2** engine instead of shipping another browser.
 
 ## Architecture comparison
 
-| Component | Kuro (Tauri v2) | Typical Electron Launchers |
+| Component | Cali (Tauri v2) | Typical Electron Launchers |
 | --- | --- | --- |
 | System core | Native Rust binary | Node.js runtime + JS IPC |
 | Rendering engine | Windows WebView2 | Bundled full Chromium |
@@ -531,7 +531,7 @@ Most modern PC launchers bundle an entire Chromium browser and Node.js runtime v
 
 ## Obsidian & frosted-glass design
 
-Kuro's visual identity pairs pure black (\`#000000\`) and obsidian tones with borderless floating pills and \`backdrop-blur\` surfaces that let fullscreen HD game artwork breathe in the background.
+Cali's visual identity pairs pure black (\`#000000\`) and obsidian tones with borderless floating pills and \`backdrop-blur\` surfaces that let fullscreen HD game artwork breathe in the background.
 
 \`\`\`json
 {
@@ -546,36 +546,36 @@ Kuro's visual identity pairs pure black (\`#000000\`) and obsidian tones with bo
   {
     id: "boost",
     category: "performance",
-    categoryLabel: "Performance · Kuro Boost",
-    title: "Kuro Boost: what really adds FPS on a gaming PC",
+    categoryLabel: "Performance · Cali Boost",
+    title: "Cali Boost: what really adds FPS on a gaming PC",
     date: "Dec 10, 2026",
     dateIso: "2026-12-10",
     readTime: "3 min read",
     summary:
-      "Kuro Boost sets the dedicated GPU before launch, lifts power limits, holds background apps back and never throttles the game, then restores everything when you quit.",
-    searchKeywords: "kuro boost fps gaming laptop dedicated gpu optimus power mode best performance ecoqos background apps anti-cheat priority",
+      "Cali Boost sets the dedicated GPU before launch, lifts power limits, holds background apps back and never throttles the game, then restores everything when you quit.",
+    searchKeywords: "cali boost fps gaming laptop dedicated gpu optimus power mode best performance ecoqos background apps anti-cheat priority",
     mediaType: "screenshot",
-    screenshotSrc: `${import.meta.env.BASE_URL}screenshots/kuro-boost.webp`,
+    screenshotSrc: `${import.meta.env.BASE_URL}screenshots/cali-boost.webp`,
     markdown: `## What actually adds FPS
 
-A launcher can't invent frames. What it can do is remove what holds your game back. On a gaming laptop or desktop, that comes down to a few things, and Kuro Boost now focuses on them:
+A launcher can't invent frames. What it can do is remove what holds your game back. On a gaming laptop or desktop, that comes down to a few things, and Cali Boost now focuses on them:
 
-1. **The dedicated GPU, set before the game starts.** Windows only reads the "high performance GPU" preference when a program launches, so Kuro assigns it to every game in your library ahead of time instead of mid-session.
-2. **Power limits.** For the duration of the game, Kuro switches to the High or Ultimate Performance plan. Many laptops only allow the Balanced plan: there, Kuro moves the Windows power mode to **Best performance** instead.
+1. **The dedicated GPU, set before the game starts.** Windows only reads the "high performance GPU" preference when a program launches, so Cali assigns it to every game in your library ahead of time instead of mid-session.
+2. **Power limits.** For the duration of the game, Cali switches to the High or Ultimate Performance plan. Many laptops only allow the Balanced plan: there, Cali moves the Windows power mode to **Best performance** instead.
 3. **Background apps held back.** Browsers, launchers idling in the tray, Spotify, OneDrive and RGB tools get a lower priority and Windows' efficiency mode while you play. Any app you switch back to gets its full speed again right away.
-4. **The game is never throttled.** Kuro opts the game out of Windows' efficiency mode and timer coalescing, so it keeps its pace even on a second monitor.
+4. **The game is never throttled.** Cali opts the game out of Windows' efficiency mode and timer coalescing, so it keeps its pace even on a second monitor.
 
 ## What it no longer does
 
-- **No more emptying every process's memory.** Flushing the game's own memory causes stutters when it reads that memory back. Kuro only reclaims memory from known background apps, once at launch and then only when RAM is really short.
+- **No more emptying every process's memory.** Flushing the game's own memory causes stutters when it reads that memory back. Cali only reclaims memory from known background apps, once at launch and then only when RAM is really short.
 - **Nothing on the desktop.** Boost only runs during a game session (a game from your library, or a fullscreen app in the foreground) and everything is restored when it ends, mouse acceleration included.
 - **Audio, anti-cheat, overlays and voice chat are never touched.** Slowing them down causes crackling audio, overlay stutter or anti-cheat kicks.
 
-> Some anti-cheats (BattlEye, Vanguard…) block priority changes on the game. Kuro now says so instead of counting the game as boosted.
+> Some anti-cheats (BattlEye, Vanguard…) block priority changes on the game. Cali now says so instead of counting the game as boosted.
 
 ## Windows checks & cache cleaner
 
-Under **Settings → Boost**, Kuro shows the power plan, Game Mode, HAGS and DirectFlip status, and offers a one-click cleaner for temporary files and DirectX shader caches.`,
+Under **Settings → Boost**, Cali shows the power plan, Game Mode, HAGS and DirectFlip status, and offers a one-click cleaner for temporary files and DirectX shader caches.`,
   },
   {
     id: "replay",
@@ -589,7 +589,7 @@ Under **Settings → Boost**, Kuro shows the power plan, Game Mode, HAGS and Dir
       "Hardware circular buffer recording via NVENC, AMF, or QuickSync, plus automatic highlight detection with CS2 GSI, LoL API, Steam achievements, and WinRT OCR.",
     searchKeywords: "instant replay gpu nvenc amf quicksync av1 hevc h264 auto-clip cs2 dota2 lol ocr winrt webhook discord",
     mediaType: "screenshot",
-    screenshotSrc: `${import.meta.env.BASE_URL}screenshots/kuro-replay.webp`,
+    screenshotSrc: `${import.meta.env.BASE_URL}screenshots/cali-replay.webp`,
     markdown: `## Hardware circular buffer without FPS drops
 
 Instant Replay continuously records your recent gameplay in a circular buffer encoded directly on your GPU:
@@ -608,7 +608,7 @@ F10 -> Drop a timeline bookmark
 
 ## 4 smart Auto-Clip triggers
 
-Beyond manual hotkeys, Kuro automatically captures your best moments without interrupting gameplay:
+Beyond manual hotkeys, Cali automatically captures your best moments without interrupting gameplay:
 
 | Source | Triggered events |
 | --- | --- |
@@ -619,7 +619,7 @@ Beyond manual hotkeys, Kuro automatically captures your best moments without int
 
 ## Minimalist gallery & Discord Webhook sharing
 
-Every clip and screenshot lands in Kuro's clean built-in gallery with a streamlined video player, quick delete, and **1-click Discord channel sharing via Webhook**.`,
+Every clip and screenshot lands in Cali's clean built-in gallery with a streamlined video player, quick delete, and **1-click Discord channel sharing via Webhook**.`,
   },
   {
     id: "wrapped",
@@ -633,10 +633,10 @@ Every clip and screenshot lands in Kuro's clean built-in gallery with a streamli
       "Unify Steam playtime with live-tracked Epic, Riot, Battle.net, and local .exe sessions in an interactive heatmap and animated monthly Wrapped.",
     searchKeywords: "stats wrapped monthly recap heatmap streaks podium playtime analytics",
     mediaType: "screenshot",
-    screenshotSrc: `${import.meta.env.BASE_URL}screenshots/kuro-wrapped.webp`,
+    screenshotSrc: `${import.meta.env.BASE_URL}screenshots/cali-wrapped.webp`,
     markdown: `## Complete PC playtime tracking across every store
 
-Most playtime trackers miss everything outside Steam. Kuro unifies:
+Most playtime trackers miss everything outside Steam. Cali unifies:
 
 - Your existing **Steam** playtime history
 - **Live-tracked sessions** across **Epic Games, Riot Games, Battle.net**, and **local \`.exe\` games**
@@ -666,13 +666,13 @@ The annual activity calendar maps your daily gaming rhythm alongside an hourly w
       "Always-on local Discord IPC with live session timer, real-time online Steam friends dock, and customizable profile pop-up.",
     searchKeywords: "discord rich presence rpc local ipc steam friends profile avatar banner ring",
     mediaType: "screenshot",
-    screenshotSrc: `${import.meta.env.BASE_URL}screenshots/kuro-social.webp`,
+    screenshotSrc: `${import.meta.env.BASE_URL}screenshots/cali-social.webp`,
     markdown: `## Native Discord Rich Presence built in Rust
 
-Kuro communicates directly with your local Discord desktop client over **native local IPC**, requiring zero external dependencies or background scripts:
+Cali communicates directly with your local Discord desktop client over **native local IPC**, requiring zero external dependencies or background scripts:
 
 \`\`\`text
-In launcher -> "Playing Kuro · In Kuro"
+In launcher -> "Playing Cali · In Cali"
 In game     -> "Playing <Game Name>" + live session timer
 \`\`\`
 
@@ -701,7 +701,7 @@ Click your profile pill in the top bar to open the customization pop-up:
     platform: "steam",
     markdown: `## Automatic local indexing of Steam libraries
 
-On startup, Kuro automatically locates your Steam installation and parses \`libraryfolders.vdf\` along with local app manifests to surface every installed game across all drives.
+On startup, Cali automatically locates your Steam installation and parses \`libraryfolders.vdf\` along with local app manifests to surface every installed game across all drives.
 
 ## Game Dossier & global achievement rarity
 
@@ -728,7 +728,7 @@ Every Steam title includes a full dossier view:
     platform: "riot",
     markdown: `## Every Riot Games title in one library
 
-Kuro automatically detects installed Riot Games titles on Windows:
+Cali automatically detects installed Riot Games titles on Windows:
 
 - **VALORANT**
 - **League of Legends** & **Teamfight Tactics (TFT)**
@@ -737,9 +737,9 @@ Kuro automatically detects installed Riot Games titles on Windows:
 
 ## Live tracking & Auto-Clip triggers
 
-Whenever a Riot game is running, Kuro tracks your session in real time to populate your monthly stats and Discord Rich Presence.
+Whenever a Riot game is running, Cali tracks your session in real time to populate your monthly stats and Discord Rich Presence.
 
-In **League of Legends**, Kuro connects to the local **Live Client API** to clip key plays automatically. In **VALORANT**, native **Windows OCR (WinRT)** captures aces, multi-kills, and match victories.`,
+In **League of Legends**, Cali connects to the local **Live Client API** to clip key plays automatically. In **VALORANT**, native **Windows OCR (WinRT)** captures aces, multi-kills, and match victories.`,
   },
   {
     id: "battlenet-epic",
@@ -750,20 +750,20 @@ In **League of Legends**, Kuro connects to the local **Live Client API** to clip
     dateIso: "2026-11-05",
     readTime: "2 min read",
     summary:
-      "Access Overwatch 2, Call of Duty, Diablo IV, WoW, Hearthstone, and your entire Epic Games library inside Kuro.",
+      "Access Overwatch 2, Call of Duty, Diablo IV, WoW, Hearthstone, and your entire Epic Games library inside Cali.",
     searchKeywords: "battle.net epic games overwatch 2 call of duty diablo iv wow hearthstone",
     mediaType: "emblem",
     platform: "battlenet",
     markdown: `## Automatic Epic Games & Battle.net indexing
 
-Stop opening multiple clients just to see what is installed on your PC. Kuro automatically detects:
+Stop opening multiple clients just to see what is installed on your PC. Cali automatically detects:
 
 - **Battle.net**: *Overwatch 2*, *Call of Duty*, *Diablo IV*, *World of Warcraft*, *Hearthstone*, and more
 - **Epic Games**: direct local parsing of your installed Epic manifests
 
 ## 1-click launch & Focus Mode
 
-Every Epic and Battle.net session gets live playtime tracking, Discord Rich Presence timers, and **Kuro Boost**—which automatically throttles third-party clients in the background once your game launches.`,
+Every Epic and Battle.net session gets live playtime tracking, Discord Rich Presence timers, and **Cali Boost**—which automatically throttles third-party clients in the background once your game launches.`,
   },
   {
     id: "multi-store",
@@ -780,7 +780,7 @@ Every Epic and Battle.net session gets live playtime tracking, Discord Rich Pres
     platform: "xbox",
     markdown: `## 8 PC storefronts in a single view
 
-Alongside Steam, Epic, Riot, and Battle.net, Kuro automatically detects games installed from:
+Alongside Steam, Epic, Riot, and Battle.net, Cali automatically detects games installed from:
 
 - **Ubisoft Connect**
 - **EA App**
@@ -793,7 +793,7 @@ Have an indie build, DRM-free install, or standalone game? Click **\`+ .exe\`** 
 
 1. Select any \`.exe\` executable on your drive.
 2. Assign a title, custom cover art, and HD backdrop.
-3. Get full **live playtime tracking**, **Kuro Boost**, **Instant Replay**, and **Discord Rich Presence**.`,
+3. Get full **live playtime tracking**, **Cali Boost**, **Instant Replay**, and **Discord Rich Presence**.`,
   },
 ];
 

@@ -60,11 +60,11 @@ export function GamepadSettingsCard({
           </div>
           <div className="text-xs text-white/50 mt-0.5 max-w-xl">
             {pick(
-              "Croix / stick : se déplacer · A : valider · B : retour · Y : favori · X : jouer · LB/RB : onglets · Menu : paramètres. Actif seulement quand Kuro est au premier plan.",
-              "D-pad / stick: move · A: select · B: back · Y: favorite · X: play · LB/RB: tabs · Menu: settings. Only active while Kuro is in focus.",
-              "Cruceta / stick: moverse · A: aceptar · B: atrás · Y: favorito · X: jugar · LB/RB: pestañas · Menú: ajustes. Solo activo con Kuro en primer plano.",
-              "Steuerkreuz / Stick: bewegen · A: auswählen · B: zurück · Y: Favorit · X: spielen · LB/RB: Tabs · Menü: Einstellungen. Nur aktiv, wenn Kuro im Vordergrund ist.",
-              "Krzyżak / gałka: ruch · A: wybierz · B: wstecz · Y: ulubione · X: graj · LB/RB: zakładki · Menu: ustawienia. Działa tylko, gdy Kuro jest na pierwszym planie."
+              "Croix / stick : se déplacer · A : valider · B : retour · Y : favori · X : jouer · LB/RB : onglets · Menu : paramètres. Actif seulement quand Cali est au premier plan.",
+              "D-pad / stick: move · A: select · B: back · Y: favorite · X: play · LB/RB: tabs · Menu: settings. Only active while Cali is in focus.",
+              "Cruceta / stick: moverse · A: aceptar · B: atrás · Y: favorito · X: jugar · LB/RB: pestañas · Menú: ajustes. Solo activo con Cali en primer plano.",
+              "Steuerkreuz / Stick: bewegen · A: auswählen · B: zurück · Y: Favorit · X: spielen · LB/RB: Tabs · Menü: Einstellungen. Nur aktiv, wenn Cali im Vordergrund ist.",
+              "Krzyżak / gałka: ruch · A: wybierz · B: wstecz · Y: ulubione · X: graj · LB/RB: zakładki · Menu: ustawienia. Działa tylko, gdy Cali jest na pierwszym planie."
             )}
           </div>
         </div>
@@ -79,11 +79,11 @@ export function GamepadSettingsCard({
         <div>
           <div className="text-sm font-semibold text-white">
             {pick(
-              "Ramener Kuro au premier plan",
-              "Bring Kuro to the front",
-              "Traer Kuro al frente",
-              "Kuro in den Vordergrund holen",
-              "Przywołaj Kuro na pierwszy plan"
+              "Ramener Cali au premier plan",
+              "Bring Cali to the front",
+              "Traer Cali al frente",
+              "Cali in den Vordergrund holen",
+              "Przywołaj Cali na pierwszy plan"
             )}
           </div>
           <div className="text-xs text-white/50 mt-0.5 max-w-xl">
@@ -98,7 +98,7 @@ export function GamepadSettingsCard({
         </div>
         <CorbelSwitch
           on={homeShortcut}
-          label={pick("Ramener Kuro au premier plan", "Bring Kuro to the front", "Traer Kuro al frente", "Kuro in den Vordergrund holen", "Przywołaj Kuro na pierwszy plan")}
+          label={pick("Ramener Cali au premier plan", "Bring Cali to the front", "Traer Cali al frente", "Cali in den Vordergrund holen", "Przywołaj Cali na pierwszy plan")}
           onChange={(next) => void onChange(enabled, next)}
         />
       </div>

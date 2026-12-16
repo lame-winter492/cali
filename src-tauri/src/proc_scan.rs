@@ -152,7 +152,7 @@ mod tests {
     #[cfg(unix)]
     #[test]
     fn snapshot_finds_process_by_cwd_and_args() {
-        let dir = std::env::temp_dir().join(format!("kuro-proc-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("cali-proc-test-{}", std::process::id()));
         let inner = dir.join("minecraft");
         std::fs::create_dir_all(&inner).unwrap();
         let mut child = std::process::Command::new("sleep")

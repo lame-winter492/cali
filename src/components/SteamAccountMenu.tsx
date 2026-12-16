@@ -97,11 +97,11 @@ export function SteamAccountMenu({ onSwitched }: { onSwitched: (persona: string)
             {switching
               ? pick("Redémarrage de Steam…", "Restarting Steam…", "Reiniciando Steam…", "Steam wird neu gestartet…", "Ponowne uruchamianie Steam…")
               : pick(
-                  "Steam redémarre sur le compte choisi. Aucun mot de passe n'est stocké par Kuro.",
-                  "Steam restarts on the chosen account. Kuro stores no password.",
-                  "Steam se reinicia en la cuenta elegida. Kuro no guarda contraseñas.",
-                  "Steam startet mit dem gewählten Konto neu. Kuro speichert kein Passwort.",
-                  "Steam uruchomi się na wybranym koncie. Kuro nie zapisuje haseł."
+                  "Steam redémarre sur le compte choisi. Aucun mot de passe n'est stocké par Cali.",
+                  "Steam restarts on the chosen account. Cali stores no password.",
+                  "Steam se reinicia en la cuenta elegida. Cali no guarda contraseñas.",
+                  "Steam startet mit dem gewählten Konto neu. Cali speichert kein Passwort.",
+                  "Steam uruchomi się na wybranym koncie. Cali nie zapisuje haseł."
                 )}
           </p>
           {error && <p className="px-3 pb-2 text-xs text-amber-300">{error}</p>}

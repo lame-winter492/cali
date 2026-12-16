@@ -43,11 +43,11 @@ export function StreamableCard({
           </div>
           <p className="mt-1 text-xs text-white/45 max-w-xl leading-relaxed">
             {pick(
-              "Le bouton lien d'un clip l'envoie sur votre compte Streamable et copie le lien (permanent). Sans compte, Kuro utilise un lien temporaire (72 h). Le mot de passe est chiffré sur ce PC.",
-              "A clip's link button uploads it to your Streamable account and copies the (permanent) link. Without an account, Kuro uses a temporary link (72 h). The password is encrypted on this PC.",
-              "El botón de enlace sube el clip a tu cuenta de Streamable y copia el enlace (permanente). Sin cuenta, Kuro usa un enlace temporal (72 h). La contraseña se cifra en este PC.",
-              "Der Link-Button lädt den Clip in dein Streamable-Konto hoch und kopiert den (dauerhaften) Link. Ohne Konto nutzt Kuro einen temporären Link (72 h). Das Passwort wird auf diesem PC verschlüsselt.",
-              "Przycisk linku wysyła klip na twoje konto Streamable i kopiuje (stały) link. Bez konta Kuro używa linku tymczasowego (72 h). Hasło jest szyfrowane na tym PC."
+              "Le bouton lien d'un clip l'envoie sur votre compte Streamable et copie le lien (permanent). Sans compte, Cali utilise un lien temporaire (72 h). Le mot de passe est chiffré sur ce PC.",
+              "A clip's link button uploads it to your Streamable account and copies the (permanent) link. Without an account, Cali uses a temporary link (72 h). The password is encrypted on this PC.",
+              "El botón de enlace sube el clip a tu cuenta de Streamable y copia el enlace (permanente). Sin cuenta, Cali usa un enlace temporal (72 h). La contraseña se cifra en este PC.",
+              "Der Link-Button lädt den Clip in dein Streamable-Konto hoch und kopiert den (dauerhaften) Link. Ohne Konto nutzt Cali einen temporären Link (72 h). Das Passwort wird auf diesem PC verschlüsselt.",
+              "Przycisk linku wysyła klip na twoje konto Streamable i kopiuje (stały) link. Bez konta Cali używa linku tymczasowego (72 h). Hasło jest szyfrowane na tym PC."
             )}
           </p>
         </div>

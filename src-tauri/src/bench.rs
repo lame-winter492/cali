@@ -2,7 +2,7 @@
 //!
 //! PresentMon reads Windows' ETW present events, which needs administrator
 //! rights: one UAC prompt runs a small script that measures twice (boost off,
-//! then on). Kuro switches the boost between the two halves through marker
+//! then on). Cali switches the boost between the two halves through marker
 //! files, so the game is never interrupted by a second prompt.
 
 use serde::Serialize;
@@ -43,7 +43,7 @@ fn sha256_hex(bytes: &[u8]) -> String {
     Sha256::digest(bytes).iter().map(|b| format!("{b:02x}")).collect()
 }
 
-/// Downloads PresentMon once into Kuro's data folder and checks its hash.
+/// Downloads PresentMon once into Cali's data folder and checks its hash.
 async fn ensure_presentmon(app: &AppHandle) -> Result<PathBuf, String> {
     let dir = app
         .path()
@@ -80,7 +80,7 @@ async fn ensure_presentmon(app: &AppHandle) -> Result<PathBuf, String> {
 }
 
 /// Stats of the process with the most frames in a PresentMon CSV (the game),
-/// ignoring the compositor and Kuro itself.
+/// ignoring the compositor and Cali itself.
 pub fn parse_presentmon_csv(raw: &str) -> Option<FpsStats> {
     let mut lines = raw.lines();
     let header: Vec<&str> = lines.next()?.split(',').map(str::trim).collect();
@@ -93,7 +93,7 @@ pub fn parse_presentmon_csv(raw: &str) -> Option<FpsStats> {
         let (Some(app), Some(ms)) = (cells.get(app_col), cells.get(ms_col)) else { continue };
         let app = app.trim().to_string();
         let lower = app.to_ascii_lowercase();
-        if lower == "dwm.exe" || lower.starts_with("kuro") || lower.contains("msedgewebview2") {
+        if lower == "dwm.exe" || lower.starts_with("cali") || lower.contains("msedgewebview2") {
             continue;
         }
         if let Ok(v) = ms.trim().parse::<f64>() {
@@ -151,7 +151,7 @@ pub async fn run(app: AppHandle, secs: u64) -> Result<BenchResult, String> {
     let q = |p: &Path| p.to_string_lossy().replace('\'', "''");
     let pm_args = |csv: &str| {
         format!(
-            "--output_file '{}' --timed {secs} --terminate_after_timed --stop_existing_session --no_console_stats --v1_metrics --session_name KuroBench",
+            "--output_file '{}' --timed {secs} --terminate_after_timed --stop_existing_session --no_console_stats --v1_metrics --session_name CaliBench",
             q(&dir.join(csv))
         )
     };

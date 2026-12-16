@@ -53,7 +53,7 @@ export function ScreenOverlay() {
     <div className="w-screen h-screen bg-transparent p-1.5 pointer-events-none select-none">
       <div
         key={toast.id}
-        className="kuro-overlay-in relative h-full w-full overflow-hidden rounded-[20px] bg-zinc-900 pl-3 pr-4 flex items-center gap-3"
+        className="cali-overlay-in relative h-full w-full overflow-hidden rounded-[20px] bg-zinc-900 pl-3 pr-4 flex items-center gap-3"
       >
         <div className="w-9 h-9 rounded-full bg-white text-zinc-950 flex items-center justify-center shrink-0">
           {icon()}

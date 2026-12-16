@@ -1146,7 +1146,7 @@ mod tests {
 
     #[test]
     fn norisk_finds_profiles_at_any_supported_depth() {
-        let root = std::env::temp_dir().join(format!("kuro-norisk-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("cali-norisk-{}", std::process::id()));
         for (rel, marker) in [
             ("Survival", "options.txt"),
             ("noriskclient/new/1.21.4 NRC", "mods"),
@@ -1205,7 +1205,7 @@ mod tests {
 
     #[test]
     fn scans_prism_fixture() {
-        let root = std::env::temp_dir().join(format!("kuro-prism-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("cali-prism-test-{}", std::process::id()));
         let inst = root.join("instances").join("ATM9");
         fs::create_dir_all(inst.join("minecraft").join("mods")).unwrap();
         fs::create_dir_all(root.join("icons")).unwrap();

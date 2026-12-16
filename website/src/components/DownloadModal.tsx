@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Cpu, Download, ShieldCheck, Terminal, X } from "lucide-react";
-import { KURO_LINKS, type PaletteConfig } from "../data/kuroData";
+import { CALI_LINKS, type PaletteConfig } from "../data/caliData";
 import { getDownloadHref } from "../data/seo";
 import { AppleIcon, BrandLogo, DiscordIcon, GitHubIcon, WindowsIcon } from "./BrandIcons";
 
@@ -28,7 +28,7 @@ export function DownloadModal({ open, onClose, palette }: DownloadModalProps) {
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="kuro-download-title"
+          aria-labelledby="cali-download-title"
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -53,10 +53,10 @@ export function DownloadModal({ open, onClose, palette }: DownloadModalProps) {
                 </span>
                 <div>
                   <h3
-                    id="kuro-download-title"
+                    id="cali-download-title"
                     className="font-semibold text-xl tracking-tight text-[#f5f5f5]"
                   >
-                    Download Kuro
+                    Download Cali
                   </h3>
                   <p className="text-xs text-[#b4b4b4]">
                     Windows, macOS &amp; Linux · Tauri v2 (Rust)
@@ -75,7 +75,7 @@ export function DownloadModal({ open, onClose, palette }: DownloadModalProps) {
             </div>
 
             <p className="sm:hidden mt-4 rounded-[14px] bg-[#2a2a2a] px-4 py-3 text-[13px] leading-relaxed text-[#d4d4d4]">
-              Kuro is a desktop app for Windows, macOS and Linux. Open{" "}
+              Cali is a desktop app for Windows, macOS and Linux. Open{" "}
               <strong className="text-white">kurolauncher.xyz</strong> on your computer to install it.
             </p>
 
@@ -83,7 +83,7 @@ export function DownloadModal({ open, onClose, palette }: DownloadModalProps) {
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
               <a
                 href={getDownloadHref("windows")}
-                className="kuro-press block text-left rounded-[20px] p-4"
+                className="cali-press block text-left rounded-[20px] p-4"
                 style={{
                   backgroundColor: palette.primaryHex,
                   color: palette.primaryTextHex,
@@ -97,7 +97,7 @@ export function DownloadModal({ open, onClose, palette }: DownloadModalProps) {
                   <Download className="w-4 h-4" />
                 </div>
                 <p className="mt-2 font-semibold text-base">
-                  Kuro for Windows (.exe)
+                  Cali for Windows (.exe)
                 </p>
                 <p className="mt-0.5 text-xs opacity-85 font-mono whitespace-nowrap">
                   GitHub Release · Windows 10/11 x64
@@ -106,7 +106,7 @@ export function DownloadModal({ open, onClose, palette }: DownloadModalProps) {
 
               <a
                 href={getDownloadHref("macos")}
-                className="kuro-press block text-left rounded-[20px] p-4 bg-[#363636] hover:bg-[#424242] text-white"
+                className="cali-press block text-left rounded-[20px] p-4 bg-[#363636] hover:bg-[#424242] text-white"
               >
                 <div className="flex items-center justify-between text-zinc-300">
                   <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase">
@@ -116,7 +116,7 @@ export function DownloadModal({ open, onClose, palette }: DownloadModalProps) {
                   <Download className="w-4 h-4" />
                 </div>
                 <p className="mt-2 font-semibold text-base">
-                  Kuro for macOS (.dmg)
+                  Cali for macOS (.dmg)
                 </p>
                 <p className="mt-0.5 text-xs text-[#b4b4b4] font-mono whitespace-nowrap">
                   GitHub Release · Apple Silicon &amp; Intel
@@ -125,7 +125,7 @@ export function DownloadModal({ open, onClose, palette }: DownloadModalProps) {
 
               <a
                 href={getDownloadHref("linux")}
-                className="kuro-press block text-left rounded-[20px] p-4 bg-[#363636] hover:bg-[#424242] text-white"
+                className="cali-press block text-left rounded-[20px] p-4 bg-[#363636] hover:bg-[#424242] text-white"
               >
                 <div className="flex items-center justify-between text-zinc-300">
                   <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase">
@@ -135,7 +135,7 @@ export function DownloadModal({ open, onClose, palette }: DownloadModalProps) {
                   <Download className="w-4 h-4" />
                 </div>
                 <p className="mt-2 font-semibold text-base">
-                  Kuro for Linux
+                  Cali for Linux
                 </p>
                 <p className="mt-0.5 text-xs text-[#b4b4b4] font-mono whitespace-nowrap">
                   GitHub Release · x86_64
@@ -159,7 +159,7 @@ export function DownloadModal({ open, onClose, palette }: DownloadModalProps) {
                 <div>
                   <div className="flex justify-between text-[11px] font-mono mb-1">
                     <span className="text-white font-semibold">
-                      Kuro (Tauri v2 · Rust)
+                      Cali (Tauri v2 · Rust)
                     </span>
                     <span style={{ color: palette.accentHex }}>44.8 MB RAM</span>
                   </div>
@@ -190,7 +190,7 @@ export function DownloadModal({ open, onClose, palette }: DownloadModalProps) {
               </span>
               <div className="flex items-center gap-3">
                 <a
-                  href={KURO_LINKS.github}
+                  href={CALI_LINKS.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-zinc-200 hover:text-white transition-colors"
@@ -199,7 +199,7 @@ export function DownloadModal({ open, onClose, palette }: DownloadModalProps) {
                   <span>GitHub</span>
                 </a>
                 <a
-                  href={KURO_LINKS.discord}
+                  href={CALI_LINKS.discord}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-zinc-200 hover:text-white transition-colors"

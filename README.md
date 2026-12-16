@@ -1,23 +1,23 @@
 <div align="center">
-  <img src="website/public/kuro-logo.png" alt="Kuro logo" width="96" />
-  <h1>Kuro</h1>
+  <img src="website/public/cali-logo.png" alt="Cali logo" width="96" />
+  <h1>Cali</h1>
   <p><strong>Every game you own in one clean launcher, with instant replay, auto-clips and a real-time performance boost.</strong></p>
 
   <p>
-    <a href="https://github.com/blasteur1916/kuro-launcher/releases"><strong>Download</strong></a> ·
-    <a href="https://kurolauncher.xyz/"><strong>Website</strong></a> ·
+    <a href="https://github.com/lame-winter492/cali/releases"><strong>Cali releases</strong></a> ·
+    <a href="https://kurolauncher.xyz/"><strong>Upstream website</strong></a> ·
     <a href="https://discord.gg/mnvFkqQ7j"><strong>Discord</strong></a> ·
     <a href="https://ko-fi.com/kurolauncher"><strong>Support on Ko-fi</strong></a>
   </p>
 
-  <img src="website/public/screenshots/kuro-hero.png" alt="Kuro home screen: the selected game in full art with a Play button and a row of recently played games" width="100%" />
+  <img src="website/public/screenshots/cali-hero.png" alt="Cali home screen: the selected game in full art with a Play button and a row of recently played games" width="100%" />
 </div>
 
 ---
 
-## What is Kuro?
+## What is Cali?
 
-Kuro is a free desktop launcher for PC gamers. It finds the games you already have in Steam, Epic, Riot,
+Cali is a free desktop launcher for PC gamers. It finds the games you already have in Steam, Epic, Riot,
 Battle.net and a dozen other stores, puts them in one library, and launches them in one click. While you
 play, it keeps the last seconds of gameplay ready to clip, saves your best moments on its own, and gives the
 game the CPU time your background apps were taking.
@@ -30,11 +30,11 @@ It is built with Tauri and Rust: a small native app, not an Electron wrapper.
 
 | Library | Clips |
 | :---: | :---: |
-| ![Library](website/public/screenshots/kuro-library.png) | ![Clips](website/public/screenshots/kuro-replay.png) |
+| ![Library](website/public/screenshots/cali-library.png) | ![Clips](website/public/screenshots/cali-replay.png) |
 | **Fullscreen mode** | **Boost** |
-| ![Fullscreen mode](website/public/screenshots/kuro-bigscreen.png) | ![Boost](website/public/screenshots/kuro-boost.png) |
+| ![Fullscreen mode](website/public/screenshots/cali-bigscreen.png) | ![Boost](website/public/screenshots/cali-boost.png) |
 | **Friends and accounts** | **Activity and monthly recap** |
-| ![Friends](website/public/screenshots/kuro-social.png) | ![Monthly recap](website/public/screenshots/kuro-wrapped.png) |
+| ![Friends](website/public/screenshots/cali-social.png) | ![Monthly recap](website/public/screenshots/cali-wrapped.png) |
 
 ---
 
@@ -44,9 +44,9 @@ It is built with Tauri and Rust: a small native app, not an Electron wrapper.
 - **Detected automatically:** Steam, Epic Games, Riot Games, Battle.net, Ubisoft Connect, EA App, GOG Galaxy,
   Rockstar Games Launcher, Xbox / Microsoft Store, Roblox, RecompLauncher and HoYoverse (Genshin Impact,
   Honkai: Star Rail, Zenless Zone Zero, Honkai Impact 3rd).
-- **Games outside the stores:** at startup Kuro scans your drives for games installed on their own (itch.io,
+- **Games outside the stores:** at startup Cali scans your drives for games installed on their own (itch.io,
   DRM-free, indies). It recognises them by their engine (Unity, Unreal, Godot, GameMaker, Ren'Py, RPG Maker),
-  so apps never end up in your library. Add any `.exe` by hand too; Kuro fills in its art from the Steam store.
+  so apps never end up in your library. Add any `.exe` by hand too; Cali fills in its art from the Steam store.
 - **Collections** like Steam's: drag a game onto a collection to file it, or between collections to move it.
   Favourites, search, sorting by playtime or size, and a list view.
 - **Your own cover art:** hover a cover and pick any image to replace it (one click restores the original).
@@ -54,8 +54,8 @@ It is built with Tauri and Rust: a small native app, not an Electron wrapper.
   release date, installed version and last update, always with a Play button.
 - **ProtonDB rating on Linux:** each Steam game shows how well it runs through Proton.
 - **Steam account switcher:** switch between the Steam accounts saved on the PC in one click. Steam restarts
-  on the other account; Kuro never sees or stores a password.
-- **New installs show up by themselves**, without restarting Kuro.
+  on the other account; Cali never sees or stores a password.
+- **New installs show up by themselves**, without restarting Cali.
 
 ### Optional plugins (Settings → Plugins, all off by default)
 | Category | Plugins |
@@ -89,7 +89,7 @@ It is built with Tauri and Rust: a small native app, not an Electron wrapper.
 - **Measure it yourself:** Settings → Performance → **Test my FPS** runs 30 s without boost and 30 s with it,
   measured by Intel PresentMon, and shows average FPS and 1% lows side by side.
 - Presets (Balanced, Competitive, Extreme), per-game profiles and a GPU shader cache cleaner.
-- Kuro itself drops to efficiency mode while you play.
+- Cali itself drops to efficiency mode while you play.
 
 ### Stats and achievements
 - Playtime across every store, a 52-week activity calendar, hourly habits, per-game charts and a **monthly
@@ -120,14 +120,17 @@ It is built with Tauri and Rust: a small native app, not an Electron wrapper.
 
 ## Install
 
-Download the latest version for your system from the [Releases page](https://github.com/blasteur1916/kuro-launcher/releases).
-Kuro then updates itself. Clips need **FFmpeg** on your `PATH`.
+Download the Windows installer from [Cali releases](https://github.com/lame-winter492/cali/releases/latest), or build Cali locally using the instructions below. Clips need **FFmpeg** on your `PATH`.
+
+Open **Settings → System → Updates** to install the latest stable Cali release or choose an older signed release. A rollback pauses automatic updates so Cali stays on the version you selected. You can still check for the latest release manually.
+
+The release workflow builds from a Git tag that matches the version in the app config, Cargo manifest, and npm package. It publishes the installers and the signed updater manifest together. Keep the repository's Tauri signing key in GitHub Actions secrets and retain a backup outside the repository.
 
 ---
 
 ## Privacy
 
-- Kuro runs on your PC. It has no account and no analytics.
+- Cali runs on your PC. It has no account and no analytics.
 - It never stores your Steam password. The account switcher uses Steam's own "Remember me".
 - A Streamable password, if you add one, is encrypted with Windows' DPAPI and readable only by your Windows session.
 - The FPS test downloads Intel PresentMon once from GitHub and checks its SHA-256 before using it.
@@ -188,10 +191,10 @@ npm run dev
 
 - **Discord:** https://discord.gg/mnvFkqQ7j
 - **Website:** https://kurolauncher.xyz/
-- **Support the project:** https://ko-fi.com/kurolauncher. Kuro is free; donations pay for the time spent on it.
+- **Support the project:** https://ko-fi.com/kurolauncher. Cali is free; donations pay for the time spent on it.
 
 ## License
 
-Kuro is source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): you may use, study,
+Cali is source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): you may use, study,
 change and share it for any **noncommercial** purpose. Commercial use (selling it, bundling it in a paid
 product, using it inside a business) needs a separate agreement with the author.

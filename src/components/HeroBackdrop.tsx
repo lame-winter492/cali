@@ -186,7 +186,7 @@ export function HeroBackdrop({
   // Auto-advance slideshow smoothly every 8s while viewing Hero (never when custom hero is set)
   useEffect(() => {
     if (dimmed || hasCustomHero || slides.length <= 1) return;
-    // No image decode while Kuro is hidden (a game is usually running).
+    // No image decode while Cali is hidden (a game is usually running).
     const timer = window.setInterval(() => {
       if (!document.hidden) setSlideIndex((prev) => (prev + 1) % slides.length);
     }, 8000);

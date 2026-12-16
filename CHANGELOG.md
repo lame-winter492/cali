@@ -10,7 +10,7 @@ two new launchers, silent auto-updates, and a long list of fixes across Windows,
 - **Medal-style auto-clips.** Events no longer save a clip each: the first one opens a short window,
   the next ones extend it and upgrade its name (Double → Triple → Quadra Kill / ACE), and a single clip
   is saved once the action settles. A lone kill waits for a second one.
-- **VALORANT kill detection.** VALORANT has no event API, so Kuro reads the kill feed: the player's
+- **VALORANT kill detection.** VALORANT has no event API, so Cali reads the kill feed: the player's
   Riot name comes from the Riot Client's local API, names are isolated from the colored plates and read
   with the Windows OCR engine, and a row is a kill when the player's name is on the left. Scanning only
   runs during a match (`sessionLoopState = INGAME`), never in menus, agent select or on the desktop.
@@ -35,7 +35,7 @@ two new launchers, silent auto-updates, and a long list of fixes across Windows,
 - Clips now include the segment being written when the hotkey is pressed (cut cleanly with `outpoint`),
   so the last 0–3 seconds are no longer lost.
 - Fixed two replay buffers recording at once into the same folder (concurrent starts are serialized).
-- The capture `ffmpeg` is tied to Kuro's lifetime on Windows (Job Object): no orphan recorder after a
+- The capture `ffmpeg` is tied to Cali's lifetime on Windows (Job Object): no orphan recorder after a
   crash.
 - A replay started on a silent desktop no longer stays video-only: it restarts with game audio once a
   game runs.
@@ -49,7 +49,7 @@ two new launchers, silent auto-updates, and a long list of fixes across Windows,
   everything afterwards, mouse acceleration included. Nothing changes on the desktop anymore.
 - Sets the dedicated GPU for every library game **before** launch, when Windows actually reads it.
 - One-time repair of `GpuPreference=2` entries that 1.7 wrote for Windows shell components, WebView2
-  and Kuro itself (they kept the dGPU from idling on laptops), plus a guard against it.
+  and Cali itself (they kept the dGPU from idling on laptops), plus a guard against it.
 - Falls back to the Windows "Best performance" power mode on laptops that only allow the Balanced plan.
 - Never empties the game's memory (hard page faults = stutter); only known background apps are trimmed.
 - Never contains audio, anti-cheat, overlays, voice chat or the game's own helper processes; releases an
@@ -63,7 +63,7 @@ two new launchers, silent auto-updates, and a long list of fixes across Windows,
 - Settings are cached in memory and saved atomically (temp file + rename); an unreadable file is set
   aside instead of being overwritten. Previously a crash during a save could reset all stats.
 - Library scans are reused for 30 s by the running-game poll instead of rescanning every launcher every
-  3 seconds; the poll pauses while Kuro is minimized.
+  3 seconds; the poll pauses while Cali is minimized.
 - `ffmpeg -version` is no longer spawned on every replay status check.
 - Startup bundle 613 KB → 421 KB (Settings and Captures load lazily).
 
@@ -87,5 +87,5 @@ two new launchers, silent auto-updates, and a long list of fixes across Windows,
 - CI on every push and pull request: frontend build and Rust tests on Windows, macOS and Linux.
 - Release workflow: signed updater artifacts and `latest.json`. Needs the `TAURI_SIGNING_PRIVATE_KEY` and
   `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` repository secrets.
-- Website: SEO for Windows/macOS/Linux and the new features, five new articles, rewritten Kuro Boost
+- Website: SEO for Windows/macOS/Linux and the new features, five new articles, rewritten Cali Boost
   article.

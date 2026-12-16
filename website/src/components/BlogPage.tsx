@@ -5,8 +5,8 @@ import {
   BLOG_FILTERS,
   type ArticleId,
   type BlogCategory,
-} from "../data/kuroBlog";
-import type { PaletteConfig } from "../data/kuroData";
+} from "../data/caliBlog";
+import type { PaletteConfig } from "../data/caliData";
 import { BLOG_TAGS, getArticlesForTag, getTagById, type TagId } from "../data/blogTags";
 import { getArticleHref, getBlogHref, getTagHref } from "../data/seo";
 import { ArticleCover } from "./ArticleCover";
@@ -92,7 +92,7 @@ export function BlogPage({
             Blog
           </h1>
           <p className="mt-6 max-w-[620px] text-[17px] leading-[1.62] text-[#b4b4b4]">
-            Guides for Kuro, the free all-in-one PC game launcher: auto-clips, instant
+            Guides for Cali, the free all-in-one PC game launcher: auto-clips, instant
             replay, FPS boost and every store it supports.
           </p>
         </div>
@@ -136,8 +136,8 @@ export function BlogPage({
         <label className="relative w-full lg:w-[280px]">
           <Search className="w-4 h-4 text-[#8c8c8c] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
-            id="kuro-blog-search"
-            name="kuroBlogSearch"
+            id="cali-blog-search"
+            name="caliBlogSearch"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}

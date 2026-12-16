@@ -1,4 +1,4 @@
-name: Release Kuro (Windows, macOS & Linux)
+name: Release Cali (Windows, macOS & Linux)
 
 on:
   push:
@@ -11,7 +11,11 @@ on:
         required: true
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: cali-publish-${{ github.repository }}
+  cancel-in-progress: false
 
 env:
   RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
@@ -34,6 +38,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
 
       - name: Install Linux dependencies
         if: matrix.platform == 'ubuntu-22.04'
@@ -57,6 +63,24 @@ jobs:
         with:
           workspaces: "./src-tauri -> target"
 
+      - name: Verify release version
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const tag = process.env.RELEASE_TAG;
+          const app = require("./src-tauri/tauri.conf.json");
+          const frontend = require("./package.json");
+          const cargo = fs.readFileSync("./src-tauri/Cargo.toml", "utf8");
+          const cargoVersion = cargo.match(/^version = "([^"]+)"\r?$/m)?.[1];
+          if (!/^v\d+\.\d+\.\d+$/.test(tag) ||
+              tag !== "v" + app.version ||
+              app.version !== frontend.version ||
+              app.version !== cargoVersion) {
+            throw new Error("Tag and app versions must match");
+          }
+          NODE
+
       - name: Install frontend dependencies
         run: npm ci
 
@@ -77,10 +101,10 @@ jobs:
           set -euo pipefail
           mkdir -p release-assets updater
           EXE=$(ls src-tauri/target/release/bundle/nsis/*.exe | head -n 1)
-          cp "$EXE" release-assets/Kuro-Windows-Setup.exe
+          cp "$EXE" release-assets/Cali-Windows-Setup.exe
           MSI=$(ls src-tauri/target/release/bundle/msi/*.msi 2>/dev/null | head -n 1 || true)
-          if [ -n "$MSI" ]; then cp "$MSI" release-assets/Kuro-Windows.msi; fi
-          URL="https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/Kuro-Windows-Setup.exe"
+          if [ -n "$MSI" ]; then cp "$MSI" release-assets/Cali-Windows.msi; fi
+          URL="https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/Cali-Windows-Setup.exe"
           jq -n --arg sig "$(cat "$EXE.sig")" --arg url "$URL" \
             '{"windows-x86_64": {signature: $sig, url: $url}}' > updater/windows.json
           ls -la release-assets
@@ -92,10 +116,10 @@ jobs:
           set -euo pipefail
           mkdir -p release-assets updater
           BUNDLE=src-tauri/target/universal-apple-darwin/release/bundle
-          cp "$(ls $BUNDLE/dmg/*.dmg | head -n 1)" release-assets/Kuro-macOS.dmg
+          cp "$(ls $BUNDLE/dmg/*.dmg | head -n 1)" release-assets/Cali-macOS.dmg
           TARBALL=$(ls $BUNDLE/macos/*.app.tar.gz | head -n 1)
-          cp "$TARBALL" release-assets/Kuro-macOS.app.tar.gz
-          URL="https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/Kuro-macOS.app.tar.gz"
+          cp "$TARBALL" release-assets/Cali-macOS.app.tar.gz
+          URL="https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/Cali-macOS.app.tar.gz"
           jq -n --arg sig "$(cat "$TARBALL.sig")" --arg url "$URL" \
             '{"darwin-aarch64": {signature: $sig, url: $url}, "darwin-x86_64": {signature: $sig, url: $url}}' > updater/macos.json
           ls -la release-assets
@@ -108,25 +132,22 @@ jobs:
           mkdir -p release-assets updater
           BUNDLE=src-tauri/target/release/bundle
           APPIMAGE=$(ls $BUNDLE/appimage/*.AppImage | head -n 1)
-          cp "$APPIMAGE" release-assets/Kuro-Linux.AppImage
+          cp "$APPIMAGE" release-assets/Cali-Linux.AppImage
           DEB=$(ls $BUNDLE/deb/*.deb 2>/dev/null | head -n 1 || true)
-          if [ -n "$DEB" ]; then cp "$DEB" release-assets/Kuro-Linux.deb; fi
+          if [ -n "$DEB" ]; then cp "$DEB" release-assets/Cali-Linux.deb; fi
           RPM=$(ls $BUNDLE/rpm/*.rpm 2>/dev/null | head -n 1 || true)
-          if [ -n "$RPM" ]; then cp "$RPM" release-assets/Kuro-Linux.rpm; fi
-          URL="https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/Kuro-Linux.AppImage"
+          if [ -n "$RPM" ]; then cp "$RPM" release-assets/Cali-Linux.rpm; fi
+          URL="https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/Cali-Linux.AppImage"
           jq -n --arg sig "$(cat "$APPIMAGE.sig")" --arg url "$URL" \
             '{"linux-x86_64": {signature: $sig, url: $url}}' > updater/linux.json
           ls -la release-assets
 
-      - name: Publish release assets to GitHub
-        uses: softprops/action-gh-release@v2
+      - name: Upload installers
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: ${{ env.RELEASE_TAG }}
-          name: "Kuro ${{ env.RELEASE_TAG }}"
-          body: "Kuro Desktop Launcher — Windows, macOS & Linux builds."
-          draft: false
-          prerelease: false
-          files: release-assets/*
+          name: installers-${{ matrix.platform }}
+          path: release-assets/*
+          if-no-files-found: error
 
       - name: Upload updater entries
         uses: actions/upload-artifact@v4
@@ -134,11 +155,29 @@ jobs:
           name: updater-${{ matrix.platform }}
           path: updater/*.json
 
-  # latest.json is what installed copies of Kuro poll to find and verify updates.
+  # latest.json is what installed copies of Cali poll to find and verify updates.
   updater-manifest:
     needs: publish-tauri
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
+      - name: Checkout license
+        uses: actions/checkout@v5
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+          sparse-checkout: LICENSE.md
+          sparse-checkout-cone-mode: false
+
+      - name: Download installers
+        uses: actions/download-artifact@v4
+        with:
+          pattern: installers-*
+          merge-multiple: true
+          path: release-assets
+
       - name: Download updater entries
         uses: actions/download-artifact@v4
         with:
@@ -152,14 +191,22 @@ jobs:
           set -euo pipefail
           VERSION="${RELEASE_TAG#v}"
           jq -s --arg version "$VERSION" \
-            --arg notes "Kuro ${RELEASE_TAG}" \
+            --arg notes "Cali ${RELEASE_TAG}" \
             --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             '{version: $version, notes: $notes, pub_date: $date, platforms: add}' \
             updater/*.json > latest.json
           cat latest.json
 
-      - name: Publish latest.json
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ env.RELEASE_TAG }}
-          files: latest.json
+      - name: Publish installers and updater manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          latest=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name' |
+            awk '/^v[0-9]+[.][0-9]+[.][0-9]+$/' | sort -V | tail -n 1)
+          newest=$(printf '%s\n' "$latest" "$RELEASE_TAG" | sort -V | tail -n 1)
+          mark_latest=false
+          if [[ "$newest" == "$RELEASE_TAG" ]]; then mark_latest=true; fi
+          gh release create "$RELEASE_TAG" release-assets/* latest.json LICENSE.md \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --latest="$mark_latest" \
+            --title "Cali $RELEASE_TAG" --notes "Cali desktop installers and signed update manifest."

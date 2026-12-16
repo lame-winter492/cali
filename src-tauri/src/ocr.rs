@@ -157,7 +157,7 @@ fn white_text_filter(threshold: u32) -> String {
     )
 }
 
-/// Decodes only the keyframes of a segment (one per second with Kuro's GOP),
+/// Decodes only the keyframes of a segment (one per second with Cali's GOP),
 /// which is far cheaper than decoding every frame, and crops them for OCR.
 pub fn extract_scan_frames(ts_path: &Path, out_dir: &Path, game_name: &str, kill_feed: bool) -> ScanFrames {
     let _ = fs::create_dir_all(out_dir);

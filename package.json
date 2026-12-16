@@ -1,8 +1,8 @@
 {
-  "name": "steam-launcher",
+  "name": "cali",
   "private": true,
   "license": "PolyForm-Noncommercial-1.0.0",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",

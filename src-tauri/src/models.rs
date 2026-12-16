@@ -309,7 +309,7 @@ pub struct AppSettings {
     /// Controller navigation in the launcher UI.
     #[serde(default = "default_true")]
     pub gamepad_enabled: bool,
-    /// Guide button (or View + Menu) brings Kuro to the front.
+    /// Guide button (or View + Menu) brings Cali to the front.
     #[serde(default = "default_true")]
     pub gamepad_home_shortcut: bool,
     /// The player's own library categories, like Steam collections.

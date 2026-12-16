@@ -1025,7 +1025,7 @@ fn spawn_ocr_worker(app: AppHandle, cooldown_guard: CooldownGuard) -> SyncSender
 }
 
 /// End-of-match recap: clips saved during the match (and kills read from the
-/// VALORANT kill feed), shown in game and in Kuro.
+/// VALORANT kill feed), shown in game and in Cali.
 fn emit_match_summary(app: &AppHandle, game: &str, with_kills: bool) {
     let (clips, autos) = crate::capture::take_match_clip_counts();
     let kills = MATCH_KILLS.swap(0, Ordering::Relaxed);
@@ -1081,7 +1081,7 @@ pub fn start_background_watcher(app: AppHandle) {
             std::thread::sleep(Duration::from_secs(5));
             loops += 1;
 
-            // A game installed or removed while Kuro is open: refresh the library.
+            // A game installed or removed while Cali is open: refresh the library.
             if loops % 3 == 0 {
                 let print = crate::commands::library_fingerprint();
                 if library_print.is_some_and(|prev| prev != print) {

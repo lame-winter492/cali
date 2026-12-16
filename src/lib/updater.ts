@@ -1,3 +1,4 @@
+import { api } from "./tauri";
 import { useSyncExternalStore } from "react";
 import { check, type Update } from "@tauri-apps/plugin-updater";
 import { relaunch } from "@tauri-apps/plugin-process";
@@ -6,7 +7,7 @@ import { relaunch } from "@tauri-apps/plugin-process";
  * Signed in-app updates (tauri-plugin-updater). Releases publish a `latest.json`
  * manifest; the update is downloaded in the background, verified against the
  * public key in tauri.conf.json, then installed without any installer window
- * (Windows runs the NSIS setup in quiet mode) and Kuro restarts itself.
+ * (Windows runs the NSIS setup in quiet mode) and Cali restarts itself.
  */
 
 export type UpdatePhase =
@@ -50,13 +51,9 @@ export function useUpdaterStatus(): UpdaterStatus {
   return useSyncExternalStore(subscribe, () => status);
 }
 
-export function hasPendingUpdate(): boolean {
-  return pending !== null;
-}
-
 /** Asks the release endpoint for a newer signed build. Throws if the endpoint is unreachable or the manifest is missing. */
 export function checkForUpdates(): Promise<Update | null> {
-  if (installing) return Promise.resolve(pending);
+  if (installing) return Promise.resolve(null);
   checking ??= (async () => {
     setStatus({ phase: "checking", error: undefined });
     try {
@@ -78,13 +75,14 @@ export function checkForUpdates(): Promise<Update | null> {
   return checking;
 }
 
-/** Downloads, verifies and installs the pending update, then restarts Kuro. */
+/** Downloads, verifies and installs the pending update, then restarts Cali. */
 export async function installPendingUpdate(): Promise<void> {
-  if (!pending || installing) return;
+  if (!pending || installing || checking) return;
   installing = true;
   let total = 0;
   let received = 0;
   try {
+    await ensureNoRunningGames();
     setStatus({ phase: "downloading", progress: 0, error: undefined });
     await pending.downloadAndInstall((ev) => {
       if (ev.event === "Started") {
@@ -96,8 +94,31 @@ export async function installPendingUpdate(): Promise<void> {
         setStatus({ phase: "installing", progress: 1 });
       }
     });
-    // Windows exits during the quiet install and the installer relaunches Kuro;
+    // Windows exits during the quiet install and the installer relaunches Cali;
     // macOS and Linux (AppImage) swap the bundle in place and need a restart.
+    await relaunch();
+  } catch (err) {
+    setStatus({ phase: "error", error: String(err) });
+    throw err;
+  } finally {
+    installing = false;
+  }
+}
+
+async function ensureNoRunningGames() {
+  const games = await api.getRunningGames();
+  if (games.length > 0) throw new Error("Close running games before changing Cali versions.");
+}
+
+export async function rollBackToVersion(version: string, pauseAutomaticUpdates: () => Promise<void>) {
+  if (installing || checking) return;
+  installing = true;
+  setStatus({ phase: "downloading", version, progress: undefined, error: undefined });
+  try {
+    await ensureNoRunningGames();
+    await pauseAutomaticUpdates();
+    await api.installOlderRelease(version);
+    setStatus({ phase: "installing", version });
     await relaunch();
   } catch (err) {
     setStatus({ phase: "error", error: String(err) });

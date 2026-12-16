@@ -32,7 +32,7 @@ export function NavBar({
         type="button"
         onClick={() => onSelectView("hero")}
         className="pointer-events-auto text-white drop-shadow-[0_4px_14px_rgba(0,0,0,0.75)]"
-        title="Kuro"
+        title="Cali"
       >
         <BrandLogo className="w-8 h-8" />
       </button>
