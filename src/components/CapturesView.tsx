@@ -79,12 +79,25 @@ function friendlyEncoder(raw: string): { name: string; direct: boolean } {
   return { name: name + codec, direct: u.includes("ZERO-COPY") };
 }
 
+const CLIPS_PAGE_SIZE = 24;
+
 // Thumbnails that already loaded once this session: skip the fade so reopening the view doesn't flash
 const loadedThumbs = new Set<string>();
 
 function Thumb({ src, kind, id }: { src: string; kind: "clip" | "screenshot"; id: string }) {
   const [ready, setReady] = useState(() => loadedThumbs.has(src));
   const startedAt = useRef(performance.now());
+  const frame = useRef<HTMLDivElement>(null);
+  const [nearViewport, setNearViewport] = useState(false);
+
+  useEffect(() => {
+    if (kind !== "clip" || !frame.current) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setNearViewport(entry.isIntersecting);
+    }, { rootMargin: "120px 0px" });
+    observer.observe(frame.current);
+    return () => observer.disconnect();
+  }, [kind]);
   const done = () => {
     if (!loadedThumbs.has(src)) {
       dlog("captures", `thumb loaded ${kind} ${id}`, {
@@ -100,15 +113,18 @@ function Thumb({ src, kind, id }: { src: string; kind: "clip" | "screenshot"; id
   return kind === "screenshot" ? (
     <img src={src} alt={id} loading="lazy" decoding="async" onLoad={done} onError={() => dlog("captures", `thumb FAILED ${id}`, { src })} className={cls} />
   ) : (
-    <video
-      // #t=0.1 makes the engine decode and paint a real frame instead of a black box
-      src={`${src}#t=0.1`}
-      preload="metadata"
-      muted
-      onLoadedData={done}
-      onError={() => dlog("captures", `thumb FAILED ${id}`, { src })}
-      className={cls}
-    />
+    <div ref={frame} className="h-full w-full">
+      {nearViewport && (
+        <video
+          src={`${src}#t=0.1`}
+          preload="metadata"
+          muted
+          onLoadedData={done}
+          onError={() => dlog("captures", `thumb FAILED ${id}`, { src })}
+          className={cls}
+        />
+      )}
+    </div>
   );
 }
 
@@ -151,6 +167,7 @@ export function CapturesView({
   }, []);
   const { pick, locale } = useI18n();
   const platform = usePlatformInfo();
+  const [visibleCount, setVisibleCount] = useState(CLIPS_PAGE_SIZE);
   const [filter, setFilter] = useState<CaptureFilter>("all");
   const [gameFilter, setGameFilter] = useState<string>("ALL");
   const [previewItem, setPreviewItem] = useState<CaptureItem | null>(null);
@@ -268,7 +285,7 @@ export function CapturesView({
     const today = dayKey(Date.now() / 1000);
     const yesterday = today - 86_400_000;
     const map = new Map<number, CaptureItem[]>();
-    for (const c of [...filtered].sort((a, b) => b.created_at - a.created_at)) {
+    for (const c of [...filtered].sort((a, b) => b.created_at - a.created_at).slice(0, visibleCount)) {
       const k = dayKey(c.created_at);
       if (!map.has(k)) map.set(k, []);
       map.get(k)!.push(c);
@@ -283,7 +300,7 @@ export function CapturesView({
             : new Date(k).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" }),
       items,
     }));
-  }, [filtered, locale, pick]);
+  }, [filtered, locale, pick, visibleCount]);
 
   const filters: { id: CaptureFilter; label: string; count: number }[] = [
     { id: "all", label: pick("Tout", "All", "Todo", "Alle", "Wszystko"), count: captures.length },
@@ -473,7 +490,7 @@ export function CapturesView({
           <div className="pt-6 pb-3 flex items-start gap-3">
             <div className="flex-1 min-w-0 flex flex-wrap items-center gap-1.5">
               {filters.map((f) => (
-                <button key={f.id} type="button" role="tab" aria-selected={filter === f.id} onClick={() => setFilter(f.id)} className={chip(filter === f.id)}>
+                <button key={f.id} type="button" role="tab" aria-selected={filter === f.id} onClick={() => { setVisibleCount(CLIPS_PAGE_SIZE); setFilter(f.id); }} className={chip(filter === f.id)}>
                   {f.label}
                   <span className="ml-1.5 tabular-nums opacity-50">{f.count}</span>
                 </button>
@@ -548,6 +565,12 @@ export function CapturesView({
                   </div>
                 </section>
               ))}
+              {visibleCount < filtered.length && (
+                <button type="button" className={`${chip(false)} self-center`}
+                  onClick={() => setVisibleCount((count) => count + CLIPS_PAGE_SIZE)}>
+                  {pick("Afficher plus", "Load more", "Mostrar más", "Mehr laden", "Pokaż więcej")}
+                </button>
+              )}
             </div>
           )}
           </div>
