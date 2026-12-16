@@ -134,7 +134,9 @@ export function HeroDetails({
           )}
           <span className="inline-flex items-center gap-1.5">
             <Clock3 className="w-3.5 h-3.5 text-white/70" strokeWidth={1.75} />
-            {formatLastPlayed(game.last_played)}
+            {game.source === "epic" && !game.last_played
+              ? pick("Dernière session inconnue", "Last played unknown")
+              : formatLastPlayed(game.last_played)}
           </span>
           <span className="w-1 h-1 rounded-full bg-white/35" />
           <span className="inline-flex items-center gap-1.5">

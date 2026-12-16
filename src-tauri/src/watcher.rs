@@ -1057,7 +1057,8 @@ pub fn start_background_watcher(app: AppHandle) {
     let ocr_tx = spawn_ocr_worker(app.clone(), Arc::clone(&cooldown_guard));
 
     std::thread::spawn(move || {
-        let mut active_secs: HashMap<String, u64> = HashMap::new();
+        let mut active_time: HashMap<String, Duration> = HashMap::new();
+        let mut last_sample = Instant::now();
         let mut game_started_at: HashMap<String, Instant> = HashMap::new();
         let mut active_non_steam_sessions: HashMap<String, (u64, String, String, String)> =
             HashMap::new();
@@ -1091,6 +1092,11 @@ pub fn start_background_watcher(app: AppHandle) {
             }
 
             let (running_ids, running_pids) = collect_running_games_and_pids(&app);
+            let sample_time = Instant::now();
+            let elapsed = sample_time.duration_since(last_sample);
+            last_sample = sample_time;
+            // Do not count suspension or a long gap with no process observations.
+            let elapsed = if elapsed <= Duration::from_secs(30) { elapsed } else { Duration::ZERO };
             let external_game = detect_active_external_game();
             let any_game_running = !running_ids.is_empty() || external_game.is_some();
 
@@ -1142,7 +1148,7 @@ pub fn start_background_watcher(app: AppHandle) {
                     &settings.discord_client_id,
                     None,
                 );
-                active_secs.clear();
+                active_time.clear();
                 game_started_at.clear();
                 active_non_steam_sessions.clear();
                 stat_mtimes.clear();
@@ -1244,10 +1250,16 @@ pub fn start_background_watcher(app: AppHandle) {
                         .insert(id.clone(), (now_secs, gname, loc_date, loc_hhmm));
                 }
 
-                let entry = active_secs.entry(id.clone()).or_insert(0);
-                *entry += 5;
-                if *entry >= 60 {
-                    *entry -= 60;
+                let entry = match active_time.entry(id.clone()) {
+                    std::collections::hash_map::Entry::Occupied(entry) => entry.into_mut(),
+                    std::collections::hash_map::Entry::Vacant(entry) => {
+                        entry.insert(Duration::ZERO);
+                        continue;
+                    }
+                };
+                *entry += elapsed;
+                if *entry >= Duration::from_secs(60) {
+                    *entry -= Duration::from_secs(60);
                     let day_map = settings
                         .game_daily_playtime
                         .entry(id.clone())
@@ -1295,7 +1307,7 @@ pub fn start_background_watcher(app: AppHandle) {
                     dirty = true;
                 }
             }
-            active_secs.retain(|id, _| running_ids.contains(id));
+            active_time.retain(|id, _| running_ids.contains(id));
             game_started_at.retain(|id, _| running_ids.contains(id));
             active_non_steam_sessions.retain(|id, _| running_ids.contains(id));
 

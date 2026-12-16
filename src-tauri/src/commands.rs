@@ -269,6 +269,24 @@ pub fn get_games_cached(app: &AppHandle) -> Vec<Game> {
     build_games(app, false)
 }
 
+#[tauri::command]
+pub fn set_epic_playtime_total(
+    app: AppHandle,
+    game_id: String,
+    total_minutes: Option<u64>,
+) -> Result<u64, String> {
+    if total_minutes.is_some_and(|minutes| minutes > 60_000_059) {
+        return Err(crate::tr!("Le temps de jeu saisi est trop élevé", "Playtime total is too large"));
+    }
+    let settings = load_settings(&app);
+    let library = library_snapshot(&settings.enabled_plugins, false);
+    let game = library.epic.iter().find(|game| game.id == game_id)
+        .ok_or_else(|| crate::tr!("Jeu Epic introuvable", "Epic game not found"))?;
+    let tracked = crate::epic_playtime::tracked_minutes(&settings.game_daily_playtime, &game_id);
+    crate::epic_playtime::save_import(&app, game_id, total_minutes, tracked)?;
+    Ok(game.playtime_minutes.max(total_minutes.unwrap_or(tracked)))
+}
+
 fn build_games(app: &AppHandle, rescan: bool) -> Vec<Game> {
     let settings = load_settings(app);
     let library = library_snapshot(&settings.enabled_plugins, rescan);
@@ -283,6 +301,7 @@ fn build_games(app: &AppHandle, rescan: bool) -> Vec<Game> {
             .collect();
         std::thread::spawn(move || optimizer::preassign_games_to_dgpu(&exes));
     }
+    let epic_imports = crate::epic_playtime::epic_playtime_imports(app);
     let fav_set: HashSet<String> = settings.favorites.into_iter().collect();
 
     let mut games = library.steam.clone();
@@ -405,14 +424,13 @@ fn build_games(app: &AppHandle, rescan: bool) -> Vec<Game> {
             }
         }
 
-        let tracked_total: u64 = settings
-            .game_daily_playtime
-            .get(&g.id)
-            .map(|m| m.values().map(|&v| v as u64).sum())
-            .unwrap_or(0);
-        if tracked_total > g.playtime_minutes {
-            g.playtime_minutes = tracked_total;
-        }
+        let tracked_total = crate::epic_playtime::tracked_minutes(&settings.game_daily_playtime, &g.id);
+        let imported_total = if g.source == "epic" {
+            epic_imports.get(&g.id).map(|entry| entry.total_with_new_sessions(tracked_total))
+        } else {
+            None
+        };
+        g.playtime_minutes = g.playtime_minutes.max(imported_total.unwrap_or(tracked_total));
 
         if g.playtime_2weeks_minutes == 0 {
             let log_14d: u64 = log_analytics
@@ -810,6 +828,16 @@ pub fn collect_running_games_and_pids(app: &AppHandle) -> (Vec<String>, Vec<u32>
         let pid_u32 = pid.as_u32();
         if let Some(exe) = proc_info.exe() {
             proc_entries.push((pid_u32, exe.to_path_buf()));
+        } else {
+            // Protected games can expose a process name even when Windows denies
+            // access to the executable path. Only known Epic runtime names qualify.
+            let name = proc_info.name().to_string_lossy().to_ascii_lowercase();
+            for (id, _, _, _, known_names) in &epic_targets {
+                if known_names.contains(&name.as_str()) {
+                    running_ids.insert(id.clone());
+                    matched_pids.insert(pid_u32);
+                }
+            }
         }
         // Linux: Proton/Wine games run under a wine preloader; recover the real .exe and Steam app id
         if let Some(hint) = crate::platform::wine_exe_hint(pid_u32) {
@@ -856,7 +884,8 @@ pub fn collect_running_games_and_pids(app: &AppHandle) -> (Vec<String>, Vec<u32>
                     .as_deref()
                     .map(|pn| known_names.contains(&pn))
                     .unwrap_or(false);
-                if by_dir || by_exe || by_fname || by_known {
+                let fortnite = id.eq_ignore_ascii_case("epic_Fortnite");
+                if by_known || (!fortnite && (by_dir || by_exe || by_fname)) {
                     running_ids.insert(id.clone());
                     matched_pids.insert(pid_u32);
                 }

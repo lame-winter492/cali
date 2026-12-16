@@ -147,6 +147,8 @@ export const api = {
     invoke<AppSettings>("update_discord_settings", { enabled, clientId, webhookUrl }),
   getDiscordRpcStatus: () => invoke<DiscordRpcStatus>("get_discord_rpc_status"),
   getPcGames: (rescan = false) => invoke<FoundGame[]>("get_pc_games", { rescan }),
+  setEpicPlaytimeTotal: (gameId: string, totalMinutes: number | null) =>
+    invoke<number>("set_epic_playtime_total", { gameId, totalMinutes }),
   getGameInstallInfo: (gameId: string) => invoke<GameInstallInfo>("get_game_install_info", { gameId }),
   getProtonDbSummary: (appid: string) => invoke<ProtonDbSummary | null>("get_protondb_summary", { appid }),
   openLink: (url: string) => invoke<void>("open_link", { url }),

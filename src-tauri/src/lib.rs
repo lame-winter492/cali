@@ -4,6 +4,7 @@ mod commands;
 mod diagnostics;
 mod discord_rpc;
 mod epic_local;
+mod epic_playtime;
 mod game_scan;
 mod gamepad;
 #[macro_use]
@@ -113,6 +114,7 @@ pub fn run() {
             get_launcher_diagnostics,
             export_launcher_diagnostics,
             get_games,
+            commands::set_epic_playtime_total,
             get_playtime_analytics,
             launch_game,
             get_running_games,
