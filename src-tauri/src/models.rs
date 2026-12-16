@@ -1,6 +1,10 @@
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
+fn default_theme_color() -> String {
+    "#ec78ad".into()
+}
+
 fn default_palette() -> String {
     "mono".to_string()
 }
@@ -261,6 +265,8 @@ pub struct AppSettings {
     pub streamable_password: String,
     #[serde(default = "default_palette")]
     pub accent_palette: String,
+    #[serde(default = "default_theme_color")]
+    pub custom_theme_color: String,
     #[serde(default = "default_true")]
     pub show_friends: bool,
     #[serde(default = "default_true")]
@@ -343,6 +349,7 @@ impl Default for AppSettings {
             streamable_email: String::new(),
             streamable_password: String::new(),
             accent_palette: default_palette(),
+            custom_theme_color: default_theme_color(),
             show_friends: true,
             show_favorites_bar: true,
             show_profile_pill: true,
@@ -374,6 +381,8 @@ impl Default for AppSettings {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PreferencesPayload {
     pub accent_palette: String,
+    #[serde(default = "default_theme_color")]
+    pub custom_theme_color: String,
     pub show_friends: bool,
     pub show_favorites_bar: bool,
     pub show_profile_pill: bool,

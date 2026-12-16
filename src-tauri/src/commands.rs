@@ -1228,6 +1228,10 @@ pub fn update_preferences(
 ) -> Result<AppSettings, String> {
     let mut settings = load_settings(&app);
     settings.accent_palette = preferences.accent_palette;
+    let color = preferences.custom_theme_color;
+    if color.len() == 7 && color.starts_with('#') && color.as_bytes()[1..].iter().all(u8::is_ascii_hexdigit) {
+        settings.custom_theme_color = color;
+    }
     settings.show_friends = preferences.show_friends;
     settings.show_favorites_bar = preferences.show_favorites_bar;
     settings.show_profile_pill = preferences.show_profile_pill;

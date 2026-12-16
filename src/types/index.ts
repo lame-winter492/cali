@@ -1,5 +1,5 @@
 export type ClipFormat = "mp4" | "webm" | "mov";
-export type AccentPalette = "mono" | "ocean" | "sage" | "amber" | "pink";
+export type AccentPalette = "mono" | "ocean" | "sage" | "amber" | "pink" | "custom";
 export type GlassIntensity = "subtle" | "normal" | "strong";
 export type HeroVignette = "light" | "normal" | "dark";
 export type LibrarySortMode = "recent" | "playtime" | "name" | "size";
@@ -126,6 +126,7 @@ export interface CaptureSettings {
 
 export interface LauncherPreferences {
   accent_palette: AccentPalette;
+  custom_theme_color: string;
   show_friends: boolean;
   show_favorites_bar: boolean;
   show_profile_pill: boolean;
@@ -156,6 +157,7 @@ export interface AppSettings {
   discord_webhook_url?: string;
   streamable_email?: string;
   accent_palette: AccentPalette;
+  custom_theme_color: string;
   show_friends: boolean;
   show_favorites_bar: boolean;
   show_profile_pill: boolean;

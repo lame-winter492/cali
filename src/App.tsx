@@ -62,6 +62,7 @@ export default function App() {
     activity_log: {},
     game_daily_playtime: {},
     accent_palette: "mono",
+    custom_theme_color: "#ec78ad",
     show_friends: true,
     show_favorites_bar: true,
     show_profile_pill: true,
@@ -106,8 +107,29 @@ export default function App() {
     },
   });
   useEffect(() => {
-    document.documentElement.dataset.palette = settings.accent_palette ?? "mono";
-  }, [settings.accent_palette]);
+    const root = document.documentElement;
+    root.dataset.palette = settings.accent_palette ?? "mono";
+    const color = /^#[0-9a-f]{6}$/i.test(settings.custom_theme_color)
+      ? settings.custom_theme_color : "#ec78ad";
+    const channels = color.slice(1).match(/../g)!.map((hex) => Number.parseInt(hex, 16));
+    const tones = {
+      "shade-50": 98, "shade-100": 95, "shade-200": 89, "shade-300": 82,
+      "shade-400": 68, "shade-500": 49, "shade-600": 38, "shade-700": 28,
+      "shade-800": 19, "shade-900": 12, "shade-950": 7, black: 5, white: 94,
+    };
+    for (const [name, tone] of Object.entries(tones)) {
+      const property = "--ui-" + name;
+      if (settings.accent_palette === "custom") {
+        const rgb = channels.map((channel) => {
+          const tint = (channel - 127.5) / 127.5;
+          return Math.round(2.55 * (tone + tint * Math.min(tone, 100 - tone) * 0.6));
+        });
+        root.style.setProperty(property, rgb.join(" "));
+      } else {
+        root.style.removeProperty(property);
+      }
+    }
+  }, [settings.accent_palette, settings.custom_theme_color]);
   const [settingsTab, setSettingsTab] = useState<SettingsTab>("activity");
   const prevViewRef = useRef<ViewMode>("hero");
   // Overlay -> overlay swaps are instant; only hero <-> overlay fades
@@ -626,6 +648,7 @@ export default function App() {
   const handleUpdatePreferences = async (patch: Partial<LauncherPreferences>) => {
     const nextPrefs: LauncherPreferences = {
       accent_palette: patch.accent_palette ?? settings.accent_palette ?? "mono",
+      custom_theme_color: patch.custom_theme_color ?? settings.custom_theme_color ?? "#ec78ad",
       show_friends: patch.show_friends ?? settings.show_friends ?? true,
       show_favorites_bar:
         patch.show_favorites_bar ?? settings.show_favorites_bar ?? true,

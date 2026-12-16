@@ -1867,9 +1867,30 @@ export function SettingsView({
                           </button>
                         );
                       })}
+                      <button type="button" aria-pressed={settings.accent_palette === "custom"}
+                        className="rounded-xl bg-white/10 px-3 py-2 text-xs font-semibold aria-pressed:ring-1 aria-pressed:ring-white/70"
+                        onClick={() => void onUpdatePreferences({ accent_palette: "custom" })}>
+                        {pick("Personnalisé", "Custom", "Personalizado", "Benutzerdefiniert")}
+                      </button>
                     </div>
                   </div>
 
+                  {settings.accent_palette === "custom" && (
+                    <form key={settings.custom_theme_color} className="flex items-center gap-3" onSubmit={(event) => {
+                      event.preventDefault();
+                      const color = new FormData(event.currentTarget).get("themeColor");
+                      if (typeof color === "string") void onUpdatePreferences({ custom_theme_color: color });
+                    }}>
+                      <label className="flex items-center gap-2 text-xs">
+                        {pick("Couleur du thème", "Theme color", "Color del tema", "Designfarbe")}
+                        <input type="color" name="themeColor" defaultValue={settings.custom_theme_color || "#ec78ad"}
+                          className="h-9 w-12 cursor-pointer rounded bg-transparent" />
+                      </label>
+                      <button type="submit" className="rounded-full bg-white px-4 py-2 text-xs font-semibold text-zinc-950">
+                        {pick("Appliquer", "Apply", "Aplicar", "Anwenden")}
+                      </button>
+                    </form>
+                  )}
 
                   <div className="border-t border-white/10 pt-4 flex flex-wrap items-center justify-between gap-4">
                     <div>
