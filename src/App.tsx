@@ -1125,9 +1125,7 @@ export default function App() {
   return (
     <I18nProvider language={lang}>
       <MotionConfig reducedMotion={settings.reduced_motion ? "always" : "user"}>
-      <div data-home={viewMode === "hero" && !detailsGame && !bigScreen}
-        data-social={settings.show_friends ?? true} data-shelf={!!recentGames.length && (settings.show_favorites_bar ?? true)}
-        className={`relative h-screen w-screen overflow-hidden bg-zinc-950 text-white select-none ${settings.reduced_motion ? "perf-eco" : ""}`}>
+      <div className={`relative h-screen w-screen overflow-hidden bg-zinc-950 text-white select-none ${settings.reduced_motion ? "perf-eco" : ""}`}>
         {/* Dynamic Hero Background (randomized on selection unless custom, plus slideshow) */}
         <HeroBackdrop
           game={selectedGame}
@@ -1142,12 +1140,8 @@ export default function App() {
 
         {/* Left Navigation Dock */}
         <NavBar
-          rail={viewMode === "hero" && !detailsGame && !bigScreen}
-          favorites={sortedGames.filter(game => game.is_favorite)}
-          onGame={handleSelectGame}
           activeView={viewMode}
           onSelectView={(mode) => {
-            setDetailsGameId(null);
             if (mode === "library") setLibraryFilter("all");
             setViewMode(mode);
           }}
@@ -1190,7 +1184,7 @@ export default function App() {
                   }, 8000);
                 }}
               />
-              {(settings.show_friends ?? true) && <FriendsButton docked={viewMode === "hero" && !detailsGame && !bigScreen} friends={social?.friends ?? []} />}
+              {(settings.show_friends ?? true) && <FriendsButton friends={social?.friends ?? []} />}
             </>
           }
         />
@@ -1200,7 +1194,6 @@ export default function App() {
         {/* Main Hero Foreground View + Scrollable Game Dossier below */}
         {viewMode === "hero" && (
           <div
-            data-home-scroll
             ref={heroScrollRef}
             onScroll={(e) => {
               const scrolled = e.currentTarget.scrollTop > 60;
@@ -1209,7 +1202,7 @@ export default function App() {
             className="relative z-10 h-full w-full overflow-y-auto no-scrollbar"
           >
             <main
-              className={`cali-stage relative h-screen w-full flex flex-col justify-end gap-[5vh] pl-[4vw] pt-24 pb-8 ${
+              className={`relative h-screen w-full flex flex-col justify-end gap-[5vh] pl-[4vw] pt-24 pb-8 ${
                 "pr-[4vw]"
               }`}
             >

@@ -243,7 +243,7 @@ export function HeroBackdrop({
           };
 
   return (
-    <div className="cali-art absolute inset-0 overflow-hidden bg-zinc-950 pointer-events-none">
+    <div className="absolute inset-0 overflow-hidden bg-zinc-950 pointer-events-none">
       <AnimatePresence initial={false}>
         {game && activeSrc ? (
           <motion.img
