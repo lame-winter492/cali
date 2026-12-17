@@ -1,17 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Users } from "lucide-react";
-import type { SteamProfile, ViewMode } from "../types";
-import { personaStateLabel, resolveImageSrc } from "../lib/tauri";
+import { Users, UserPlus, Gamepad2, Library, Clapperboard, Search, ExternalLink, Inbox, X } from "lucide-react";
+import type { Game, SteamProfile, ViewMode } from "../types";
+import { GameCover } from "./GameCover";
+import { api, personaStateLabel, resolveImageSrc } from "../lib/tauri";
 import { usePlatformInfo } from "../lib/platformInfo";
 import { useI18n } from "../lib/i18n";
 import { BrandLogo } from "./BrandLogo";
 
-/** Top navigation shared by every page, like the fullscreen mode's header. */
+
 export function NavBar({
+  favorites, onGame, rail,
   activeView,
   onSelectView,
 }: {
+  rail: boolean;
+  favorites: Game[];
+  onGame: (game: Game) => void;
   activeView: ViewMode;
   onSelectView: (view: ViewMode) => void;
 }) {
@@ -24,6 +29,32 @@ export function NavBar({
       ? [{ id: "captures" as ViewMode, label: pick("Clips", "Clips", "Clips", "Clips", "Klipy") }]
       : []),
   ];
+
+  if (rail) {
+    return (
+      <nav className="cali-rail">
+        <button className="flex items-center gap-2 font-bold text-xl tracking-tight" onClick={() => onSelectView("hero")} aria-label="Cali">
+          <BrandLogo className="h-9 w-9" /><span>Cali</span>
+        </button>
+        <div className="grid gap-2 mt-10">
+          {items.map(({ id, label }) => {
+            const Icon = id === "hero" ? Gamepad2 : id === "library" ? Library : Clapperboard;
+            return <button key={id} title={label} aria-label={label} aria-current={id === activeView ? "page" : undefined}
+              onClick={() => onSelectView(id)} className="rail-action">
+              <Icon size={18} /><span>{label}</span>
+            </button>;
+          })}
+        </div>
+        {!!favorites.length && <div className="mt-7 border-t border-white/10 pt-5 overflow-y-auto min-h-0">
+          <span className="block mb-3 px-2 text-[10px] uppercase tracking-[.15em] text-white/50">{pick("Favoris","Favorites","Favoritos","Favoriten","Ulubione")}</span>
+          {favorites.map(game => <button key={game.id} className="rail-action" onClick={() => onGame(game)} title={game.name} aria-label={game.name}>
+            <div className="relative w-7 h-7 rounded-lg overflow-hidden shrink-0"><GameCover game={game} /></div>
+            <span className="truncate">{game.name}</span>
+          </button>)}
+        </div>}
+      </nav>
+    );
+  }
 
   return (
     <nav className="fixed top-4 left-[4vw] z-40 flex items-center gap-5 pointer-events-none">
@@ -69,10 +100,17 @@ function initials(name: string) {
   return name.trim().slice(0, 2).toUpperCase();
 }
 
-/** Friends in a popover instead of a permanent side panel. */
-export function FriendsButton({ friends }: { friends: SteamProfile[] }) {
+
+export function FriendsButton({ friends, docked }: { friends: SteamProfile[]; docked: boolean }) {
   const { pick } = useI18n();
   const [open, setOpen] = useState(false);
+  const [requests, setRequests] = useState(false);
+  const [query, setQuery] = useState("");
+  const [error, setError] = useState("");
+  const launch = (target: string) => {
+    setError("");
+    void api.openLink("https://steamcommunity.com/" + target).catch(err => setError(String(err)));
+  };
   const ref = useRef<HTMLDivElement>(null);
   const online = friends.filter((f) => f.persona_state > 0);
 
@@ -85,28 +123,56 @@ export function FriendsButton({ friends }: { friends: SteamProfile[] }) {
     return () => window.removeEventListener("mousedown", onDown);
   }, [open]);
 
-  if (friends.length === 0) return null;
-  const sorted = [...friends].sort((a, b) => Number(b.persona_state > 0) - Number(a.persona_state > 0));
+
+  const sorted = friends.filter(f => f.persona_name.toLowerCase().includes(query.trim().toLowerCase())).sort((a, b) => Number(b.persona_state > 0) - Number(a.persona_state > 0));
 
   return (
-    <div ref={ref} className="pointer-events-auto relative">
+    <div ref={ref} className={docked ? "pointer-events-auto cali-social" : "pointer-events-auto relative"}>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         title={pick("Amis", "Friends", "Amigos", "Freunde", "Znajomi")}
-        className="h-11 pl-3 pr-4 rounded-full bg-black shadow-[0_10px_30px_rgba(0,0,0,0.65)] inline-flex items-center gap-2.5 text-white/75 hover:text-white transition"
+        aria-expanded={open} className="social-toggle h-11 pl-3 pr-4 rounded-full bg-black shadow-[0_10px_30px_rgba(0,0,0,0.65)] inline-flex items-center gap-2.5 text-white/75 hover:text-white transition"
       >
         <Users className="w-4 h-4" strokeWidth={1.85} />
         <span className="text-xs font-semibold tabular-nums">{online.length}</span>
       </button>
-      {open && (
-        <div className="absolute right-0 top-[52px] w-72 max-h-96 overflow-y-auto no-scrollbar rounded-2xl bg-zinc-900 shadow-[0_24px_64px_rgba(0,0,0,0.8)] p-1.5 z-50">
-          <div className="px-3 py-2 text-xs font-semibold text-white/45">
-            {pick("Amis", "Friends", "Amigos", "Freunde", "Znajomi")} · {online.length}{" "}
-            {pick("en ligne", "online", "en línea", "online", "online")}
+      {(open || docked) && (
+        <aside className={`social-panel ${open ? "is-open" : ""}`}>
+          <div className="flex items-center gap-4 mb-4 text-sm font-semibold">
+            <button aria-pressed={!requests} className="text-white/50 aria-pressed:text-white" onClick={() => setRequests(false)}>
+              {pick("Amis", "Friends", "Amigos", "Freunde", "Znajomi")}
+            </button>
+            <button aria-pressed={requests} className="text-white/50 aria-pressed:text-white" onClick={() => setRequests(true)}>
+              {pick("Invitations","Requests","Solicitudes","Anfragen","Zaproszenia")}
+            </button>
+            <button className="social-close ml-auto" aria-label="Close" onClick={() => setOpen(false)}><X size={15}/></button>
           </div>
+          {requests ? <div className="space-y-3">
+            <div className="rounded-2xl bg-white/[.055] p-4">
+              <Inbox size={20} className="mb-3"/>
+              <h3 className="text-sm font-semibold">Steam {pick("invitations","invites","invitaciones","Einladungen","zaproszenia")}</h3>
+              <p className="text-xs text-white/60 my-3 leading-relaxed">{pick("Acceptez ou refusez vos invitations sur Steam.", "Review incoming requests and manage sent invites on Steam.", "Gestiona tus invitaciones en Steam.", "Verwalte erhaltene und gesendete Anfragen auf Steam.", "Zarządzaj zaproszeniami na Steam.")}</p>
+              <button onClick={() => launch("my/friends/pending")} className="w-full flex items-center justify-between bg-white text-zinc-950 font-semibold text-xs rounded-xl p-3">
+                {pick("Voir les invitations","View requests","Ver solicitudes","Anfragen ansehen","Zobacz zaproszenia")} <ExternalLink size={14}/>
+              </button>
+            </div>
+            <button className="flex items-center gap-2 text-sm p-2" onClick={() => launch("my/friends/add")}><UserPlus size={16}/>{pick("Ajouter un ami","Add a friend","Añadir amigo","Freund hinzufügen","Dodaj znajomego")}</button>
+          </div> : <>
+          <div className="flex gap-2 items-center">
+            <label className="flex items-center gap-2 bg-white/[.07] rounded-xl px-3 h-9 min-w-0 grow">
+              <Search size={14} className="text-white/50 shrink-0"/>
+              <input className="bg-transparent outline-none text-xs min-w-0 w-full" type="search" value={query} onChange={event => setQuery(event.target.value)}
+                placeholder={pick("Rechercher","Find a friend","Buscar amigo","Freund suchen","Szukaj")} />
+            </label>
+            <button className="rounded-xl bg-white/[.07] p-2.5" title="Steam · Add a friend" aria-label="Steam · Add a friend" onClick={() => launch("my/friends/add")}><UserPlus size={16}/></button>
+          </div>
+          <div className="my-4 text-[11px] font-medium text-white/55 flex gap-2 items-center">
+            <i className="w-1.5 h-1.5 rounded-full bg-emerald-400"/>{online.length} {pick("en ligne","online","en línea","online","online")}
+          </div>
+          {!sorted.length && <p className="text-xs text-white/60">{pick("Aucun ami", "No friends found", "Sin amigos", "Keine Freunde gefunden", "Brak znajomych")}</p>}
           {sorted.map((f) => (
-            <div key={f.steam_id} className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/[0.06]">
+            <button key={f.steam_id} onClick={() => launch("profiles/" + f.steam_id)} className="w-full text-left flex items-center gap-3 p-2 rounded-xl hover:bg-white/[0.06]">
               <div className="relative w-8 h-8 shrink-0">
                 {f.avatar_url ? (
                   <img src={resolveImageSrc(f.avatar_url)} alt="" className="w-8 h-8 rounded-full object-cover" />
@@ -129,9 +195,11 @@ export function FriendsButton({ friends }: { friends: SteamProfile[] }) {
                   {personaStateLabel(f.persona_state, f.game_extra_info)}
                 </div>
               </div>
-            </div>
+            </button>
           ))}
-        </div>
+          </>}
+          {error && <p role="alert" className="text-xs text-red-300">{error}</p>}
+        </aside>
       )}
     </div>
   );

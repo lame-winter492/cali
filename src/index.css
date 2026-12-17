@@ -142,3 +142,102 @@ html.pad-mode [data-pad-card]:focus > div:first-child {
   --ui-white: 245 235 240;
   accent-color: rgb(206 161 184);
 }
+
+.cali-rail {
+  position: fixed;
+  inset: 0 auto 0 0;
+  display: none;
+  z-index: 40;
+  flex-direction: column;
+  width: var(--rail);
+  padding: 20px 14px;
+  background: rgb(var(--ui-black, 8 10 16) / .4);
+  border-right: 1px solid rgb(255 255 255 / .07);
+}
+.rail-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgb(255 255 255 / .66);
+  border-radius: 13px;
+  transition: background .18s, color .18s;
+}
+.rail-action:hover { background: rgb(255 255 255 / .07); color: white; }
+.rail-action[aria-current] { background: rgb(var(--ui-white, 198 245 228)); color: #14171b; font-weight: 650; }
+[data-home=true] {
+  --rail: clamp(164px, 14vw, 224px);
+  --social: 0px;
+  --gutter: clamp(18px, 2vw, 40px);
+  --shelf: 30px;
+  background-image: radial-gradient(ellipse at 42% 25%, rgb(var(--ui-shade-700, 63 72 91) / .43), transparent 76%);
+}
+[data-home=true][data-shelf=true] { --shelf: clamp(171px, calc(9.1vw + 85px), 250px); }
+[data-home=true] .cali-rail { display: flex; }
+[data-home=true] [data-home-scroll] {
+  margin-left: var(--rail);
+  width: calc(100% - var(--rail) - var(--social));
+}
+[data-home=true] .cali-art {
+  inset: 80px calc(var(--social) + var(--gutter)) var(--shelf) calc(var(--rail) + var(--gutter));
+  border-radius: 26px;
+  box-shadow: 0 18px 40px #0003;
+}
+[data-home=true] .cali-stage {
+  padding: 0 calc(var(--gutter) + 3vw) calc(var(--shelf) + 4vh);
+  min-height: 540px;
+}
+[data-home=true] .cali-shelf {
+  position: absolute;
+  bottom: 0;
+  left: var(--gutter);
+  width: calc(100% - 2 * var(--gutter));
+  height: var(--shelf);
+  padding-top: 20px;
+}
+[data-home=true] .cali-stage h1 { line-height: 1.02; letter-spacing: -.045em; }
+[data-home=true] header.fixed { right: var(--gutter); }
+[data-home=true] header.fixed > button, [data-home=true] .social-toggle { box-shadow: none; background-color: rgb(255 255 255 / .07); }
+.social-panel {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: min(292px, 90vw);
+  max-height: calc(100vh - 90px);
+  padding: 18px;
+  border-radius: 20px;
+  background: rgb(var(--ui-shade-900, 20 21 29));
+  border: 1px solid #ffffff0f;
+  box-shadow: 0 16px 52px #0008;
+  overflow-y: auto;
+  z-index: 50;
+}
+.cali-social { position: relative; }
+.social-panel:not(.is-open) { display: none; }
+@media (min-width: 1200px) {
+  [data-home=true][data-social=true] { --social: clamp(244px, 19vw, 314px); }
+  .cali-social .social-toggle, .cali-social .social-close { display: none; }
+  .cali-social .social-panel {
+    display: block;
+    position: fixed;
+    inset: 80px 0 0 auto;
+    width: var(--social);
+    max-height: none;
+    border-radius: 20px 0 0;
+    background: rgb(var(--ui-black, 9 10 15) / .45);
+    box-shadow: none;
+  }
+}
+@media (max-width: 1020px) {
+  [data-home=true] { --rail: 72px; }
+  .cali-rail span { display: none; }
+  .cali-rail button { justify-content: center; padding-inline: 0; }
+}
+@media (max-height: 700px) {
+  [data-home=true] .cali-stage img:not(.cali-shelf img) { max-height: 13vh; }
+  [data-home=true] .cali-stage .min-h-\[96px\] { min-height: 0; margin-bottom: 12px; }
+}
